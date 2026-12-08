@@ -1,0 +1,1906 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Swim Equipment - 株式会社 SUNRAY</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Noto Sans JP', 'sans-serif'],
+                    },
+                    colors: {
+                        sunrayBlue: '#e1f0fa',
+                        sunrayDarkBlue: '#005bac',
+                        sunrayBtnBlue: '#007ae6',
+                        sunrayText: '#333333',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .dropdown-menu {
+            display: none;
+            opacity: 0;
+            transform: translateY(8px);
+            transition: opacity 0.2s ease, transform 0.2s ease;
+        }
+        .group:hover .dropdown-menu {
+            display: block;
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body class="bg-sunrayBlue text-sunrayText antialiased flex flex-col min-h-screen">
+
+    <header class="sticky top-0 z-50 bg-white shadow-sm border-b border-gray-100">
+        <div class="max-w-6xl mx-auto px-4 h-20 flex items-center justify-between">
+            <a href="index.html" class="flex items-center space-x-2">
+                <img src="SUNRAY_blue.png" alt="株式会社 SUNRAY" class="h-8 w-auto object-contain">
+            </a>
+            <nav class="hidden md:flex space-x-8 text-sm font-medium text-gray-600 h-full items-center">
+                <div class="relative group h-full flex items-center">
+                    <a href="products.html" class="text-sunrayDarkBlue font-bold border-b-2 border-sunrayDarkBlue pb-1 flex items-center space-x-1">
+                        <span>Our Products</span>
+                        <svg class="w-4 h-4 transition-transform group-hover:rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+                        </svg>
+                    </a>
+                    <div class="dropdown-menu absolute top-[calc(100%-1px)] left-1/2 -translate-x-1/2 w-[520px] bg-white rounded-xl shadow-xl border border-gray-100 p-5 z-50">
+                        <div class="grid grid-cols-2 gap-x-6 gap-y-2 text-xs font-semibold text-left">
+                            <a href="pool-robot.html" class="text-gray-700 hover:text-sunrayDarkBlue hover:bg-gray-50 p-2 rounded transition-colors">– プールロボット</a>
+                            <a href="#" class="text-gray-700 hover:text-sunrayDarkBlue hover:bg-gray-50 p-2 rounded transition-colors">– オリジナルプリントウェア</a>
+                            <a href="#" class="text-gray-700 hover:text-sunrayDarkBlue hover:bg-gray-50 p-2 rounded transition-colors">– スイムキャップ</a>
+                            <a href="#" class="text-gray-700 hover:text-sunrayDarkBlue hover:bg-gray-50 p-2 rounded transition-colors">– プールクリーナー</a>
+                            <a href="lane-maker.html" class="text-gray-700 hover:text-sunrayDarkBlue hover:bg-gray-50 p-2 rounded transition-colors">– レーンマーカー</a>
+                            <a href="#" class="text-gray-700 hover:text-sunrayDarkBlue hover:bg-gray-50 p-2 rounded transition-colors">– 感染予防対策アイテム</a>
+                            <a href="#" class="text-gray-700 hover:text-sunrayDarkBlue hover:bg-gray-50 p-2 rounded transition-colors">– 学校用品</a>
+                            <a href="kickboard.html" class="text-gray-700 hover:text-sunrayDarkBlue hover:bg-gray-50 p-2 rounded transition-colors">– ビート板</a>
+                            <a href="pool-floor.html" class="text-gray-700 hover:text-sunrayDarkBlue hover:bg-gray-50 p-2 rounded transition-colors">– プールフロア</a>
+                        </div>
+                    </div>
+                </div>
+                <span class="text-gray-300">|</span>
+                <a href="company.html" class="hover:text-sunrayDarkBlue transition-colors">Company Info</a>
+                <span class="text-gray-300">|</span>
+                <a href="contact.html" class="hover:text-sunrayDarkBlue transition-colors">Contact Us</a>
+            </nav>
+        </div>
+    </header>
+
+    <section class="w-full bg-[#007ae6] grid grid-cols-1 md:grid-cols-2 min-h-[520px]">
+        <div class="flex flex-col justify-between items-center text-center text-white py-12 px-6 md:px-12">
+            <div></div>
+            <div class="space-y-4 my-auto">
+                <p class="text-base font-bold tracking-wider opacity-90">Product 05</p>
+                <h1 class="text-5xl md:text-6xl font-black tracking-tight">Swim Equipment</h1>
+                <p class="text-sm font-bold tracking-wide opacity-95 pb-6">施設備品</p>
+                <div class="text-sm md:text-base leading-loose tracking-wide font-medium max-w-[380px] mx-auto space-y-2 opacity-95">
+                    <p>快適で安全な水泳環境づくりを</p>
+                    <p>サポートする各種施設備品を</p>
+                    <p>取り揃えております。</p>
+                    <p>耐久性・安全性に優れた商品が、</p>
+                    <p>プール施設の運営や</p>
+                    <p>利用者サービスの向上に貢献します。</p>
+                </div>
+            </div>
+            <div class="pt-6">
+                <img src="SUNRAY_white2.PNG" alt="SUNRAY Logo" class="w-44 h-44 object-contain mx-auto opacity-95">
+            </div>
+        </div>
+        <div class="w-full h-full min-h-[300px] md:min-h-full">
+            <img src="swimmingequip.png" alt="施設備品" class="w-full h-full object-cover">
+        </div>
+    </section>
+
+    <main class="flex-grow max-w-5xl mx-auto px-4 pt-8 pb-20 w-full space-y-6">
+        <div class="flex justify-end w-full mb-2">
+            <div class="relative w-full max-w-[260px] border-b border-gray-400 py-1 flex items-center">
+                <input type="text" placeholder="型番・キーワード" class="w-full bg-transparent text-xs font-medium text-gray-700 outline-none placeholder-gray-400">
+                <svg class="w-4 h-4 text-gray-700 cursor-pointer ml-2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+                </svg>
+            </div>
+        </div>
+
+        <div class="bg-white rounded-lg p-6 shadow-sm border border-gray-100 flex flex-col md:flex-row items-stretch justify-between gap-6">
+            <div class="border border-gray-200 rounded p-4 flex items-center justify-center w-full md:w-[180px] shrink-0 min-h-[160px] bg-white">
+                <img src="SRM-B1.jpg" alt="SRM-B1 マークリール" class="max-h-full max-w-full object-contain">
+            </div>
+            <div class="flex-grow flex flex-col">
+                <div class="flex justify-between items-start border-b border-gray-100 pb-2 mb-3">
+                    <div>
+                        <h2 class="text-xl font-bold text-[#007ae6]">SRM-B1 Mark Reel</h2>
+                        <p class="text-xs font-medium text-gray-500 mt-0.5">マークリール</p>
+                    </div>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-1.5 text-xs text-gray-700">
+                    <div class="flex"><span class="w-20 shrink-0 font-bold text-gray-400">品番</span><span class="font-medium">SRM-B1</span></div>
+                    <div class="flex"><span class="w-20 shrink-0 font-bold text-gray-400">素材</span><span class="font-medium">ポリエチレン・ステンレス</span></div>
+                    <div class="flex"><span class="w-20 shrink-0 font-bold text-gray-400">価格</span><span class="font-medium">¥408,500 (税別)</span></div>
+                    <div class="flex md:col-span-2"><span class="w-20 shrink-0 font-bold text-gray-400">収納本数</span><span class="font-medium">Φ60mm&times;25m → 7本<br>Φ80mm&times;25m → 4本<br>Φ110mm&times;25m → 2本</span></div>
+                    <div class="flex"><span class="w-20 shrink-0 font-bold text-gray-400">サイズ</span><span class="font-medium">W841&times;D1,600&times;H1,570mm</span></div>
+                    <div class="flex"><span class="w-20 shrink-0 font-bold text-gray-400">重量</span><span class="font-medium">40kg</span></div>
+                </div>
+            </div>
+            <div class="w-full md:w-[110px] shrink-0 flex flex-col items-center md:items-end gap-4 pt-2 md:pt-0">
+                <a href="contact.html" class="w-full bg-[#007ae6] text-white text-center py-3 rounded-full font-bold text-[10px] leading-tight hover:bg-blue-600 transition-colors shadow-sm">お問い合わせ<br>お見積もり</a>
+                <div class="flex flex-col items-center mt-4 md:mt-0 cursor-pointer group">
+                    <svg class="w-6 h-6 text-[#007ae6] group-hover:scale-105 transition-transform" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"></path>
+                    </svg>
+                    <span class="text-[10px] font-bold text-[#005bac] mt-1">詳細</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="bg-white rounded-lg p-6 shadow-sm border border-gray-100 flex flex-col md:flex-row items-stretch justify-between gap-6">
+            <div class="border border-gray-200 rounded p-4 flex items-center justify-center w-full md:w-[180px] shrink-0 min-h-[160px] bg-white">
+                <img src="SRM-B2.jpg" alt="SRM-B2 マークリール" class="max-h-full max-w-full object-contain">
+            </div>
+            <div class="flex-grow flex flex-col">
+                <div class="flex justify-between items-start border-b border-gray-100 pb-2 mb-3">
+                    <div>
+                        <h2 class="text-xl font-bold text-[#007ae6]">SRM-B2 Mark Reel</h2>
+                        <p class="text-xs font-medium text-gray-500 mt-0.5">マークリール</p>
+                    </div>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-1.5 text-xs text-gray-700">
+                    <div class="flex"><span class="w-20 shrink-0 font-bold text-gray-400">品番</span><span class="font-medium">SRM-B2</span></div>
+                    <div class="flex"><span class="w-20 shrink-0 font-bold text-gray-400">素材</span><span class="font-medium">ポリエチレン・ステンレス</span></div>
+                    <div class="flex"><span class="w-20 shrink-0 font-bold text-gray-400">価格</span><span class="font-medium">¥775,600 (税別)</span></div>
+                    <div class="flex md:col-span-2"><span class="w-20 shrink-0 font-bold text-gray-400">収納本数</span><span class="font-medium">Φ60mm&times;50m → 6本<br>Φ80mm&times;50m → 4本<br>Φ110mm&times;50m → 2本</span></div>
+                    <div class="flex"><span class="w-20 shrink-0 font-bold text-gray-400">サイズ</span><span class="font-medium">W1,215&times;D1,623&times;H1,600mm</span></div>
+                    <div class="flex"><span class="w-20 shrink-0 font-bold text-gray-400">重量</span><span class="font-medium">48kg</span></div>
+                </div>
+            </div>
+            <div class="w-full md:w-[110px] shrink-0 flex flex-col items-center md:items-end gap-4 pt-2 md:pt-0">
+                <a href="contact.html" class="w-full bg-[#007ae6] text-white text-center py-3 rounded-full font-bold text-[10px] leading-tight hover:bg-blue-600 transition-colors shadow-sm">お問い合わせ<br>お見積もり</a>
+                <div class="flex flex-col items-center mt-4 md:mt-0 cursor-pointer group">
+                    <svg class="w-6 h-6 text-[#007ae6] group-hover:scale-105 transition-transform" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"></path>
+                    </svg>
+                    <span class="text-[10px] font-bold text-[#005bac] mt-1">詳細</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="bg-white rounded-lg p-6 shadow-sm border border-gray-100 flex flex-col md:flex-row items-stretch justify-between gap-6">
+            <div class="border border-gray-200 rounded p-4 flex items-center justify-center w-full md:w-[180px] shrink-0 min-h-[160px] bg-white">
+                <img src="SRM-S1.jpg" alt="SRM-S1 マークリール" class="max-h-full max-w-full object-contain">
+            </div>
+            <div class="flex-grow flex flex-col">
+                <div class="flex justify-between items-start border-b border-gray-100 pb-2 mb-3">
+                    <div>
+                        <h2 class="text-xl font-bold text-[#007ae6]">SRM-S1 Mark Reel</h2>
+                        <p class="text-xs font-medium text-gray-500 mt-0.5">マークリール</p>
+                    </div>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-1.5 text-xs text-gray-700">
+                    <div class="flex"><span class="w-20 shrink-0 font-bold text-gray-400">品番</span><span class="font-medium">SRM-S1</span></div>
+                    <div class="flex"><span class="w-20 shrink-0 font-bold text-gray-400">素材</span><span class="font-medium">ステンレス</span></div>
+                    <div class="flex"><span class="w-20 shrink-0 font-bold text-gray-400">価格</span><span class="font-medium">¥432,200 (税別)</span></div>
+                    <div class="flex md:col-span-2"><span class="w-20 shrink-0 font-bold text-gray-400">収納本数</span><span class="font-medium">Φ60mm&times;25m → 8本<br>Φ80mm&times;25m → 4本<br>Φ110mm&times;25m → 2本</span></div>
+                    <div class="flex"><span class="w-20 shrink-0 font-bold text-gray-400">サイズ</span><span class="font-medium">W1,377&times;D1,011&times;H1,377mm</span></div>
+                    <div class="flex"><span class="w-20 shrink-0 font-bold text-gray-400">重量</span><span class="font-medium">34kg</span></div>
+                </div>
+            </div>
+            <div class="w-full md:w-[110px] shrink-0 flex flex-col items-center md:items-end gap-4 pt-2 md:pt-0">
+                <a href="contact.html" class="w-full bg-[#007ae6] text-white text-center py-3 rounded-full font-bold text-[10px] leading-tight hover:bg-blue-600 transition-colors shadow-sm">お問い合わせ<br>お見積もり</a>
+                <div class="flex flex-col items-center mt-4 md:mt-0 cursor-pointer group">
+                    <svg class="w-6 h-6 text-[#007ae6] group-hover:scale-105 transition-transform" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"></path>
+                    </svg>
+                    <span class="text-[10px] font-bold text-[#005bac] mt-1">詳細</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="bg-white rounded-lg p-6 shadow-sm border border-gray-100 flex flex-col md:flex-row items-stretch justify-between gap-6">
+            <div class="border border-gray-200 rounded p-4 flex items-center justify-center w-full md:w-[180px] shrink-0 min-h-[160px] bg-white">
+                <img src="SRM-S2.jpg" alt="SRM-S2 マークリール" class="max-h-full max-w-full object-contain">
+            </div>
+            <div class="flex-grow flex flex-col">
+                <div class="flex justify-between items-start border-b border-gray-100 pb-2 mb-3">
+                    <div>
+                        <h2 class="text-xl font-bold text-[#007ae6]">SRM-S2 Mark Reel</h2>
+                        <p class="text-xs font-medium text-gray-500 mt-0.5">マークリール</p>
+                    </div>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-1.5 text-xs text-gray-700">
+                    <div class="flex"><span class="w-20 shrink-0 font-bold text-gray-400">品番</span><span class="font-medium">SRM-S2</span></div>
+                    <div class="flex"><span class="w-20 shrink-0 font-bold text-gray-400">素材</span><span class="font-medium">ステンレス</span></div>
+                    <div class="flex"><span class="w-20 shrink-0 font-bold text-gray-400">価格</span><span class="font-medium">¥552,200 (税別)</span></div>
+                    <div class="flex md:col-span-2"><span class="w-20 shrink-0 font-bold text-gray-400">収納本数</span><span class="font-medium">Φ60mm&times;25m → 12本<br>Φ80mm&times;25m → 7本<br>Φ110mm&times;25m → 4本</span></div>
+                    <div class="flex"><span class="w-20 shrink-0 font-bold text-gray-400">サイズ</span><span class="font-medium">W1,765&times;D1,146&times;H1,670mm</span></div>
+                    <div class="flex"><span class="w-20 shrink-0 font-bold text-gray-400">重量</span><span class="font-medium">40kg</span></div>
+                </div>
+            </div>
+            <div class="w-full md:w-[110px] shrink-0 flex flex-col items-center md:items-end gap-4 pt-2 md:pt-0">
+                <a href="contact.html" class="w-full bg-[#007ae6] text-white text-center py-3 rounded-full font-bold text-[10px] leading-tight hover:bg-blue-600 transition-colors shadow-sm">お問い合わせ<br>お見積もり</a>
+                <div class="flex flex-col items-center mt-4 md:mt-0 cursor-pointer group">
+                    <svg class="w-6 h-6 text-[#007ae6] group-hover:scale-105 transition-transform" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"></path>
+                    </svg>
+                    <span class="text-[10px] font-bold text-[#005bac] mt-1">詳細</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="bg-white rounded-lg p-6 shadow-sm border border-gray-100 flex flex-col md:flex-row items-stretch justify-between gap-6">
+            <div class="border border-gray-200 rounded p-4 flex items-center justify-center w-full md:w-[180px] shrink-0 min-h-[160px] bg-white">
+                <img src="SRK-W100.jpg" alt="SRK-W100 プールカバー" class="max-h-full max-w-full object-contain">
+            </div>
+            <div class="flex-grow flex flex-col">
+                <div class="flex justify-between items-start border-b border-gray-100 pb-2 mb-3">
+                    <div>
+                        <h2 class="text-xl font-bold text-[#007ae6]">SRK-W100 Pool Cover</h2>
+                        <p class="text-xs font-medium text-gray-500 mt-0.5">プールカバー</p>
+                    </div>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-1.5 text-xs text-gray-700">
+                    <div class="flex"><span class="w-20 shrink-0 font-bold text-gray-400">品番</span><span class="font-medium">SRK-W100</span></div>
+                    <div class="flex"><span class="w-20 shrink-0 font-bold text-gray-400">備考</span><span class="font-medium">ワリフ入り</span></div>
+                    <div class="flex"><span class="w-20 shrink-0 font-bold text-gray-400">価格</span><span class="font-medium">¥67,500 (税別)</span></div>
+                    <div class="flex"><span class="w-20 shrink-0 font-bold text-gray-400">カラー</span><span class="font-medium">シルバー</span></div>
+                    <div class="flex md:col-span-2"><span class="w-20 shrink-0 font-bold text-gray-400">サイズ</span><span class="font-medium">幅 1m&times;長さ 26m</span></div>
+                </div>
+            </div>
+            <div class="w-full md:w-[110px] shrink-0 flex flex-col items-center md:items-end gap-4 pt-2 md:pt-0">
+                <a href="contact.html" class="w-full bg-[#007ae6] text-white text-center py-3 rounded-full font-bold text-[10px] leading-tight hover:bg-blue-600 transition-colors shadow-sm">お問い合わせ<br>お見積もり</a>
+                <div class="flex flex-col items-center mt-4 md:mt-0 cursor-pointer group">
+                    <svg class="w-6 h-6 text-[#007ae6] group-hover:scale-105 transition-transform" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"></path>
+                    </svg>
+                    <span class="text-[10px] font-bold text-[#005bac] mt-1">詳細</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="bg-white rounded-lg p-6 shadow-sm border border-gray-100 flex flex-col md:flex-row items-stretch justify-between gap-6">
+            <div class="border border-gray-200 rounded p-4 flex items-center justify-center w-full md:w-[180px] shrink-0 min-h-[160px] bg-white">
+                <img src="SRK-W180.jpg" alt="SRK-W180 プールカバー" class="max-h-full max-w-full object-contain">
+            </div>
+            <div class="flex-grow flex flex-col">
+                <div class="flex justify-between items-start border-b border-gray-100 pb-2 mb-3">
+                    <div>
+                        <h2 class="text-xl font-bold text-[#007ae6]">SRK-W180 Pool Cover</h2>
+                        <p class="text-xs font-medium text-gray-500 mt-0.5">プールカバー</p>
+                    </div>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-1.5 text-xs text-gray-700">
+                    <div class="flex"><span class="w-20 shrink-0 font-bold text-gray-400">品番</span><span class="font-medium">SRK-W180</span></div>
+                    <div class="flex"><span class="w-20 shrink-0 font-bold text-gray-400">備考</span><span class="font-medium">ワリフ入り</span></div>
+                    <div class="flex"><span class="w-20 shrink-0 font-bold text-gray-400">価格</span><span class="font-medium">¥114,000 (税別)</span></div>
+                    <div class="flex"><span class="w-20 shrink-0 font-bold text-gray-400">カラー</span><span class="font-medium">シルバー</span></div>
+                    <div class="flex md:col-span-2"><span class="w-20 shrink-0 font-bold text-gray-400">サイズ</span><span class="font-medium">幅 1.8m&times;長さ 26m</span></div>
+                </div>
+            </div>
+            <div class="w-full md:w-[110px] shrink-0 flex flex-col items-center md:items-end gap-4 pt-2 md:pt-0">
+                <a href="contact.html" class="w-full bg-[#007ae6] text-white text-center py-3 rounded-full font-bold text-[10px] leading-tight hover:bg-blue-600 transition-colors shadow-sm">お問い合わせ<br>お見積もり</a>
+                <div class="flex flex-col items-center mt-4 md:mt-0 cursor-pointer group">
+                    <svg class="w-6 h-6 text-[#007ae6] group-hover:scale-105 transition-transform" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"></path>
+                    </svg>
+                    <span class="text-[10px] font-bold text-[#005bac] mt-1">詳細</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="bg-white rounded-lg p-6 shadow-sm border border-gray-100 flex flex-col md:flex-row items-stretch justify-between gap-6">
+            <div class="border border-gray-200 rounded p-4 flex items-center justify-center w-full md:w-[180px] shrink-0 min-h-[160px] bg-white">
+                <img src="SRG-S.jpg" alt="SRG-S120 ロールグレーチング" class="max-h-full max-w-full object-contain">
+            </div>
+            <div class="flex-grow flex flex-col">
+                <div class="flex justify-between items-start border-b border-gray-100 pb-2 mb-3">
+                    <div>
+                        <h2 class="text-xl font-bold text-[#007ae6]">SRG-S120 Roll Grating</h2>
+                        <p class="text-xs font-medium text-gray-500 mt-0.5">ロールグレーチング直線タイプ</p>
+                    </div>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-1.5 text-xs text-gray-700">
+                    <div class="flex"><span class="w-20 shrink-0 font-bold text-gray-400">品番</span><span class="font-medium">SRG-S120</span></div>
+                    <div class="flex"><span class="w-20 shrink-0 font-bold text-gray-400">価格</span><span class="font-medium">¥12,300 (税別)/m</span></div>
+                    <div class="flex"><span class="w-20 shrink-0 font-bold text-gray-400">サイズ</span><span class="font-medium">幅 120mm</span></div>
+                    <div class="flex"><span class="w-20 shrink-0 font-bold text-gray-400">カラー</span><span class="font-medium">ベージュ・グレー・ブルー</span></div>
+                </div>
+            </div>
+            <div class="w-full md:w-[110px] shrink-0 flex flex-col items-center md:items-end gap-4 pt-2 md:pt-0">
+                <a href="contact.html" class="w-full bg-[#007ae6] text-white text-center py-3 rounded-full font-bold text-[10px] leading-tight hover:bg-blue-600 transition-colors shadow-sm">お問い合わせ<br>お見積もり</a>
+                <div class="flex flex-col items-center mt-4 md:mt-0 cursor-pointer group">
+                    <svg class="w-6 h-6 text-[#007ae6] group-hover:scale-105 transition-transform" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"></path>
+                    </svg>
+                    <span class="text-[10px] font-bold text-[#005bac] mt-1">詳細</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="bg-white rounded-lg p-6 shadow-sm border border-gray-100 flex flex-col md:flex-row items-stretch justify-between gap-6">
+            <div class="border border-gray-200 rounded p-4 flex items-center justify-center w-full md:w-[180px] shrink-0 min-h-[160px] bg-white">
+                <img src="SRG-S.jpg" alt="SRG-S150 ロールグレーチング" class="max-h-full max-w-full object-contain">
+            </div>
+            <div class="flex-grow flex flex-col">
+                <div class="flex justify-between items-start border-b border-gray-100 pb-2 mb-3">
+                    <div>
+                        <h2 class="text-xl font-bold text-[#007ae6]">SRG-S150 Roll Grating</h2>
+                        <p class="text-xs font-medium text-gray-500 mt-0.5">ロールグレーチング直線タイプ</p>
+                    </div>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-1.5 text-xs text-gray-700">
+                    <div class="flex"><span class="w-20 shrink-0 font-bold text-gray-400">品番</span><span class="font-medium">SRG-S150</span></div>
+                    <div class="flex"><span class="w-20 shrink-0 font-bold text-gray-400">価格</span><span class="font-medium">¥13,600 (税別)/m</span></div>
+                    <div class="flex"><span class="w-20 shrink-0 font-bold text-gray-400">サイズ</span><span class="font-medium">幅 150mm</span></div>
+                    <div class="flex"><span class="w-20 shrink-0 font-bold text-gray-400">カラー</span><span class="font-medium">ベージュ・グレー・ブルー</span></div>
+                </div>
+            </div>
+            <div class="w-full md:w-[110px] shrink-0 flex flex-col items-center md:items-end gap-4 pt-2 md:pt-0">
+                <a href="contact.html" class="w-full bg-[#007ae6] text-white text-center py-3 rounded-full font-bold text-[10px] leading-tight hover:bg-blue-600 transition-colors shadow-sm">お問い合わせ<br>お見積もり</a>
+                <div class="flex flex-col items-center mt-4 md:mt-0 cursor-pointer group">
+                    <svg class="w-6 h-6 text-[#007ae6] group-hover:scale-105 transition-transform" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"></path>
+                    </svg>
+                    <span class="text-[10px] font-bold text-[#005bac] mt-1">詳細</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="bg-white rounded-lg p-6 shadow-sm border border-gray-100 flex flex-col md:flex-row items-stretch justify-between gap-6">
+            <div class="border border-gray-200 rounded p-4 flex items-center justify-center w-full md:w-[180px] shrink-0 min-h-[160px] bg-white">
+                <img src="SRG-S.jpg" alt="SRG-S180 ロールグレーチング" class="max-h-full max-w-full object-contain">
+            </div>
+            <div class="flex-grow flex flex-col">
+                <div class="flex justify-between items-start border-b border-gray-100 pb-2 mb-3">
+                    <div>
+                        <h2 class="text-xl font-bold text-[#007ae6]">SRG-S180 Roll Grating</h2>
+                        <p class="text-xs font-medium text-gray-500 mt-0.5">ロールグレーチング直線タイプ</p>
+                    </div>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-1.5 text-xs text-gray-700">
+                    <div class="flex"><span class="w-20 shrink-0 font-bold text-gray-400">品番</span><span class="font-medium">SRG-S180</span></div>
+                    <div class="flex"><span class="w-20 shrink-0 font-bold text-gray-400">価格</span><span class="font-medium">¥15,000 (税別)/m</span></div>
+                    <div class="flex"><span class="w-20 shrink-0 font-bold text-gray-400">サイズ</span><span class="font-medium">幅 180mm</span></div>
+                    <div class="flex"><span class="w-20 shrink-0 font-bold text-gray-400">カラー</span><span class="font-medium">ベージュ・グレー・ブルー</span></div>
+                </div>
+            </div>
+            <div class="w-full md:w-[110px] shrink-0 flex flex-col items-center md:items-end gap-4 pt-2 md:pt-0">
+                <a href="contact.html" class="w-full bg-[#007ae6] text-white text-center py-3 rounded-full font-bold text-[10px] leading-tight hover:bg-blue-600 transition-colors shadow-sm">お問い合わせ<br>お見積もり</a>
+                <div class="flex flex-col items-center mt-4 md:mt-0 cursor-pointer group">
+                    <svg class="w-6 h-6 text-[#007ae6] group-hover:scale-105 transition-transform" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"></path>
+                    </svg>
+                    <span class="text-[10px] font-bold text-[#005bac] mt-1">詳細</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="bg-white rounded-lg p-6 shadow-sm border border-gray-100 flex flex-col md:flex-row items-stretch justify-between gap-6">
+            <div class="border border-gray-200 rounded p-4 flex items-center justify-center w-full md:w-[180px] shrink-0 min-h-[160px] bg-white">
+                <img src="SRG-S.jpg" alt="SRG-S200 ロールグレーチング" class="max-h-full max-w-full object-contain">
+            </div>
+            <div class="flex-grow flex flex-col">
+                <div class="flex justify-between items-start border-b border-gray-100 pb-2 mb-3">
+                    <div>
+                        <h2 class="text-xl font-bold text-[#007ae6]">SRG-S200 Roll Grating</h2>
+                        <p class="text-xs font-medium text-gray-500 mt-0.5">ロールグレーチング直線タイプ</p>
+                    </div>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-1.5 text-xs text-gray-700">
+                    <div class="flex"><span class="w-20 shrink-0 font-bold text-gray-400">品番</span><span class="font-medium">SRG-S200</span></div>
+                    <div class="flex"><span class="w-20 shrink-0 font-bold text-gray-400">価格</span><span class="font-medium">¥15,000 (税別)/m</span></div>
+                    <div class="flex"><span class="w-20 shrink-0 font-bold text-gray-400">サイズ</span><span class="font-medium">幅 200mm</span></div>
+                    <div class="flex"><span class="w-20 shrink-0 font-bold text-gray-400">カラー</span><span class="font-medium">ベージュ・グレー・ブルー</span></div>
+                </div>
+            </div>
+            <div class="w-full md:w-[110px] shrink-0 flex flex-col items-center md:items-end gap-4 pt-2 md:pt-0">
+                <a href="contact.html" class="w-full bg-[#007ae6] text-white text-center py-3 rounded-full font-bold text-[10px] leading-tight hover:bg-blue-600 transition-colors shadow-sm">お問い合わせ<br>お見積もり</a>
+                <div class="flex flex-col items-center mt-4 md:mt-0 cursor-pointer group">
+                    <svg class="w-6 h-6 text-[#007ae6] group-hover:scale-105 transition-transform" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"></path>
+                    </svg>
+                    <span class="text-[10px] font-bold text-[#005bac] mt-1">詳細</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="bg-white rounded-lg p-6 shadow-sm border border-gray-100 flex flex-col md:flex-row items-stretch justify-between gap-6">
+            <div class="border border-gray-200 rounded p-4 flex items-center justify-center w-full md:w-[180px] shrink-0 min-h-[160px] bg-white">
+                <img src="SRG-S.jpg" alt="SRG-S240 ロールグレーチング" class="max-h-full max-w-full object-contain">
+            </div>
+            <div class="flex-grow flex flex-col">
+                <div class="flex justify-between items-start border-b border-gray-100 pb-2 mb-3">
+                    <div>
+                        <h2 class="text-xl font-bold text-[#007ae6]">SRG-S240 Roll Grating</h2>
+                        <p class="text-xs font-medium text-gray-500 mt-0.5">ロールグレーチング直線タイプ</p>
+                    </div>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-1.5 text-xs text-gray-700">
+                    <div class="flex"><span class="w-20 shrink-0 font-bold text-gray-400">品番</span><span class="font-medium">SRG-S240</span></div>
+                    <div class="flex"><span class="w-20 shrink-0 font-bold text-gray-400">価格</span><span class="font-medium">¥16,100 (税別)/m</span></div>
+                    <div class="flex"><span class="w-20 shrink-0 font-bold text-gray-400">サイズ</span><span class="font-medium">幅 240mm</span></div>
+                    <div class="flex"><span class="w-20 shrink-0 font-bold text-gray-400">カラー</span><span class="font-medium">ベージュ・グレー・ブルー</span></div>
+                </div>
+            </div>
+            <div class="w-full md:w-[110px] shrink-0 flex flex-col items-center md:items-end gap-4 pt-2 md:pt-0">
+                <a href="contact.html" class="w-full bg-[#007ae6] text-white text-center py-3 rounded-full font-bold text-[10px] leading-tight hover:bg-blue-600 transition-colors shadow-sm">お問い合わせ<br>お見積もり</a>
+                <div class="flex flex-col items-center mt-4 md:mt-0 cursor-pointer group">
+                    <svg class="w-6 h-6 text-[#007ae6] group-hover:scale-105 transition-transform" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"></path>
+                    </svg>
+                    <span class="text-[10px] font-bold text-[#005bac] mt-1">詳細</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="bg-white rounded-lg p-6 shadow-sm border border-gray-100 flex flex-col md:flex-row items-stretch justify-between gap-6">
+            <div class="border border-gray-200 rounded p-4 flex items-center justify-center w-full md:w-[180px] shrink-0 min-h-[160px] bg-white">
+                <img src="SRG-S.jpg" alt="SRG-S250 ロールグレーチング" class="max-h-full max-w-full object-contain">
+            </div>
+            <div class="flex-grow flex flex-col">
+                <div class="flex justify-between items-start border-b border-gray-100 pb-2 mb-3">
+                    <div>
+                        <h2 class="text-xl font-bold text-[#007ae6]">SRG-S250 Roll Grating</h2>
+                        <p class="text-xs font-medium text-gray-500 mt-0.5">ロールグレーチング直線タイプ</p>
+                    </div>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-1.5 text-xs text-gray-700">
+                    <div class="flex"><span class="w-20 shrink-0 font-bold text-gray-400">品番</span><span class="font-medium">SRG-S250</span></div>
+                    <div class="flex"><span class="w-20 shrink-0 font-bold text-gray-400">価格</span><span class="font-medium">¥16,600 (税別)/m</span></div>
+                    <div class="flex"><span class="w-20 shrink-0 font-bold text-gray-400">サイズ</span><span class="font-medium">幅 250mm</span></div>
+                    <div class="flex"><span class="w-20 shrink-0 font-bold text-gray-400">カラー</span><span class="font-medium">ベージュ・グレー・ブルー</span></div>
+                </div>
+            </div>
+            <div class="w-full md:w-[110px] shrink-0 flex flex-col items-center md:items-end gap-4 pt-2 md:pt-0">
+                <a href="contact.html" class="w-full bg-[#007ae6] text-white text-center py-3 rounded-full font-bold text-[10px] leading-tight hover:bg-blue-600 transition-colors shadow-sm">お問い合わせ<br>お見積もり</a>
+                <div class="flex flex-col items-center mt-4 md:mt-0 cursor-pointer group">
+                    <svg class="w-6 h-6 text-[#007ae6] group-hover:scale-105 transition-transform" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"></path>
+                    </svg>
+                    <span class="text-[10px] font-bold text-[#005bac] mt-1">詳細</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="bg-white rounded-lg p-6 shadow-sm border border-gray-100 flex flex-col md:flex-row items-stretch justify-between gap-6">
+            <div class="border border-gray-200 rounded p-4 flex items-center justify-center w-full md:w-[180px] shrink-0 min-h-[160px] bg-white">
+                <img src="SRG-S.jpg" alt="SRG-S255 ロールグレーチング" class="max-h-full max-w-full object-contain">
+            </div>
+            <div class="flex-grow flex flex-col">
+                <div class="flex justify-between items-start border-b border-gray-100 pb-2 mb-3">
+                    <div>
+                        <h2 class="text-xl font-bold text-[#007ae6]">SRG-S255 Roll Grating</h2>
+                        <p class="text-xs font-medium text-gray-500 mt-0.5">ロールグレーチング直線タイプ</p>
+                    </div>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-1.5 text-xs text-gray-700">
+                    <div class="flex"><span class="w-20 shrink-0 font-bold text-gray-400">品番</span><span class="font-medium">SRG-S255</span></div>
+                    <div class="flex"><span class="w-20 shrink-0 font-bold text-gray-400">価格</span><span class="font-medium">¥17,300 (税別)/m</span></div>
+                    <div class="flex"><span class="w-20 shrink-0 font-bold text-gray-400">サイズ</span><span class="font-medium">幅 255mm</span></div>
+                    <div class="flex"><span class="w-20 shrink-0 font-bold text-gray-400">カラー</span><span class="font-medium">ベージュ・グレー・ブルー</span></div>
+                </div>
+            </div>
+            <div class="w-full md:w-[110px] shrink-0 flex flex-col items-center md:items-end gap-4 pt-2 md:pt-0">
+                <a href="contact.html" class="w-full bg-[#007ae6] text-white text-center py-3 rounded-full font-bold text-[10px] leading-tight hover:bg-blue-600 transition-colors shadow-sm">お問い合わせ<br>お見積もり</a>
+                <div class="flex flex-col items-center mt-4 md:mt-0 cursor-pointer group">
+                    <svg class="w-6 h-6 text-[#007ae6] group-hover:scale-105 transition-transform" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"></path>
+                    </svg>
+                    <span class="text-[10px] font-bold text-[#005bac] mt-1">詳細</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="bg-white rounded-lg p-6 shadow-sm border border-gray-100 flex flex-col md:flex-row items-stretch justify-between gap-6">
+            <div class="border border-gray-200 rounded p-4 flex items-center justify-center w-full md:w-[180px] shrink-0 min-h-[160px] bg-white">
+                <img src="SRG-S.jpg" alt="SRG-S300 ロールグレーチング" class="max-h-full max-w-full object-contain">
+            </div>
+            <div class="flex-grow flex flex-col">
+                <div class="flex justify-between items-start border-b border-gray-100 pb-2 mb-3">
+                    <div>
+                        <h2 class="text-xl font-bold text-[#007ae6]">SRG-S300 Roll Grating</h2>
+                        <p class="text-xs font-medium text-gray-500 mt-0.5">ロールグレーチング直線タイプ</p>
+                    </div>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-1.5 text-xs text-gray-700">
+                    <div class="flex"><span class="w-20 shrink-0 font-bold text-gray-400">品番</span><span class="font-medium">SRG-S300</span></div>
+                    <div class="flex"><span class="w-20 shrink-0 font-bold text-gray-400">価格</span><span class="font-medium">¥18,300 (税別)/m</span></div>
+                    <div class="flex"><span class="w-20 shrink-0 font-bold text-gray-400">サイズ</span><span class="font-medium">幅 300mm</span></div>
+                    <div class="flex"><span class="w-20 shrink-0 font-bold text-gray-400">カラー</span><span class="font-medium">ベージュ・グレー・ブルー</span></div>
+                </div>
+            </div>
+            <div class="w-full md:w-[110px] shrink-0 flex flex-col items-center md:items-end gap-4 pt-2 md:pt-0">
+                <a href="contact.html" class="w-full bg-[#007ae6] text-white text-center py-3 rounded-full font-bold text-[10px] leading-tight hover:bg-blue-600 transition-colors shadow-sm">お問い合わせ<br>お見積もり</a>
+                <div class="flex flex-col items-center mt-4 md:mt-0 cursor-pointer group">
+                    <svg class="w-6 h-6 text-[#007ae6] group-hover:scale-105 transition-transform" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"></path>
+                    </svg>
+                    <span class="text-[10px] font-bold text-[#005bac] mt-1">詳細</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="bg-white rounded-lg p-6 shadow-sm border border-gray-100 flex flex-col md:flex-row items-stretch justify-between gap-6">
+            <div class="border border-gray-200 rounded p-4 flex items-center justify-center w-full md:w-[180px] shrink-0 min-h-[160px] bg-white">
+                <img src="SRG-R.jpg" alt="SRG-R150 ロールグレーチング" class="max-h-full max-w-full object-contain">
+            </div>
+            <div class="flex-grow flex flex-col">
+                <div class="flex justify-between items-start border-b border-gray-100 pb-2 mb-3">
+                    <div>
+                        <h2 class="text-xl font-bold text-[#007ae6]">SRG-R150 Roll Grating</h2>
+                        <p class="text-xs font-medium text-gray-500 mt-0.5">ロールグレーチング曲線タイプ</p>
+                    </div>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-1.5 text-xs text-gray-700">
+                    <div class="flex"><span class="w-20 shrink-0 font-bold text-gray-400">品番</span><span class="font-medium">SRG-R150</span></div>
+                    <div class="flex"><span class="w-20 shrink-0 font-bold text-gray-400">価格</span><span class="font-medium">¥13,600 (税別)/m</span></div>
+                    <div class="flex"><span class="w-20 shrink-0 font-bold text-gray-400">サイズ</span><span class="font-medium">幅 150mm</span></div>
+                    <div class="flex"><span class="w-20 shrink-0 font-bold text-gray-400">カラー</span><span class="font-medium">ベージュ・グレー・ブルー</span></div>
+                </div>
+            </div>
+            <div class="w-full md:w-[110px] shrink-0 flex flex-col items-center md:items-end gap-4 pt-2 md:pt-0">
+                <a href="contact.html" class="w-full bg-[#007ae6] text-white text-center py-3 rounded-full font-bold text-[10px] leading-tight hover:bg-blue-600 transition-colors shadow-sm">お問い合わせ<br>お見積もり</a>
+                <div class="flex flex-col items-center mt-4 md:mt-0 cursor-pointer group">
+                    <svg class="w-6 h-6 text-[#007ae6] group-hover:scale-105 transition-transform" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"></path>
+                    </svg>
+                    <span class="text-[10px] font-bold text-[#005bac] mt-1">詳細</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="bg-white rounded-lg p-6 shadow-sm border border-gray-100 flex flex-col md:flex-row items-stretch justify-between gap-6">
+            <div class="border border-gray-200 rounded p-4 flex items-center justify-center w-full md:w-[180px] shrink-0 min-h-[160px] bg-white">
+                <img src="SRG-R.jpg" alt="SRG-R180 ロールグレーチング" class="max-h-full max-w-full object-contain">
+            </div>
+            <div class="flex-grow flex flex-col">
+                <div class="flex justify-between items-start border-b border-gray-100 pb-2 mb-3">
+                    <div>
+                        <h2 class="text-xl font-bold text-[#007ae6]">SRG-R180 Roll Grating</h2>
+                        <p class="text-xs font-medium text-gray-500 mt-0.5">ロールグレーチング曲線タイプ</p>
+                    </div>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-1.5 text-xs text-gray-700">
+                    <div class="flex"><span class="w-20 shrink-0 font-bold text-gray-400">品番</span><span class="font-medium">SRG-R180</span></div>
+                    <div class="flex"><span class="w-20 shrink-0 font-bold text-gray-400">価格</span><span class="font-medium">¥15,000 (税別)/m</span></div>
+                    <div class="flex"><span class="w-20 shrink-0 font-bold text-gray-400">サイズ</span><span class="font-medium">幅 180mm</span></div>
+                    <div class="flex"><span class="w-20 shrink-0 font-bold text-gray-400">カラー</span><span class="font-medium">ベージュ・グレー・ブルー</span></div>
+                </div>
+            </div>
+            <div class="w-full md:w-[110px] shrink-0 flex flex-col items-center md:items-end gap-4 pt-2 md:pt-0">
+                <a href="contact.html" class="w-full bg-[#007ae6] text-white text-center py-3 rounded-full font-bold text-[10px] leading-tight hover:bg-blue-600 transition-colors shadow-sm">お問い合わせ<br>お見積もり</a>
+                <div class="flex flex-col items-center mt-4 md:mt-0 cursor-pointer group">
+                    <svg class="w-6 h-6 text-[#007ae6] group-hover:scale-105 transition-transform" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"></path>
+                    </svg>
+                    <span class="text-[10px] font-bold text-[#005bac] mt-1">詳細</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="bg-white rounded-lg p-6 shadow-sm border border-gray-100 flex flex-col md:flex-row items-stretch justify-between gap-6">
+            <div class="border border-gray-200 rounded p-4 flex items-center justify-center w-full md:w-[180px] shrink-0 min-h-[160px] bg-white">
+                <img src="SRG-R.jpg" alt="SRG-R200 ロールグレーチング" class="max-h-full max-w-full object-contain">
+            </div>
+            <div class="flex-grow flex flex-col">
+                <div class="flex justify-between items-start border-b border-gray-100 pb-2 mb-3">
+                    <div>
+                        <h2 class="text-xl font-bold text-[#007ae6]">SRG-R200 Roll Grating</h2>
+                        <p class="text-xs font-medium text-gray-500 mt-0.5">ロールグレーチング曲線タイプ</p>
+                    </div>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-1.5 text-xs text-gray-700">
+                    <div class="flex"><span class="w-20 shrink-0 font-bold text-gray-400">品番</span><span class="font-medium">SRG-R200</span></div>
+                    <div class="flex"><span class="w-20 shrink-0 font-bold text-gray-400">価格</span><span class="font-medium">¥15,000 (税別)/m</span></div>
+                    <div class="flex"><span class="w-20 shrink-0 font-bold text-gray-400">サイズ</span><span class="font-medium">幅 200mm</span></div>
+                    <div class="flex"><span class="w-20 shrink-0 font-bold text-gray-400">カラー</span><span class="font-medium">ベージュ・グレー・ブルー</span></div>
+                </div>
+            </div>
+            <div class="w-full md:w-[110px] shrink-0 flex flex-col items-center md:items-end gap-4 pt-2 md:pt-0">
+                <a href="contact.html" class="w-full bg-[#007ae6] text-white text-center py-3 rounded-full font-bold text-[10px] leading-tight hover:bg-blue-600 transition-colors shadow-sm">お問い合わせ<br>お見積もり</a>
+                <div class="flex flex-col items-center mt-4 md:mt-0 cursor-pointer group">
+                    <svg class="w-6 h-6 text-[#007ae6] group-hover:scale-105 transition-transform" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"></path>
+                    </svg>
+                    <span class="text-[10px] font-bold text-[#005bac] mt-1">詳細</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="bg-white rounded-lg p-6 shadow-sm border border-gray-100 flex flex-col md:flex-row items-stretch justify-between gap-6">
+            <div class="border border-gray-200 rounded p-4 flex items-center justify-center w-full md:w-[180px] shrink-0 min-h-[160px] bg-white">
+                <img src="SRG-R.jpg" alt="SRG-R240 ロールグレーチング" class="max-h-full max-w-full object-contain">
+            </div>
+            <div class="flex-grow flex flex-col">
+                <div class="flex justify-between items-start border-b border-gray-100 pb-2 mb-3">
+                    <div>
+                        <h2 class="text-xl font-bold text-[#007ae6]">SRG-R240 Roll Grating</h2>
+                        <p class="text-xs font-medium text-gray-500 mt-0.5">ロールグレーチング曲線タイプ</p>
+                    </div>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-1.5 text-xs text-gray-700">
+                    <div class="flex"><span class="w-20 shrink-0 font-bold text-gray-400">品番</span><span class="font-medium">SRG-R240</span></div>
+                    <div class="flex"><span class="w-20 shrink-0 font-bold text-gray-400">価格</span><span class="font-medium">¥16,100 (税別)/m</span></div>
+                    <div class="flex"><span class="w-20 shrink-0 font-bold text-gray-400">サイズ</span><span class="font-medium">幅 240mm</span></div>
+                    <div class="flex"><span class="w-20 shrink-0 font-bold text-gray-400">カラー</span><span class="font-medium">ベージュ・グレー・ブルー</span></div>
+                </div>
+            </div>
+            <div class="w-full md:w-[110px] shrink-0 flex flex-col items-center md:items-end gap-4 pt-2 md:pt-0">
+                <a href="contact.html" class="w-full bg-[#007ae6] text-white text-center py-3 rounded-full font-bold text-[10px] leading-tight hover:bg-blue-600 transition-colors shadow-sm">お問い合わせ<br>お見積もり</a>
+                <div class="flex flex-col items-center mt-4 md:mt-0 cursor-pointer group">
+                    <svg class="w-6 h-6 text-[#007ae6] group-hover:scale-105 transition-transform" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"></path>
+                    </svg>
+                    <span class="text-[10px] font-bold text-[#005bac] mt-1">詳細</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="bg-white rounded-lg p-6 shadow-sm border border-gray-100 flex flex-col md:flex-row items-stretch justify-between gap-6">
+            <div class="border border-gray-200 rounded p-4 flex items-center justify-center w-full md:w-[180px] shrink-0 min-h-[160px] bg-white">
+                <img src="SRG-R.jpg" alt="SRG-R250 ロールグレーチング" class="max-h-full max-w-full object-contain">
+            </div>
+            <div class="flex-grow flex flex-col">
+                <div class="flex justify-between items-start border-b border-gray-100 pb-2 mb-3">
+                    <div>
+                        <h2 class="text-xl font-bold text-[#007ae6]">SRG-R250 Roll Grating</h2>
+                        <p class="text-xs font-medium text-gray-500 mt-0.5">ロールグレーチング曲線タイプ</p>
+                    </div>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-1.5 text-xs text-gray-700">
+                    <div class="flex"><span class="w-20 shrink-0 font-bold text-gray-400">品番</span><span class="font-medium">SRG-R250</span></div>
+                    <div class="flex"><span class="w-20 shrink-0 font-bold text-gray-400">価格</span><span class="font-medium">¥16,600 (税別)/m</span></div>
+                    <div class="flex"><span class="w-20 shrink-0 font-bold text-gray-400">サイズ</span><span class="font-medium">幅 250mm</span></div>
+                    <div class="flex"><span class="w-20 shrink-0 font-bold text-gray-400">カラー</span><span class="font-medium">ベージュ・グレー・ブルー</span></div>
+                </div>
+            </div>
+            <div class="w-full md:w-[110px] shrink-0 flex flex-col items-center md:items-end gap-4 pt-2 md:pt-0">
+                <a href="contact.html" class="w-full bg-[#007ae6] text-white text-center py-3 rounded-full font-bold text-[10px] leading-tight hover:bg-blue-600 transition-colors shadow-sm">お問い合わせ<br>お見積もり</a>
+                <div class="flex flex-col items-center mt-4 md:mt-0 cursor-pointer group">
+                    <svg class="w-6 h-6 text-[#007ae6] group-hover:scale-105 transition-transform" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"></path>
+                    </svg>
+                    <span class="text-[10px] font-bold text-[#005bac] mt-1">詳細</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="bg-white rounded-lg p-6 shadow-sm border border-gray-100 flex flex-col md:flex-row items-stretch justify-between gap-6">
+            <div class="border border-gray-200 rounded p-4 flex items-center justify-center w-full md:w-[180px] shrink-0 min-h-[160px] bg-white">
+                <img src="SRG-R.jpg" alt="SRG-R255 ロールグレーチング" class="max-h-full max-w-full object-contain">
+            </div>
+            <div class="flex-grow flex flex-col">
+                <div class="flex justify-between items-start border-b border-gray-100 pb-2 mb-3">
+                    <div>
+                        <h2 class="text-xl font-bold text-[#007ae6]">SRG-R255 Roll Grating</h2>
+                        <p class="text-xs font-medium text-gray-500 mt-0.5">ロールグレーチング曲線タイプ</p>
+                    </div>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-1.5 text-xs text-gray-700">
+                    <div class="flex"><span class="w-20 shrink-0 font-bold text-gray-400">品番</span><span class="font-medium">SRG-R255</span></div>
+                    <div class="flex"><span class="w-20 shrink-0 font-bold text-gray-400">価格</span><span class="font-medium">¥17,300 (税別)/m</span></div>
+                    <div class="flex"><span class="w-20 shrink-0 font-bold text-gray-400">サイズ</span><span class="font-medium">幅 255mm</span></div>
+                    <div class="flex"><span class="w-20 shrink-0 font-bold text-gray-400">カラー</span><span class="font-medium">ベージュ・グレー・ブルー</span></div>
+                </div>
+            </div>
+            <div class="w-full md:w-[110px] shrink-0 flex flex-col items-center md:items-end gap-4 pt-2 md:pt-0">
+                <a href="contact.html" class="w-full bg-[#007ae6] text-white text-center py-3 rounded-full font-bold text-[10px] leading-tight hover:bg-blue-600 transition-colors shadow-sm">お問い合わせ<br>お見積もり</a>
+                <div class="flex flex-col items-center mt-4 md:mt-0 cursor-pointer group">
+                    <svg class="w-6 h-6 text-[#007ae6] group-hover:scale-105 transition-transform" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"></path>
+                    </svg>
+                    <span class="text-[10px] font-bold text-[#005bac] mt-1">詳細</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="bg-white rounded-lg p-6 shadow-sm border border-gray-100 flex flex-col md:flex-row items-stretch justify-between gap-6">
+            <div class="border border-gray-200 rounded p-4 flex items-center justify-center w-full md:w-[180px] shrink-0 min-h-[160px] bg-white">
+                <img src="SRG-R.jpg" alt="SRG-R300 ロールグレーチング" class="max-h-full max-w-full object-contain">
+            </div>
+            <div class="flex-grow flex flex-col">
+                <div class="flex justify-between items-start border-b border-gray-100 pb-2 mb-3">
+                    <div>
+                        <h2 class="text-xl font-bold text-[#007ae6]">SRG-R300 Roll Grating</h2>
+                        <p class="text-xs font-medium text-gray-500 mt-0.5">ロールグレーチング曲線タイプ</p>
+                    </div>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-1.5 text-xs text-gray-700">
+                    <div class="flex"><span class="w-20 shrink-0 font-bold text-gray-400">品番</span><span class="font-medium">SRG-R300</span></div>
+                    <div class="flex"><span class="w-20 shrink-0 font-bold text-gray-400">価格</span><span class="font-medium">¥18,300 (税別)/m</span></div>
+                    <div class="flex"><span class="w-20 shrink-0 font-bold text-gray-400">サイズ</span><span class="font-medium">幅 300mm</span></div>
+                    <div class="flex"><span class="w-20 shrink-0 font-bold text-gray-400">カラー</span><span class="font-medium">ベージュ・グレー・ブルー</span></div>
+                </div>
+            </div>
+            <div class="w-full md:w-[110px] shrink-0 flex flex-col items-center md:items-end gap-4 pt-2 md:pt-0">
+                <a href="contact.html" class="w-full bg-[#007ae6] text-white text-center py-3 rounded-full font-bold text-[10px] leading-tight hover:bg-blue-600 transition-colors shadow-sm">お問い合わせ<br>お見積もり</a>
+                <div class="flex flex-col items-center mt-4 md:mt-0 cursor-pointer group">
+                    <svg class="w-6 h-6 text-[#007ae6] group-hover:scale-105 transition-transform" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"></path>
+                    </svg>
+                    <span class="text-[10px] font-bold text-[#005bac] mt-1">詳細</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="bg-white rounded-lg p-6 shadow-sm border border-gray-100 flex flex-col md:flex-row items-stretch justify-between gap-6">
+            <div class="border border-gray-200 rounded p-4 flex items-center justify-center w-full md:w-[180px] shrink-0 min-h-[160px] bg-white">
+                <img src="SBC-302-312.jpg" alt="SBC-302-312 ホームベンチ" class="max-h-full max-w-full object-contain">
+            </div>
+            <div class="flex-grow flex flex-col">
+                <div class="flex justify-between items-start border-b border-gray-100 pb-2 mb-3">
+                    <div>
+                        <h2 class="text-xl font-bold text-[#007ae6]">SBC-302-312 Home Bench</h2>
+                        <p class="text-xs font-medium text-gray-500 mt-0.5">ホームベンチ</p>
+                    </div>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-1.5 text-xs text-gray-700">
+                    <div class="flex"><span class="w-20 shrink-0 font-bold text-gray-400">品番</span><span class="font-medium">SBC-302-312</span></div>
+                    <div class="flex"><span class="w-20 shrink-0 font-bold text-gray-400">カラー</span><span class="font-medium">青・白・黄</span></div>
+                    <div class="flex"><span class="w-20 shrink-0 font-bold text-gray-400">価格</span><span class="font-medium">¥39,700 (税別)</span></div>
+                    <div class="flex md:col-span-2"><span class="w-20 shrink-0 font-bold text-gray-400">素材</span><span class="font-medium">座面: ポリプロピレン　脚: ステンレス角パイプ</span></div>
+                    <div class="flex"><span class="w-20 shrink-0 font-bold text-gray-400">サイズ</span><span class="font-medium">W1,206&times;D400&times;H365mm</span></div>
+                    <div class="flex"><span class="w-20 shrink-0 font-bold text-gray-400">重量</span><span class="font-medium">7.8kg</span></div>
+                </div>
+            </div>
+            <div class="w-full md:w-[110px] shrink-0 flex flex-col items-center md:items-end gap-4 pt-2 md:pt-0">
+                <a href="contact.html" class="w-full bg-[#007ae6] text-white text-center py-3 rounded-full font-bold text-[10px] leading-tight hover:bg-blue-600 transition-colors shadow-sm">お問い合わせ<br>お見積もり</a>
+                <div class="flex flex-col items-center mt-4 md:mt-0 cursor-pointer group">
+                    <svg class="w-6 h-6 text-[#007ae6] group-hover:scale-105 transition-transform" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"></path>
+                    </svg>
+                    <span class="text-[10px] font-bold text-[#005bac] mt-1">詳細</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="bg-white rounded-lg p-6 shadow-sm border border-gray-100 flex flex-col md:flex-row items-stretch justify-between gap-6">
+            <div class="border border-gray-200 rounded p-4 flex items-center justify-center w-full md:w-[180px] shrink-0 min-h-[160px] bg-white">
+                <img src="SBC-302-315.jpg" alt="SBC-302-315 ホームベンチ" class="max-h-full max-w-full object-contain">
+            </div>
+            <div class="flex-grow flex flex-col">
+                <div class="flex justify-between items-start border-b border-gray-100 pb-2 mb-3">
+                    <div>
+                        <h2 class="text-xl font-bold text-[#007ae6]">SBC-302-315 Home Bench</h2>
+                        <p class="text-xs font-medium text-gray-500 mt-0.5">ホームベンチ</p>
+                    </div>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-1.5 text-xs text-gray-700">
+                    <div class="flex"><span class="w-20 shrink-0 font-bold text-gray-400">品番</span><span class="font-medium">SBC-302-315</span></div>
+                    <div class="flex"><span class="w-20 shrink-0 font-bold text-gray-400">カラー</span><span class="font-medium">青・白・黄</span></div>
+                    <div class="flex"><span class="w-20 shrink-0 font-bold text-gray-400">価格</span><span class="font-medium">¥54,800 (税別)</span></div>
+                    <div class="flex md:col-span-2"><span class="w-20 shrink-0 font-bold text-gray-400">素材</span><span class="font-medium">座面: ポリプロピレン　脚: ステンレス角パイプ</span></div>
+                    <div class="flex"><span class="w-20 shrink-0 font-bold text-gray-400">サイズ</span><span class="font-medium">W1,503&times;D400&times;H365mm</span></div>
+                    <div class="flex"><span class="w-20 shrink-0 font-bold text-gray-400">重量</span><span class="font-medium">10.4kg</span></div>
+                </div>
+            </div>
+            <div class="w-full md:w-[110px] shrink-0 flex flex-col items-center md:items-end gap-4 pt-2 md:pt-0">
+                <a href="contact.html" class="w-full bg-[#007ae6] text-white text-center py-3 rounded-full font-bold text-[10px] leading-tight hover:bg-blue-600 transition-colors shadow-sm">お問い合わせ<br>お見積もり</a>
+                <div class="flex flex-col items-center mt-4 md:mt-0 cursor-pointer group">
+                    <svg class="w-6 h-6 text-[#007ae6] group-hover:scale-105 transition-transform" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"></path>
+                    </svg>
+                    <span class="text-[10px] font-bold text-[#005bac] mt-1">詳細</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="bg-white rounded-lg p-6 shadow-sm border border-gray-100 flex flex-col md:flex-row items-stretch justify-between gap-6">
+            <div class="border border-gray-200 rounded p-4 flex items-center justify-center w-full md:w-[180px] shrink-0 min-h-[160px] bg-white">
+                <img src="SBC-302-318.jpg" alt="SBC-302-318 ホームベンチ" class="max-h-full max-w-full object-contain">
+            </div>
+            <div class="flex-grow flex flex-col">
+                <div class="flex justify-between items-start border-b border-gray-100 pb-2 mb-3">
+                    <div>
+                        <h2 class="text-xl font-bold text-[#007ae6]">SBC-302-318 Home Bench</h2>
+                        <p class="text-xs font-medium text-gray-500 mt-0.5">ホームベンチ</p>
+                    </div>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-1.5 text-xs text-gray-700">
+                    <div class="flex"><span class="w-20 shrink-0 font-bold text-gray-400">品番</span><span class="font-medium">SBC-302-318</span></div>
+                    <div class="flex"><span class="w-20 shrink-0 font-bold text-gray-400">カラー</span><span class="font-medium">青・白・黄</span></div>
+                    <div class="flex"><span class="w-20 shrink-0 font-bold text-gray-400">価格</span><span class="font-medium">¥58,000 (税別)</span></div>
+                    <div class="flex md:col-span-2"><span class="w-20 shrink-0 font-bold text-gray-400">素材</span><span class="font-medium">座面: ポリプロピレン　脚: ステンレス角パイプ</span></div>
+                    <div class="flex"><span class="w-20 shrink-0 font-bold text-gray-400">サイズ</span><span class="font-medium">W1,801&times;D400&times;H365mm</span></div>
+                    <div class="flex"><span class="w-20 shrink-0 font-bold text-gray-400">重量</span><span class="font-medium">11.9kg</span></div>
+                </div>
+            </div>
+            <div class="w-full md:w-[110px] shrink-0 flex flex-col items-center md:items-end gap-4 pt-2 md:pt-0">
+                <a href="contact.html" class="w-full bg-[#007ae6] text-white text-center py-3 rounded-full font-bold text-[10px] leading-tight hover:bg-blue-600 transition-colors shadow-sm">お問い合わせ<br>お見積もり</a>
+                <div class="flex flex-col items-center mt-4 md:mt-0 cursor-pointer group">
+                    <svg class="w-6 h-6 text-[#007ae6] group-hover:scale-105 transition-transform" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"></path>
+                    </svg>
+                    <span class="text-[10px] font-bold text-[#005bac] mt-1">詳細</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="bg-white rounded-lg p-6 shadow-sm border border-gray-100 flex flex-col md:flex-row items-stretch justify-between gap-6">
+            <div class="border border-gray-200 rounded p-4 flex items-center justify-center w-full md:w-[180px] shrink-0 min-h-[160px] bg-white">
+                <img src="SSP-83L.jpg" alt="SSP-83L スイトール" class="max-h-full max-w-full object-contain">
+            </div>
+            <div class="flex-grow flex flex-col">
+                <div class="flex justify-between items-start border-b border-gray-100 pb-2 mb-3">
+                    <div>
+                        <h2 class="text-xl font-bold text-[#007ae6]">SSP-83L SWITOL</h2>
+                        <p class="text-xs font-medium text-gray-500 mt-0.5">スイトール プールクリーナー</p>
+                    </div>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-1.5 text-xs text-gray-700">
+                    <div class="flex"><span class="w-20 shrink-0 font-bold text-gray-400">品番</span><span class="font-medium">SSP-83L</span></div>
+                    <div class="flex"><span class="w-20 shrink-0 font-bold text-gray-400">電源</span><span class="font-medium">単相 100V</span></div>
+                    <div class="flex"><span class="w-20 shrink-0 font-bold text-gray-400">価格</span><span class="font-medium">¥590,000 (税別)</span></div>
+                    <div class="flex"><span class="w-20 shrink-0 font-bold text-gray-400">出力</span><span class="font-medium">400W</span></div>
+                    <div class="flex"><span class="w-20 shrink-0 font-bold text-gray-400">サイズ</span><span class="font-medium">400&times;400&times;490mm</span></div>
+                    <div class="flex"><span class="w-20 shrink-0 font-bold text-gray-400">消費電力</span><span class="font-medium">690W/60Hz 690W/50Hz</span></div>
+                    <div class="flex"><span class="w-20 shrink-0 font-bold text-gray-400">重量</span><span class="font-medium">17kg</span></div>
+                    <div class="flex"><span class="w-20 shrink-0 font-bold text-gray-400">仕様</span><span class="font-medium">手動式浮上タイプ</span></div>
+                </div>
+            </div>
+            <div class="w-full md:w-[110px] shrink-0 flex flex-col items-center md:items-end gap-4 pt-2 md:pt-0">
+                <a href="contact.html" class="w-full bg-[#007ae6] text-white text-center py-3 rounded-full font-bold text-[10px] leading-tight hover:bg-blue-600 transition-colors shadow-sm">お問い合わせ<br>お見積もり</a>
+                <div class="flex flex-col items-center mt-4 md:mt-0 cursor-pointer group">
+                    <svg class="w-6 h-6 text-[#007ae6] group-hover:scale-105 transition-transform" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"></path>
+                    </svg>
+                    <span class="text-[10px] font-bold text-[#005bac] mt-1">詳細</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="bg-white rounded-lg p-6 shadow-sm border border-gray-100 flex flex-col md:flex-row items-stretch justify-between gap-6">
+            <div class="border border-gray-200 rounded p-4 flex items-center justify-center w-full md:w-[180px] shrink-0 min-h-[160px] bg-white">
+                <img src="SSP-64.jpg" alt="SSP-64 スイトールミニ" class="max-h-full max-w-full object-contain">
+            </div>
+            <div class="flex-grow flex flex-col">
+                <div class="flex justify-between items-start border-b border-gray-100 pb-2 mb-3">
+                    <div>
+                        <h2 class="text-xl font-bold text-[#007ae6]">SSP-64 SWITOL mini</h2>
+                        <p class="text-xs font-medium text-gray-500 mt-0.5">スイトールミニ</p>
+                    </div>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-1.5 text-xs text-gray-700">
+                    <div class="flex"><span class="w-20 shrink-0 font-bold text-gray-400">品番</span><span class="font-medium">SSP-64</span></div>
+                    <div class="flex"><span class="w-20 shrink-0 font-bold text-gray-400">電源</span><span class="font-medium">単相 100V</span></div>
+                    <div class="flex"><span class="w-20 shrink-0 font-bold text-gray-400">価格</span><span class="font-medium">¥440,000 (税別)</span></div>
+                    <div class="flex"><span class="w-20 shrink-0 font-bold text-gray-400">出力</span><span class="font-medium">150W</span></div>
+                    <div class="flex"><span class="w-20 shrink-0 font-bold text-gray-400">サイズ</span><span class="font-medium">300&times;300&times;300mm</span></div>
+                    <div class="flex"><span class="w-20 shrink-0 font-bold text-gray-400">消費電力</span><span class="font-medium">301W/60Hz 305W/50Hz</span></div>
+                    <div class="flex"><span class="w-20 shrink-0 font-bold text-gray-400">重量</span><span class="font-medium">6g</span></div>
+                    <div class="flex"><span class="w-20 shrink-0 font-bold text-gray-400">仕様</span><span class="font-medium">手動式浮上タイプ</span></div>
+                </div>
+            </div>
+            <div class="w-full md:w-[110px] shrink-0 flex flex-col items-center md:items-end gap-4 pt-2 md:pt-0">
+                <a href="contact.html" class="w-full bg-[#007ae6] text-white text-center py-3 rounded-full font-bold text-[10px] leading-tight hover:bg-blue-600 transition-colors shadow-sm">お問い合わせ<br>お見積もり</a>
+                <div class="flex flex-col items-center mt-4 md:mt-0 cursor-pointer group">
+                    <svg class="w-6 h-6 text-[#007ae6] group-hover:scale-105 transition-transform" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"></path>
+                    </svg>
+                    <span class="text-[10px] font-bold text-[#005bac] mt-1">詳細</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="bg-white rounded-lg p-6 shadow-sm border border-gray-100 flex flex-col md:flex-row items-stretch justify-between gap-6">
+            <div class="border border-gray-200 rounded p-4 flex items-center justify-center w-full md:w-[180px] shrink-0 min-h-[160px] bg-white">
+                <img src="SSP-B.jpg" alt="SSP-B バックフィルター" class="max-h-full max-w-full object-contain">
+            </div>
+            <div class="flex-grow flex flex-col">
+                <div class="flex justify-between items-start border-b border-gray-100 pb-2 mb-3">
+                    <div>
+                        <h2 class="text-xl font-bold text-[#007ae6]">SSP-B Back Filter</h2>
+                        <p class="text-xs font-medium text-gray-500 mt-0.5">バックフィルター</p>
+                    </div>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-1.5 text-xs text-gray-700">
+                    <div class="flex"><span class="w-20 shrink-0 font-bold text-gray-400">品番</span><span class="font-medium">SSP-B</span></div>
+                    <div class="flex"><span class="w-20 shrink-0 font-bold text-gray-400">価格</span><span class="font-medium">¥30,000 (税別)</span></div>
+                    <div class="flex md:col-span-2"><span class="w-20 shrink-0 font-bold text-gray-400">適応品番</span><span class="font-medium">SSP-83L / SSP-64</span></div>
+                </div>
+            </div>
+            <div class="w-full md:w-[110px] shrink-0 flex flex-col items-center md:items-end gap-4 pt-2 md:pt-0">
+                <a href="contact.html" class="w-full bg-[#007ae6] text-white text-center py-3 rounded-full font-bold text-[10px] leading-tight hover:bg-blue-600 transition-colors shadow-sm">お問い合わせ<br>お見積もり</a>
+                <div class="flex flex-col items-center mt-4 md:mt-0 cursor-pointer group">
+                    <svg class="w-6 h-6 text-[#007ae6] group-hover:scale-105 transition-transform" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"></path>
+                    </svg>
+                    <span class="text-[10px] font-bold text-[#005bac] mt-1">詳細</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="bg-white rounded-lg p-6 shadow-sm border border-gray-100 flex flex-col md:flex-row items-stretch justify-between gap-6">
+            <div class="border border-gray-200 rounded p-4 flex items-center justify-center w-full md:w-[180px] shrink-0 min-h-[160px] bg-white">
+                <img src="SHSD-8-HS.jpg" alt="SHSD-8-HS 水着専用脱水機" class="max-h-full max-w-full object-contain">
+            </div>
+            <div class="flex-grow flex flex-col">
+                <div class="flex justify-between items-start border-b border-gray-100 pb-2 mb-3">
+                    <div>
+                        <h2 class="text-xl font-bold text-[#007ae6]">SHSD-8-HS Swim Suit Spin Dryer</h2>
+                        <p class="text-xs font-medium text-gray-500 mt-0.5">水着専用脱水機 直接排水型</p>
+                    </div>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-1.5 text-xs text-gray-700">
+                    <div class="flex"><span class="w-20 shrink-0 font-bold text-gray-400">品番</span><span class="font-medium">SHSD-8-HS</span></div>
+                    <div class="flex"><span class="w-20 shrink-0 font-bold text-gray-400">カラー</span><span class="font-medium">ステンレスヘアライン</span></div>
+                    <div class="flex"><span class="w-20 shrink-0 font-bold text-gray-400">価格</span><span class="font-medium">¥417,000 (税別)</span></div>
+                    <div class="flex"><span class="w-20 shrink-0 font-bold text-gray-400">水槽寸法</span><span class="font-medium">Φ127&times;170mm</span></div>
+                    <div class="flex"><span class="w-20 shrink-0 font-bold text-gray-400">サイズ</span><span class="font-medium">W370&times;D370&times;H872mm</span></div>
+                    <div class="flex md:col-span-2"><span class="w-20 shrink-0 font-bold text-gray-400">素材</span><span class="font-medium">本体: ステンレス　上部蓋・枠: プラスチック</span></div>
+                    <div class="flex"><span class="w-20 shrink-0 font-bold text-gray-400">重量</span><span class="font-medium">25kg</span></div>
+                </div>
+            </div>
+            <div class="w-full md:w-[110px] shrink-0 flex flex-col items-center md:items-end gap-4 pt-2 md:pt-0">
+                <a href="contact.html" class="w-full bg-[#007ae6] text-white text-center py-3 rounded-full font-bold text-[10px] leading-tight hover:bg-blue-600 transition-colors shadow-sm">お問い合わせ<br>お見積もり</a>
+                <div class="flex flex-col items-center mt-4 md:mt-0 cursor-pointer group">
+                    <svg class="w-6 h-6 text-[#007ae6] group-hover:scale-105 transition-transform" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"></path>
+                    </svg>
+                    <span class="text-[10px] font-bold text-[#005bac] mt-1">詳細</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="bg-white rounded-lg p-6 shadow-sm border border-gray-100 flex flex-col md:flex-row items-stretch justify-between gap-6">
+            <div class="border border-gray-200 rounded p-4 flex items-center justify-center w-full md:w-[180px] shrink-0 min-h-[160px] bg-white">
+                <img src="SHSD-8-GS.jpg" alt="SHSD-8-GS 水着専用脱水機" class="max-h-full max-w-full object-contain">
+            </div>
+            <div class="flex-grow flex flex-col">
+                <div class="flex justify-between items-start border-b border-gray-100 pb-2 mb-3">
+                    <div>
+                        <h2 class="text-xl font-bold text-[#007ae6]">SHSD-8-GS Swim Suit Spin Dryer</h2>
+                        <p class="text-xs font-medium text-gray-500 mt-0.5">水着専用脱水機 排水設備不要型</p>
+                    </div>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-1.5 text-xs text-gray-700">
+                    <div class="flex"><span class="w-20 shrink-0 font-bold text-gray-400">品番</span><span class="font-medium">SHSD-8-GS</span></div>
+                    <div class="flex"><span class="w-20 shrink-0 font-bold text-gray-400">カラー</span><span class="font-medium">ステンレスヘアライン</span></div>
+                    <div class="flex"><span class="w-20 shrink-0 font-bold text-gray-400">価格</span><span class="font-medium">¥490,000 (税別)</span></div>
+                    <div class="flex"><span class="w-20 shrink-0 font-bold text-gray-400">水槽寸法</span><span class="font-medium">Φ127&times;170mm</span></div>
+                    <div class="flex"><span class="w-20 shrink-0 font-bold text-gray-400">サイズ</span><span class="font-medium">W370&times;D370&times;H870mm</span></div>
+                    <div class="flex md:col-span-2"><span class="w-20 shrink-0 font-bold text-gray-400">素材</span><span class="font-medium">本体: ステンレス　上部蓋・枠: プラスチック</span></div>
+                    <div class="flex"><span class="w-20 shrink-0 font-bold text-gray-400">重量</span><span class="font-medium">25kg</span></div>
+                </div>
+            </div>
+            <div class="w-full md:w-[110px] shrink-0 flex flex-col items-center md:items-end gap-4 pt-2 md:pt-0">
+                <a href="contact.html" class="w-full bg-[#007ae6] text-white text-center py-3 rounded-full font-bold text-[10px] leading-tight hover:bg-blue-600 transition-colors shadow-sm">お問い合わせ<br>お見積もり</a>
+                <div class="flex flex-col items-center mt-4 md:mt-0 cursor-pointer group">
+                    <svg class="w-6 h-6 text-[#007ae6] group-hover:scale-105 transition-transform" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"></path>
+                    </svg>
+                    <span class="text-[10px] font-bold text-[#005bac] mt-1">詳細</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="bg-white rounded-lg p-6 shadow-sm border border-gray-100 flex flex-col md:flex-row items-stretch justify-between gap-6">
+            <div class="border border-gray-200 rounded p-4 flex items-center justify-center w-full md:w-[180px] shrink-0 min-h-[160px] bg-white">
+                <img src="SHSD-2-3.jpg" alt="SHSD-2-3 貯水槽" class="max-h-full max-w-full object-contain">
+            </div>
+            <div class="flex-grow flex flex-col">
+                <div class="flex justify-between items-start border-b border-gray-100 pb-2 mb-3">
+                    <div>
+                        <h2 class="text-xl font-bold text-[#007ae6]">SHSD-2-3 Water Tank</h2>
+                        <p class="text-xs font-medium text-gray-500 mt-0.5">水位センサー付き貯水槽</p>
+                    </div>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-1.5 text-xs text-gray-700">
+                    <div class="flex"><span class="w-20 shrink-0 font-bold text-gray-400">品番</span><span class="font-medium">SHSD-2-3</span></div>
+                    <div class="flex"><span class="w-20 shrink-0 font-bold text-gray-400">価格</span><span class="font-medium">¥33,000 (税別)</span></div>
+                    <div class="flex"><span class="w-20 shrink-0 font-bold text-gray-400">サイズ</span><span class="font-medium">W245&times;D380&times;H222mm</span></div>
+                    <div class="flex md:col-span-2"><span class="w-20 shrink-0 font-bold text-gray-400">備考</span><span class="font-medium">10ℓ満水感知安全装置付き</span></div>
+                </div>
+            </div>
+            <div class="w-full md:w-[110px] shrink-0 flex flex-col items-center md:items-end gap-4 pt-2 md:pt-0">
+                <a href="contact.html" class="w-full bg-[#007ae6] text-white text-center py-3 rounded-full font-bold text-[10px] leading-tight hover:bg-blue-600 transition-colors shadow-sm">お問い合わせ<br>お見積もり</a>
+                <div class="flex flex-col items-center mt-4 md:mt-0 cursor-pointer group">
+                    <svg class="w-6 h-6 text-[#007ae6] group-hover:scale-105 transition-transform" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"></path>
+                    </svg>
+                    <span class="text-[10px] font-bold text-[#005bac] mt-1">詳細</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="bg-white rounded-lg p-6 shadow-sm border border-gray-100 flex flex-col md:flex-row items-stretch justify-between gap-6">
+            <div class="border border-gray-200 rounded p-4 flex items-center justify-center w-full md:w-[180px] shrink-0 min-h-[160px] bg-white">
+                <img src="SBC-309.jpg" alt="SBC-309 レスキューボードベンチ" class="max-h-full max-w-full object-contain">
+            </div>
+            <div class="flex-grow flex flex-col">
+                <div class="flex justify-between items-start border-b border-gray-100 pb-2 mb-3">
+                    <div>
+                        <h2 class="text-xl font-bold text-[#007ae6]">SBC-309 Rescue Board Bench</h2>
+                        <p class="text-xs font-medium text-gray-500 mt-0.5">レスキューボードベンチ</p>
+                    </div>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-1.5 text-xs text-gray-700">
+                    <div class="flex"><span class="w-20 shrink-0 font-bold text-gray-400">品番</span><span class="font-medium">SBC-309</span></div>
+                    <div class="flex"><span class="w-20 shrink-0 font-bold text-gray-400">価格</span><span class="font-medium">¥58,000 (税別)</span></div>
+                    <div class="flex md:col-span-2"><span class="w-20 shrink-0 font-bold text-gray-400">サイズ</span><span class="font-medium">ベンチ時 W1,780&times;D460&times;H380mm<br>担架時 W1,780&times;D430&times;H81mm</span></div>
+                    <div class="flex md:col-span-2"><span class="w-20 shrink-0 font-bold text-gray-400">重量</span><span class="font-medium">ベンチ時 22.5kg / 担架時 7.5kg</span></div>
+                    <div class="flex"><span class="w-20 shrink-0 font-bold text-gray-400">耐荷重</span><span class="font-medium">約100kg（担架時）</span></div>
+                    <div class="flex"><span class="w-20 shrink-0 font-bold text-gray-400">カラー</span><span class="font-medium">オレンジ・ブルー・グレー</span></div>
+                </div>
+            </div>
+            <div class="w-full md:w-[110px] shrink-0 flex flex-col items-center md:items-end gap-4 pt-2 md:pt-0">
+                <a href="contact.html" class="w-full bg-[#007ae6] text-white text-center py-3 rounded-full font-bold text-[10px] leading-tight hover:bg-blue-600 transition-colors shadow-sm">お問い合わせ<br>お見積もり</a>
+                <div class="flex flex-col items-center mt-4 md:mt-0 cursor-pointer group">
+                    <svg class="w-6 h-6 text-[#007ae6] group-hover:scale-105 transition-transform" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"></path>
+                    </svg>
+                    <span class="text-[10px] font-bold text-[#005bac] mt-1">詳細</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="bg-white rounded-lg p-6 shadow-sm border border-gray-100 flex flex-col md:flex-row items-stretch justify-between gap-6">
+            <div class="border border-gray-200 rounded p-4 flex items-center justify-center w-full md:w-[180px] shrink-0 min-h-[160px] bg-white">
+                <img src="SLT-001US.jpg" alt="SLT-001US ライフガードチューブ" class="max-h-full max-w-full object-contain">
+            </div>
+            <div class="flex-grow flex flex-col">
+                <div class="flex justify-between items-start border-b border-gray-100 pb-2 mb-3">
+                    <div>
+                        <h2 class="text-xl font-bold text-[#007ae6]">SLT-001US Life Guard Tube</h2>
+                        <p class="text-xs font-medium text-gray-500 mt-0.5">ライフガードチューブ</p>
+                    </div>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-1.5 text-xs text-gray-700">
+                    <div class="flex"><span class="w-20 shrink-0 font-bold text-gray-400">品番</span><span class="font-medium">SLT-001US</span></div>
+                    <div class="flex"><span class="w-20 shrink-0 font-bold text-gray-400">価格</span><span class="font-medium">¥41,600 (税別)</span></div>
+                    <div class="flex"><span class="w-20 shrink-0 font-bold text-gray-400">サイズ</span><span class="font-medium">1,000&times;150&times;75mm</span></div>
+                    <div class="flex"><span class="w-20 shrink-0 font-bold text-gray-400">カラー</span><span class="font-medium">レッド</span></div>
+                </div>
+            </div>
+            <div class="w-full md:w-[110px] shrink-0 flex flex-col items-center md:items-end gap-4 pt-2 md:pt-0">
+                <a href="contact.html" class="w-full bg-[#007ae6] text-white text-center py-3 rounded-full font-bold text-[10px] leading-tight hover:bg-blue-600 transition-colors shadow-sm">お問い合わせ<br>お見積もり</a>
+                <div class="flex flex-col items-center mt-4 md:mt-0 cursor-pointer group">
+                    <svg class="w-6 h-6 text-[#007ae6] group-hover:scale-105 transition-transform" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"></path>
+                    </svg>
+                    <span class="text-[10px] font-bold text-[#005bac] mt-1">詳細</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="bg-white rounded-lg p-6 shadow-sm border border-gray-100 flex flex-col md:flex-row items-stretch justify-between gap-6">
+            <div class="border border-gray-200 rounded p-4 flex items-center justify-center w-full md:w-[180px] shrink-0 min-h-[160px] bg-white">
+                <img src="SSB-DX.jpg" alt="SSB-DX スパインボード" class="max-h-full max-w-full object-contain">
+            </div>
+            <div class="flex-grow flex flex-col">
+                <div class="flex justify-between items-start border-b border-gray-100 pb-2 mb-3">
+                    <div>
+                        <h2 class="text-xl font-bold text-[#007ae6]">SSB-DX Spine Board</h2>
+                        <p class="text-xs font-medium text-gray-500 mt-0.5">スパインボード DX セット</p>
+                    </div>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-1.5 text-xs text-gray-700">
+                    <div class="flex"><span class="w-20 shrink-0 font-bold text-gray-400">品番</span><span class="font-medium">SSB-DX</span></div>
+                    <div class="flex"><span class="w-20 shrink-0 font-bold text-gray-400">耐荷重</span><span class="font-medium">159kg</span></div>
+                    <div class="flex"><span class="w-20 shrink-0 font-bold text-gray-400">価格</span><span class="font-medium">¥100,000 (税別)</span></div>
+                    <div class="flex"><span class="w-20 shrink-0 font-bold text-gray-400">素材</span><span class="font-medium">プラスチック</span></div>
+                    <div class="flex"><span class="w-20 shrink-0 font-bold text-gray-400">サイズ</span><span class="font-medium">W460&times;L1,840&times;H64mm</span></div>
+                    <div class="flex"><span class="w-20 shrink-0 font-bold text-gray-400">付属品</span><span class="font-medium">頭部固定具 1個<br>身体固定ベルト 3本</span></div>
+                    <div class="flex"><span class="w-20 shrink-0 font-bold text-gray-400">重量</span><span class="font-medium">7.3kg</span></div>
+                </div>
+            </div>
+            <div class="w-full md:w-[110px] shrink-0 flex flex-col items-center md:items-end gap-4 pt-2 md:pt-0">
+                <a href="contact.html" class="w-full bg-[#007ae6] text-white text-center py-3 rounded-full font-bold text-[10px] leading-tight hover:bg-blue-600 transition-colors shadow-sm">お問い合わせ<br>お見積もり</a>
+                <div class="flex flex-col items-center mt-4 md:mt-0 cursor-pointer group">
+                    <svg class="w-6 h-6 text-[#007ae6] group-hover:scale-105 transition-transform" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"></path>
+                    </svg>
+                    <span class="text-[10px] font-bold text-[#005bac] mt-1">詳細</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="bg-white rounded-lg p-6 shadow-sm border border-gray-100 flex flex-col md:flex-row items-stretch justify-between gap-6">
+            <div class="border border-gray-200 rounded p-4 flex items-center justify-center w-full md:w-[180px] shrink-0 min-h-[160px] bg-white">
+                <img src="SCL-417.jpg" alt="SCL-417 デッキブラシ" class="max-h-full max-w-full object-contain">
+            </div>
+            <div class="flex-grow flex flex-col">
+                <div class="flex justify-between items-start border-b border-gray-100 pb-2 mb-3">
+                    <div>
+                        <h2 class="text-xl font-bold text-[#007ae6]">SCL-417 Deck Brush</h2>
+                        <p class="text-xs font-medium text-gray-500 mt-0.5">デッキブラシ</p>
+                    </div>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-1.5 text-xs text-gray-700">
+                    <div class="flex"><span class="w-20 shrink-0 font-bold text-gray-400">品番</span><span class="font-medium">SCL-417</span></div>
+                    <div class="flex"><span class="w-20 shrink-0 font-bold text-gray-400">価格</span><span class="font-medium">¥2,100 (税別)</span></div>
+                    <div class="flex md:col-span-2"><span class="w-20 shrink-0 font-bold text-gray-400">サイズ</span><span class="font-medium">全長 1,320mm 幅 173mm</span></div>
+                    <div class="flex md:col-span-2"><span class="w-20 shrink-0 font-bold text-gray-400">素材</span><span class="font-medium">頭: 天然木・スチール　毛: 塩化ビニール　柄Φ22.2 スチールパイプ</span></div>
+                </div>
+            </div>
+            <div class="w-full md:w-[110px] shrink-0 flex flex-col items-center md:items-end gap-4 pt-2 md:pt-0">
+                <a href="contact.html" class="w-full bg-[#007ae6] text-white text-center py-3 rounded-full font-bold text-[10px] leading-tight hover:bg-blue-600 transition-colors shadow-sm">お問い合わせ<br>お見積もり</a>
+                <div class="flex flex-col items-center mt-4 md:mt-0 cursor-pointer group">
+                    <svg class="w-6 h-6 text-[#007ae6] group-hover:scale-105 transition-transform" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"></path>
+                    </svg>
+                    <span class="text-[10px] font-bold text-[#005bac] mt-1">詳細</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="bg-white rounded-lg p-6 shadow-sm border border-gray-100 flex flex-col md:flex-row items-stretch justify-between gap-6">
+            <div class="border border-gray-200 rounded p-4 flex items-center justify-center w-full md:w-[180px] shrink-0 min-h-[160px] bg-white">
+                <img src="SCL-369-40.jpg" alt="SCL-369-40 フリードライヤー" class="max-h-full max-w-full object-contain">
+            </div>
+            <div class="flex-grow flex flex-col">
+                <div class="flex justify-between items-start border-b border-gray-100 pb-2 mb-3">
+                    <div>
+                        <h2 class="text-xl font-bold text-[#007ae6]">SCL-369-40 Squeegee</h2>
+                        <p class="text-xs font-medium text-gray-500 mt-0.5">フリードライヤー</p>
+                    </div>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-1.5 text-xs text-gray-700">
+                    <div class="flex"><span class="w-20 shrink-0 font-bold text-gray-400">品番</span><span class="font-medium">SCL-369-40</span></div>
+                    <div class="flex"><span class="w-20 shrink-0 font-bold text-gray-400">価格</span><span class="font-medium">¥1,980 (税別)</span></div>
+                    <div class="flex"><span class="w-20 shrink-0 font-bold text-gray-400">サイズ</span><span class="font-medium">1,500mm ゴム幅 400mm</span></div>
+                    <div class="flex"><span class="w-20 shrink-0 font-bold text-gray-400">重量</span><span class="font-medium">500g</span></div>
+                </div>
+            </div>
+            <div class="w-full md:w-[110px] shrink-0 flex flex-col items-center md:items-end gap-4 pt-2 md:pt-0">
+                <a href="contact.html" class="w-full bg-[#007ae6] text-white text-center py-3 rounded-full font-bold text-[10px] leading-tight hover:bg-blue-600 transition-colors shadow-sm">お問い合わせ<br>お見積もり</a>
+                <div class="flex flex-col items-center mt-4 md:mt-0 cursor-pointer group">
+                    <svg class="w-6 h-6 text-[#007ae6] group-hover:scale-105 transition-transform" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"></path>
+                    </svg>
+                    <span class="text-[10px] font-bold text-[#005bac] mt-1">詳細</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="bg-white rounded-lg p-6 shadow-sm border border-gray-100 flex flex-col md:flex-row items-stretch justify-between gap-6">
+            <div class="border border-gray-200 rounded p-4 flex items-center justify-center w-full md:w-[180px] shrink-0 min-h-[160px] bg-white">
+                <img src="SCL-369-48.jpg" alt="SCL-369-48 フリードライヤー" class="max-h-full max-w-full object-contain">
+            </div>
+            <div class="flex-grow flex flex-col">
+                <div class="flex justify-between items-start border-b border-gray-100 pb-2 mb-3">
+                    <div>
+                        <h2 class="text-xl font-bold text-[#007ae6]">SCL-369-48 Squeegee</h2>
+                        <p class="text-xs font-medium text-gray-500 mt-0.5">フリードライヤー</p>
+                    </div>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-1.5 text-xs text-gray-700">
+                    <div class="flex"><span class="w-20 shrink-0 font-bold text-gray-400">品番</span><span class="font-medium">SCL-369-48</span></div>
+                    <div class="flex"><span class="w-20 shrink-0 font-bold text-gray-400">価格</span><span class="font-medium">¥2,080 (税別)</span></div>
+                    <div class="flex"><span class="w-20 shrink-0 font-bold text-gray-400">サイズ</span><span class="font-medium">1,500mm ゴム幅 480mm</span></div>
+                    <div class="flex"><span class="w-20 shrink-0 font-bold text-gray-400">重量</span><span class="font-medium">530g</span></div>
+                </div>
+            </div>
+            <div class="w-full md:w-[110px] shrink-0 flex flex-col items-center md:items-end gap-4 pt-2 md:pt-0">
+                <a href="contact.html" class="w-full bg-[#007ae6] text-white text-center py-3 rounded-full font-bold text-[10px] leading-tight hover:bg-blue-600 transition-colors shadow-sm">お問い合わせ<br>お見積もり</a>
+                <div class="flex flex-col items-center mt-4 md:mt-0 cursor-pointer group">
+                    <svg class="w-6 h-6 text-[#007ae6] group-hover:scale-105 transition-transform" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"></path>
+                    </svg>
+                    <span class="text-[10px] font-bold text-[#005bac] mt-1">詳細</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="bg-white rounded-lg p-6 shadow-sm border border-gray-100 flex flex-col md:flex-row items-stretch justify-between gap-6">
+            <div class="border border-gray-200 rounded p-4 flex items-center justify-center w-full md:w-[180px] shrink-0 min-h-[160px] bg-white">
+                <img src="SCL-806-40-9.jpg" alt="SCL-806-40-9 フリードライヤースペア" class="max-h-full max-w-full object-contain">
+            </div>
+            <div class="flex-grow flex flex-col">
+                <div class="flex justify-between items-start border-b border-gray-100 pb-2 mb-3">
+                    <div>
+                        <h2 class="text-xl font-bold text-[#007ae6]">SCL-806-40-9 Wiper Blade</h2>
+                        <p class="text-xs font-medium text-gray-500 mt-0.5">フリードライヤースペア</p>
+                    </div>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-1.5 text-xs text-gray-700">
+                    <div class="flex"><span class="w-20 shrink-0 font-bold text-gray-400">品番</span><span class="font-medium">SCL-806-40-9</span></div>
+                    <div class="flex"><span class="w-20 shrink-0 font-bold text-gray-400">価格</span><span class="font-medium">¥980 (税別)</span></div>
+                    <div class="flex"><span class="w-20 shrink-0 font-bold text-gray-400">サイズ</span><span class="font-medium">400mm</span></div>
+                    <div class="flex"><span class="w-20 shrink-0 font-bold text-gray-400">重量</span><span class="font-medium">130g</span></div>
+                </div>
+            </div>
+            <div class="w-full md:w-[110px] shrink-0 flex flex-col items-center md:items-end gap-4 pt-2 md:pt-0">
+                <a href="contact.html" class="w-full bg-[#007ae6] text-white text-center py-3 rounded-full font-bold text-[10px] leading-tight hover:bg-blue-600 transition-colors shadow-sm">お問い合わせ<br>お見積もり</a>
+                <div class="flex flex-col items-center mt-4 md:mt-0 cursor-pointer group">
+                    <svg class="w-6 h-6 text-[#007ae6] group-hover:scale-105 transition-transform" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"></path>
+                    </svg>
+                    <span class="text-[10px] font-bold text-[#005bac] mt-1">詳細</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="bg-white rounded-lg p-6 shadow-sm border border-gray-100 flex flex-col md:flex-row items-stretch justify-between gap-6">
+            <div class="border border-gray-200 rounded p-4 flex items-center justify-center w-full md:w-[180px] shrink-0 min-h-[160px] bg-white">
+                <img src="SCL-806-48-9.jpg" alt="SCL-806-48-9 フリードライヤースペア" class="max-h-full max-w-full object-contain">
+            </div>
+            <div class="flex-grow flex flex-col">
+                <div class="flex justify-between items-start border-b border-gray-100 pb-2 mb-3">
+                    <div>
+                        <h2 class="text-xl font-bold text-[#007ae6]">SCL-806-48-9 Wiper Blade</h2>
+                        <p class="text-xs font-medium text-gray-500 mt-0.5">フリードライヤースペア</p>
+                    </div>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-1.5 text-xs text-gray-700">
+                    <div class="flex"><span class="w-20 shrink-0 font-bold text-gray-400">品番</span><span class="font-medium">SCL-806-48-9</span></div>
+                    <div class="flex"><span class="w-20 shrink-0 font-bold text-gray-400">価格</span><span class="font-medium">¥1,050 (税別)</span></div>
+                    <div class="flex"><span class="w-20 shrink-0 font-bold text-gray-400">サイズ</span><span class="font-medium">480mm</span></div>
+                    <div class="flex"><span class="w-20 shrink-0 font-bold text-gray-400">重量</span><span class="font-medium">160g</span></div>
+                </div>
+            </div>
+            <div class="w-full md:w-[110px] shrink-0 flex flex-col items-center md:items-end gap-4 pt-2 md:pt-0">
+                <a href="contact.html" class="w-full bg-[#007ae6] text-white text-center py-3 rounded-full font-bold text-[10px] leading-tight hover:bg-blue-600 transition-colors shadow-sm">お問い合わせ<br>お見積もり</a>
+                <div class="flex flex-col items-center mt-4 md:mt-0 cursor-pointer group">
+                    <svg class="w-6 h-6 text-[#007ae6] group-hover:scale-105 transition-transform" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"></path>
+                    </svg>
+                    <span class="text-[10px] font-bold text-[#005bac] mt-1">詳細</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="bg-white rounded-lg p-6 shadow-sm border border-gray-100 flex flex-col md:flex-row items-stretch justify-between gap-6">
+            <div class="border border-gray-200 rounded p-4 flex items-center justify-center w-full md:w-[180px] shrink-0 min-h-[160px] bg-white">
+                <img src="SWS-180X.jpg" alt="SWS-180X 監視台" class="max-h-full max-w-full object-contain">
+            </div>
+            <div class="flex-grow flex flex-col">
+                <div class="flex justify-between items-start border-b border-gray-100 pb-2 mb-3">
+                    <div>
+                        <h2 class="text-xl font-bold text-[#007ae6]">SWS-180X Watch Tower</h2>
+                        <p class="text-xs font-medium text-gray-500 mt-0.5">監視台</p>
+                    </div>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-1.5 text-xs text-gray-700">
+                    <div class="flex"><span class="w-20 shrink-0 font-bold text-gray-400">品番</span><span class="font-medium">SWS-180X</span></div>
+                    <div class="flex"><span class="w-20 shrink-0 font-bold text-gray-400">素材</span><span class="font-medium">アルミ・FRP（背・座）</span></div>
+                    <div class="flex"><span class="w-20 shrink-0 font-bold text-gray-400">価格</span><span class="font-medium">¥135,000 (税別)</span></div>
+                    <div class="flex"><span class="w-20 shrink-0 font-bold text-gray-400">備考</span><span class="font-medium">組立式</span></div>
+                    <div class="flex"><span class="w-20 shrink-0 font-bold text-gray-400">サイズ</span><span class="font-medium">1,190&times;1,500&times;1,800(H)mm</span></div>
+                    <div class="flex"><span class="w-20 shrink-0 font-bold text-gray-400">重量</span><span class="font-medium">15kg</span></div>
+                </div>
+            </div>
+            <div class="w-full md:w-[110px] shrink-0 flex flex-col items-center md:items-end gap-4 pt-2 md:pt-0">
+                <a href="contact.html" class="w-full bg-[#007ae6] text-white text-center py-3 rounded-full font-bold text-[10px] leading-tight hover:bg-blue-600 transition-colors shadow-sm">お問い合わせ<br>お見積もり</a>
+                <div class="flex flex-col items-center mt-4 md:mt-0 cursor-pointer group">
+                    <svg class="w-6 h-6 text-[#007ae6] group-hover:scale-105 transition-transform" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"></path>
+                    </svg>
+                    <span class="text-[10px] font-bold text-[#005bac] mt-1">詳細</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="bg-white rounded-lg p-6 shadow-sm border border-gray-100 flex flex-col md:flex-row items-stretch justify-between gap-6">
+            <div class="border border-gray-200 rounded p-4 flex items-center justify-center w-full md:w-[180px] shrink-0 min-h-[160px] bg-white">
+                <img src="SWS-H.jpg" alt="SWS-H ヒヨケ" class="max-h-full max-w-full object-contain">
+            </div>
+            <div class="flex-grow flex flex-col">
+                <div class="flex justify-between items-start border-b border-gray-100 pb-2 mb-3">
+                    <div>
+                        <h2 class="text-xl font-bold text-[#007ae6]">SWS-H Sunshade</h2>
+                        <p class="text-xs font-medium text-gray-500 mt-0.5">ヒヨケ</p>
+                    </div>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-1.5 text-xs text-gray-700">
+                    <div class="flex"><span class="w-20 shrink-0 font-bold text-gray-400">品番</span><span class="font-medium">SWS-H</span></div>
+                    <div class="flex"><span class="w-20 shrink-0 font-bold text-gray-400">価格</span><span class="font-medium">¥26,000 (税別)</span></div>
+                    <div class="flex"><span class="w-20 shrink-0 font-bold text-gray-400">素材</span><span class="font-medium">アルミ・PVC（天幕）</span></div>
+                    <div class="flex"><span class="w-20 shrink-0 font-bold text-gray-400">備考</span><span class="font-medium">SWS-180X 用・組立式</span></div>
+                </div>
+            </div>
+            <div class="w-full md:w-[110px] shrink-0 flex flex-col items-center md:items-end gap-4 pt-2 md:pt-0">
+                <a href="contact.html" class="w-full bg-[#007ae6] text-white text-center py-3 rounded-full font-bold text-[10px] leading-tight hover:bg-blue-600 transition-colors shadow-sm">お問い合わせ<br>お見積もり</a>
+                <div class="flex flex-col items-center mt-4 md:mt-0 cursor-pointer group">
+                    <svg class="w-6 h-6 text-[#007ae6] group-hover:scale-105 transition-transform" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"></path>
+                    </svg>
+                    <span class="text-[10px] font-bold text-[#005bac] mt-1">詳細</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="bg-white rounded-lg p-6 shadow-sm border border-gray-100 flex flex-col md:flex-row items-stretch justify-between gap-6">
+            <div class="border border-gray-200 rounded p-4 flex items-center justify-center w-full md:w-[180px] shrink-0 min-h-[160px] bg-white">
+                <img src="SRSE-600.jpg" alt="SRSE-600 コースレーン表示板" class="max-h-full max-w-full object-contain">
+            </div>
+            <div class="flex-grow flex flex-col">
+                <div class="flex justify-between items-start border-b border-gray-100 pb-2 mb-3">
+                    <div>
+                        <h2 class="text-xl font-bold text-[#007ae6]">SRSE-600 Course Lane Board</h2>
+                        <p class="text-xs font-medium text-gray-500 mt-0.5">コースレーン表示板</p>
+                    </div>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-1.5 text-xs text-gray-700">
+                    <div class="flex"><span class="w-20 shrink-0 font-bold text-gray-400">品番</span><span class="font-medium">SRSE-600</span></div>
+                    <div class="flex"><span class="w-20 shrink-0 font-bold text-gray-400">価格</span><span class="font-medium">¥8,000 (税別)</span></div>
+                    <div class="flex"><span class="w-20 shrink-0 font-bold text-gray-400">サイズ</span><span class="font-medium">320&times;260&times;390(H)mm</span></div>
+                    <div class="flex"><span class="w-20 shrink-0 font-bold text-gray-400">素材</span><span class="font-medium">低発泡PP（片側鏡面）</span></div>
+                </div>
+            </div>
+            <div class="w-full md:w-[110px] shrink-0 flex flex-col items-center md:items-end gap-4 pt-2 md:pt-0">
+                <a href="contact.html" class="w-full bg-[#007ae6] text-white text-center py-3 rounded-full font-bold text-[10px] leading-tight hover:bg-blue-600 transition-colors shadow-sm">お問い合わせ<br>お見積もり</a>
+                <div class="flex flex-col items-center mt-4 md:mt-0 cursor-pointer group">
+                    <svg class="w-6 h-6 text-[#007ae6] group-hover:scale-105 transition-transform" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"></path>
+                    </svg>
+                    <span class="text-[10px] font-bold text-[#005bac] mt-1">詳細</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="bg-white rounded-lg p-6 shadow-sm border border-gray-100 flex flex-col md:flex-row items-stretch justify-between gap-6">
+            <div class="border border-gray-200 rounded p-4 flex items-center justify-center w-full md:w-[180px] shrink-0 min-h-[160px] bg-white">
+                <img src="SNSP-10.jpg" alt="SNSP-10 パラソル" class="max-h-full max-w-full object-contain">
+            </div>
+            <div class="flex-grow flex flex-col">
+                <div class="flex justify-between items-start border-b border-gray-100 pb-2 mb-3">
+                    <div>
+                        <h2 class="text-xl font-bold text-[#007ae6]">SNSP-10 Parasol</h2>
+                        <p class="text-xs font-medium text-gray-500 mt-0.5">パラソル</p>
+                    </div>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-1.5 text-xs text-gray-700">
+                    <div class="flex"><span class="w-20 shrink-0 font-bold text-gray-400">品番</span><span class="font-medium">SNSP-10</span></div>
+                    <div class="flex"><span class="w-20 shrink-0 font-bold text-gray-400">支柱</span><span class="font-medium">アルミΦ25.4mm</span></div>
+                    <div class="flex"><span class="w-20 shrink-0 font-bold text-gray-400">価格</span><span class="font-medium">¥35,000 (税別)</span></div>
+                    <div class="flex"><span class="w-20 shrink-0 font-bold text-gray-400">軒下</span><span class="font-medium">1,790mm</span></div>
+                    <div class="flex"><span class="w-20 shrink-0 font-bold text-gray-400">サイズ</span><span class="font-medium">Φ1,890&times;H2,200mm</span></div>
+                    <div class="flex"><span class="w-20 shrink-0 font-bold text-gray-400">骨数</span><span class="font-medium">10本</span></div>
+                    <div class="flex"><span class="w-20 shrink-0 font-bold text-gray-400">重量</span><span class="font-medium">4.2kg</span></div>
+                    <div class="flex"><span class="w-20 shrink-0 font-bold text-gray-400">天幕</span><span class="font-medium">ポリエステル</span></div>
+                </div>
+            </div>
+            <div class="w-full md:w-[110px] shrink-0 flex flex-col items-center md:items-end gap-4 pt-2 md:pt-0">
+                <a href="contact.html" class="w-full bg-[#007ae6] text-white text-center py-3 rounded-full font-bold text-[10px] leading-tight hover:bg-blue-600 transition-colors shadow-sm">お問い合わせ<br>お見積もり</a>
+                <div class="flex flex-col items-center mt-4 md:mt-0 cursor-pointer group">
+                    <svg class="w-6 h-6 text-[#007ae6] group-hover:scale-105 transition-transform" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"></path>
+                    </svg>
+                    <span class="text-[10px] font-bold text-[#005bac] mt-1">詳細</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="bg-white rounded-lg p-6 shadow-sm border border-gray-100 flex flex-col md:flex-row items-stretch justify-between gap-6">
+            <div class="border border-gray-200 rounded p-4 flex items-center justify-center w-full md:w-[180px] shrink-0 min-h-[160px] bg-white">
+                <img src="S-0018.jpg" alt="S-0018 プラスチックベース" class="max-h-full max-w-full object-contain">
+            </div>
+            <div class="flex-grow flex flex-col">
+                <div class="flex justify-between items-start border-b border-gray-100 pb-2 mb-3">
+                    <div>
+                        <h2 class="text-xl font-bold text-[#007ae6]">S-0018 Plastic Base</h2>
+                        <p class="text-xs font-medium text-gray-500 mt-0.5">プラスチックベース</p>
+                    </div>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-1.5 text-xs text-gray-700">
+                    <div class="flex"><span class="w-20 shrink-0 font-bold text-gray-400">品番</span><span class="font-medium">S-0018</span></div>
+                    <div class="flex"><span class="w-20 shrink-0 font-bold text-gray-400">価格</span><span class="font-medium">¥12,000 (税別)</span></div>
+                    <div class="flex"><span class="w-20 shrink-0 font-bold text-gray-400">サイズ</span><span class="font-medium">450&times;450&times;300mm</span></div>
+                    <div class="flex"><span class="w-20 shrink-0 font-bold text-gray-400">重量</span><span class="font-medium">水 20kg / 砂 30kg</span></div>
+                    <div class="flex"><span class="w-20 shrink-0 font-bold text-gray-400">支柱</span><span class="font-medium">Φ25–38mm 用</span></div>
+                    <div class="flex"><span class="w-20 shrink-0 font-bold text-gray-400">素材</span><span class="font-medium">ポリプロピレン</span></div>
+                </div>
+            </div>
+            <div class="w-full md:w-[110px] shrink-0 flex flex-col items-center md:items-end gap-4 pt-2 md:pt-0">
+                <a href="contact.html" class="w-full bg-[#007ae6] text-white text-center py-3 rounded-full font-bold text-[10px] leading-tight hover:bg-blue-600 transition-colors shadow-sm">お問い合わせ<br>お見積もり</a>
+                <div class="flex flex-col items-center mt-4 md:mt-0 cursor-pointer group">
+                    <svg class="w-6 h-6 text-[#007ae6] group-hover:scale-105 transition-transform" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"></path>
+                    </svg>
+                    <span class="text-[10px] font-bold text-[#005bac] mt-1">詳細</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="bg-white rounded-lg p-6 shadow-sm border border-gray-100 flex flex-col md:flex-row items-stretch justify-between gap-6">
+            <div class="border border-gray-200 rounded p-4 flex items-center justify-center w-full md:w-[180px] shrink-0 min-h-[160px] bg-white">
+                <img src="S-2001.jpg" alt="S-2001 プラスチックベース" class="max-h-full max-w-full object-contain">
+            </div>
+            <div class="flex-grow flex flex-col">
+                <div class="flex justify-between items-start border-b border-gray-100 pb-2 mb-3">
+                    <div>
+                        <h2 class="text-xl font-bold text-[#007ae6]">S-2001 Plastic Base</h2>
+                        <p class="text-xs font-medium text-gray-500 mt-0.5">プラスチックベース</p>
+                    </div>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-1.5 text-xs text-gray-700">
+                    <div class="flex"><span class="w-20 shrink-0 font-bold text-gray-400">品番</span><span class="font-medium">S-2001</span></div>
+                    <div class="flex"><span class="w-20 shrink-0 font-bold text-gray-400">価格</span><span class="font-medium">¥20,000 (税別)</span></div>
+                    <div class="flex"><span class="w-20 shrink-0 font-bold text-gray-400">サイズ</span><span class="font-medium">Φ410&times;H385mm</span></div>
+                    <div class="flex"><span class="w-20 shrink-0 font-bold text-gray-400">重量</span><span class="font-medium">18kg</span></div>
+                    <div class="flex"><span class="w-20 shrink-0 font-bold text-gray-400">支柱</span><span class="font-medium">Φ25–44mm 用</span></div>
+                    <div class="flex"><span class="w-20 shrink-0 font-bold text-gray-400">素材</span><span class="font-medium">ポリプロピレン・コンクリート</span></div>
+                </div>
+            </div>
+            <div class="w-full md:w-[110px] shrink-0 flex flex-col items-center md:items-end gap-4 pt-2 md:pt-0">
+                <a href="contact.html" class="w-full bg-[#007ae6] text-white text-center py-3 rounded-full font-bold text-[10px] leading-tight hover:bg-blue-600 transition-colors shadow-sm">お問い合わせ<br>お見積もり</a>
+                <div class="flex flex-col items-center mt-4 md:mt-0 cursor-pointer group">
+                    <svg class="w-6 h-6 text-[#007ae6] group-hover:scale-105 transition-transform" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"></path>
+                    </svg>
+                    <span class="text-[10px] font-bold text-[#005bac] mt-1">詳細</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="bg-white rounded-lg p-6 shadow-sm border border-gray-100 flex flex-col md:flex-row items-stretch justify-between gap-6">
+            <div class="border border-gray-200 rounded p-4 flex items-center justify-center w-full md:w-[180px] shrink-0 min-h-[160px] bg-white">
+                <img src="SATX-40.jpg" alt="SATX-40 テーブル" class="max-h-full max-w-full object-contain">
+            </div>
+            <div class="flex-grow flex flex-col">
+                <div class="flex justify-between items-start border-b border-gray-100 pb-2 mb-3">
+                    <div>
+                        <h2 class="text-xl font-bold text-[#007ae6]">SATX-40 Table</h2>
+                        <p class="text-xs font-medium text-gray-500 mt-0.5">テーブル</p>
+                    </div>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-1.5 text-xs text-gray-700">
+                    <div class="flex"><span class="w-20 shrink-0 font-bold text-gray-400">品番</span><span class="font-medium">SATX-40</span></div>
+                    <div class="flex"><span class="w-20 shrink-0 font-bold text-gray-400">素材</span><span class="font-medium">アルミ</span></div>
+                    <div class="flex"><span class="w-20 shrink-0 font-bold text-gray-400">価格</span><span class="font-medium">¥39,000 (税別)</span></div>
+                    <div class="flex"><span class="w-20 shrink-0 font-bold text-gray-400">パラソル穴</span><span class="font-medium">Φ40mm</span></div>
+                    <div class="flex"><span class="w-20 shrink-0 font-bold text-gray-400">サイズ</span><span class="font-medium">Φ900&times;H700mm</span></div>
+                    <div class="flex"><span class="w-20 shrink-0 font-bold text-gray-400">備考</span><span class="font-medium">折りたたみ可</span></div>
+                    <div class="flex"><span class="w-20 shrink-0 font-bold text-gray-400">重量</span><span class="font-medium">5.7kg</span></div>
+                </div>
+            </div>
+            <div class="w-full md:w-[110px] shrink-0 flex flex-col items-center md:items-end gap-4 pt-2 md:pt-0">
+                <a href="contact.html" class="w-full bg-[#007ae6] text-white text-center py-3 rounded-full font-bold text-[10px] leading-tight hover:bg-blue-600 transition-colors shadow-sm">お問い合わせ<br>お見積もり</a>
+                <div class="flex flex-col items-center mt-4 md:mt-0 cursor-pointer group">
+                    <svg class="w-6 h-6 text-[#007ae6] group-hover:scale-105 transition-transform" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"></path>
+                    </svg>
+                    <span class="text-[10px] font-bold text-[#005bac] mt-1">詳細</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="bg-white rounded-lg p-6 shadow-sm border border-gray-100 flex flex-col md:flex-row items-stretch justify-between gap-6">
+            <div class="border border-gray-200 rounded p-4 flex items-center justify-center w-full md:w-[180px] shrink-0 min-h-[160px] bg-white">
+                <img src="SF-201B.jpg" alt="SF-201B サランベルトチェア" class="max-h-full max-w-full object-contain">
+            </div>
+            <div class="flex-grow flex flex-col">
+                <div class="flex justify-between items-start border-b border-gray-100 pb-2 mb-3">
+                    <div>
+                        <h2 class="text-xl font-bold text-[#007ae6]">SF-201B Chair</h2>
+                        <p class="text-xs font-medium text-gray-500 mt-0.5">サランベルトチェア</p>
+                    </div>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-1.5 text-xs text-gray-700">
+                    <div class="flex"><span class="w-20 shrink-0 font-bold text-gray-400">品番</span><span class="font-medium">SF-201B</span></div>
+                    <div class="flex"><span class="w-20 shrink-0 font-bold text-gray-400">価格</span><span class="font-medium">¥17,000 (税別)</span></div>
+                    <div class="flex"><span class="w-20 shrink-0 font-bold text-gray-400">サイズ</span><span class="font-medium">470&times;460&times;430/790mm</span></div>
+                    <div class="flex"><span class="w-20 shrink-0 font-bold text-gray-400">重量</span><span class="font-medium">2kg</span></div>
+                    <div class="flex"><span class="w-20 shrink-0 font-bold text-gray-400">素材</span><span class="font-medium">アルミ / サラン</span></div>
+                    <div class="flex"><span class="w-20 shrink-0 font-bold text-gray-400">備考</span><span class="font-medium">折りたたみ可</span></div>
+                </div>
+            </div>
+            <div class="w-full md:w-[110px] shrink-0 flex flex-col items-center md:items-end gap-4 pt-2 md:pt-0">
+                <a href="contact.html" class="w-full bg-[#007ae6] text-white text-center py-3 rounded-full font-bold text-[10px] leading-tight hover:bg-blue-600 transition-colors shadow-sm">お問い合わせ<br>お見積もり</a>
+                <div class="flex flex-col items-center mt-4 md:mt-0 cursor-pointer group">
+                    <svg class="w-6 h-6 text-[#007ae6] group-hover:scale-105 transition-transform" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"></path>
+                    </svg>
+                    <span class="text-[10px] font-bold text-[#005bac] mt-1">詳細</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="bg-white rounded-lg p-6 shadow-sm border border-gray-100 flex flex-col md:flex-row items-stretch justify-between gap-6">
+            <div class="border border-gray-200 rounded p-4 flex items-center justify-center w-full md:w-[180px] shrink-0 min-h-[160px] bg-white">
+                <img src="SRCH-001.jpg" alt="SRCH-001 ファニチャー" class="max-h-full max-w-full object-contain">
+            </div>
+            <div class="flex-grow flex flex-col">
+                <div class="flex justify-between items-start border-b border-gray-100 pb-2 mb-3">
+                    <div>
+                        <h2 class="text-xl font-bold text-[#007ae6]">SRCH-001 Furniture</h2>
+                        <p class="text-xs font-medium text-gray-500 mt-0.5">ファニチャー</p>
+                    </div>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-1.5 text-xs text-gray-700">
+                    <div class="flex"><span class="w-20 shrink-0 font-bold text-gray-400">品番</span><span class="font-medium">SRCH-001</span></div>
+                    <div class="flex"><span class="w-20 shrink-0 font-bold text-gray-400">価格</span><span class="font-medium">¥12,600 (税別)</span></div>
+                    <div class="flex"><span class="w-20 shrink-0 font-bold text-gray-400">カラー</span><span class="font-medium">白</span></div>
+                </div>
+            </div>
+            <div class="w-full md:w-[110px] shrink-0 flex flex-col items-center md:items-end gap-4 pt-2 md:pt-0">
+                <a href="contact.html" class="w-full bg-[#007ae6] text-white text-center py-3 rounded-full font-bold text-[10px] leading-tight hover:bg-blue-600 transition-colors shadow-sm">お問い合わせ<br>お見積もり</a>
+                <div class="flex flex-col items-center mt-4 md:mt-0 cursor-pointer group">
+                    <svg class="w-6 h-6 text-[#007ae6] group-hover:scale-105 transition-transform" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"></path>
+                    </svg>
+                    <span class="text-[10px] font-bold text-[#005bac] mt-1">詳細</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="bg-white rounded-lg p-6 shadow-sm border border-gray-100 flex flex-col md:flex-row items-stretch justify-between gap-6">
+            <div class="border border-gray-200 rounded p-4 flex items-center justify-center w-full md:w-[180px] shrink-0 min-h-[160px] bg-white">
+                <img src="SRCM-001.jpg" alt="SRCM-001 残留塩素測定器" class="max-h-full max-w-full object-contain">
+            </div>
+            <div class="flex-grow flex flex-col">
+                <div class="flex justify-between items-start border-b border-gray-100 pb-2 mb-3">
+                    <div>
+                        <h2 class="text-xl font-bold text-[#007ae6]">SRCM-001 Residual Chlorine Meter</h2>
+                        <p class="text-xs font-medium text-gray-500 mt-0.5">残留塩素測定器</p>
+                    </div>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-1.5 text-xs text-gray-700">
+                    <div class="flex"><span class="w-20 shrink-0 font-bold text-gray-400">品番</span><span class="font-medium">SRCM-001</span></div>
+                    <div class="flex"><span class="w-20 shrink-0 font-bold text-gray-400">価格</span><span class="font-medium">¥18,000 (税別)</span></div>
+                    <div class="flex"><span class="w-20 shrink-0 font-bold text-gray-400">測定方法</span><span class="font-medium">DPD法</span></div>
+                    <div class="flex md:col-span-2"><span class="w-20 shrink-0 font-bold text-gray-400">測定範囲</span><span class="font-medium">0.1–2.0mg/L（0.1 / 0.2 / 0.3 / 0.4 / 0.5 / 0.6 / 0.8 / 1.0 / 1.5 / 2.0）</span></div>
+                    <div class="flex md:col-span-2"><span class="w-20 shrink-0 font-bold text-gray-400">付属品</span><span class="font-medium">テストチューブ 4本、DPDプラス 50包</span></div>
+                </div>
+            </div>
+            <div class="w-full md:w-[110px] shrink-0 flex flex-col items-center md:items-end gap-4 pt-2 md:pt-0">
+                <a href="contact.html" class="w-full bg-[#007ae6] text-white text-center py-3 rounded-full font-bold text-[10px] leading-tight hover:bg-blue-600 transition-colors shadow-sm">お問い合わせ<br>お見積もり</a>
+                <div class="flex flex-col items-center mt-4 md:mt-0 cursor-pointer group">
+                    <svg class="w-6 h-6 text-[#007ae6] group-hover:scale-105 transition-transform" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"></path>
+                    </svg>
+                    <span class="text-[10px] font-bold text-[#005bac] mt-1">詳細</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="bg-white rounded-lg p-6 shadow-sm border border-gray-100 flex flex-col md:flex-row items-stretch justify-between gap-6">
+            <div class="border border-gray-200 rounded p-4 flex items-center justify-center w-full md:w-[180px] shrink-0 min-h-[160px] bg-white">
+                <img src="SRCM-010.jpg" alt="SRCM-010 残留塩素測定用試薬" class="max-h-full max-w-full object-contain">
+            </div>
+            <div class="flex-grow flex flex-col">
+                <div class="flex justify-between items-start border-b border-gray-100 pb-2 mb-3">
+                    <div>
+                        <h2 class="text-xl font-bold text-[#007ae6]">SRCM-010 Reagent</h2>
+                        <p class="text-xs font-medium text-gray-500 mt-0.5">残留塩素測定用試薬 DPDプラス 500包入</p>
+                    </div>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-1.5 text-xs text-gray-700">
+                    <div class="flex"><span class="w-20 shrink-0 font-bold text-gray-400">品番</span><span class="font-medium">SRCM-010</span></div>
+                    <div class="flex"><span class="w-20 shrink-0 font-bold text-gray-400">価格</span><span class="font-medium">¥7,000 (税別)</span></div>
+                </div>
+            </div>
+            <div class="w-full md:w-[110px] shrink-0 flex flex-col items-center md:items-end gap-4 pt-2 md:pt-0">
+                <a href="contact.html" class="w-full bg-[#007ae6] text-white text-center py-3 rounded-full font-bold text-[10px] leading-tight hover:bg-blue-600 transition-colors shadow-sm">お問い合わせ<br>お見積もり</a>
+                <div class="flex flex-col items-center mt-4 md:mt-0 cursor-pointer group">
+                    <svg class="w-6 h-6 text-[#007ae6] group-hover:scale-105 transition-transform" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"></path>
+                    </svg>
+                    <span class="text-[10px] font-bold text-[#005bac] mt-1">詳細</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="bg-white rounded-lg p-6 shadow-sm border border-gray-100 flex flex-col md:flex-row items-stretch justify-between gap-6">
+            <div class="border border-gray-200 rounded p-4 flex items-center justify-center w-full md:w-[180px] shrink-0 min-h-[160px] bg-white">
+                <img src="SB-2231.jpg" alt="SB-2231 水温計" class="max-h-full max-w-full object-contain">
+            </div>
+            <div class="flex-grow flex flex-col">
+                <div class="flex justify-between items-start border-b border-gray-100 pb-2 mb-3">
+                    <div>
+                        <h2 class="text-xl font-bold text-[#007ae6]">SB-2231 Water Thermometer</h2>
+                        <p class="text-xs font-medium text-gray-500 mt-0.5">水温計</p>
+                    </div>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-1.5 text-xs text-gray-700">
+                    <div class="flex"><span class="w-20 shrink-0 font-bold text-gray-400">品番</span><span class="font-medium">SB-2231</span></div>
+                    <div class="flex"><span class="w-20 shrink-0 font-bold text-gray-400">測定範囲</span><span class="font-medium">-10〜50℃（0.5目盛）</span></div>
+                    <div class="flex"><span class="w-20 shrink-0 font-bold text-gray-400">価格</span><span class="font-medium">¥12,980 (税別)</span></div>
+                    <div class="flex"><span class="w-20 shrink-0 font-bold text-gray-400">備考</span><span class="font-medium">ペッテンコーヘル式（採水器式）<br>ニッケルメッキ仕上</span></div>
+                    <div class="flex"><span class="w-20 shrink-0 font-bold text-gray-400">サイズ</span><span class="font-medium">Φ5.5&times;35cm</span></div>
+                    <div class="flex"><span class="w-20 shrink-0 font-bold text-gray-400">重量</span><span class="font-medium">280g</span></div>
+                </div>
+            </div>
+            <div class="w-full md:w-[110px] shrink-0 flex flex-col items-center md:items-end gap-4 pt-2 md:pt-0">
+                <a href="contact.html" class="w-full bg-[#007ae6] text-white text-center py-3 rounded-full font-bold text-[10px] leading-tight hover:bg-blue-600 transition-colors shadow-sm">お問い合わせ<br>お見積もり</a>
+                <div class="flex flex-col items-center mt-4 md:mt-0 cursor-pointer group">
+                    <svg class="w-6 h-6 text-[#007ae6] group-hover:scale-105 transition-transform" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"></path>
+                    </svg>
+                    <span class="text-[10px] font-bold text-[#005bac] mt-1">詳細</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="bg-white rounded-lg p-6 shadow-sm border border-gray-100 flex flex-col md:flex-row items-stretch justify-between gap-6">
+            <div class="border border-gray-200 rounded p-4 flex items-center justify-center w-full md:w-[180px] shrink-0 min-h-[160px] bg-white">
+                <img src="SB-2232.jpg" alt="SB-2232 水温計替芯" class="max-h-full max-w-full object-contain">
+            </div>
+            <div class="flex-grow flex flex-col">
+                <div class="flex justify-between items-start border-b border-gray-100 pb-2 mb-3">
+                    <div>
+                        <h2 class="text-xl font-bold text-[#007ae6]">SB-2232 Water Thermometer</h2>
+                        <p class="text-xs font-medium text-gray-500 mt-0.5">水温計替芯</p>
+                    </div>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-1.5 text-xs text-gray-700">
+                    <div class="flex"><span class="w-20 shrink-0 font-bold text-gray-400">品番</span><span class="font-medium">SB-2232</span></div>
+                    <div class="flex"><span class="w-20 shrink-0 font-bold text-gray-400">測定範囲</span><span class="font-medium">-10〜50℃（0.5目盛）</span></div>
+                    <div class="flex"><span class="w-20 shrink-0 font-bold text-gray-400">価格</span><span class="font-medium">¥5,680 (税別)</span></div>
+                    <div class="flex"><span class="w-20 shrink-0 font-bold text-gray-400">重量</span><span class="font-medium">30g</span></div>
+                    <div class="flex"><span class="w-20 shrink-0 font-bold text-gray-400">サイズ</span><span class="font-medium">Φ5.5&times;35cm</span></div>
+                </div>
+            </div>
+            <div class="w-full md:w-[110px] shrink-0 flex flex-col items-center md:items-end gap-4 pt-2 md:pt-0">
+                <a href="contact.html" class="w-full bg-[#007ae6] text-white text-center py-3 rounded-full font-bold text-[10px] leading-tight hover:bg-blue-600 transition-colors shadow-sm">お問い合わせ<br>お見積もり</a>
+                <div class="flex flex-col items-center mt-4 md:mt-0 cursor-pointer group">
+                    <svg class="w-6 h-6 text-[#007ae6] group-hover:scale-105 transition-transform" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"></path>
+                    </svg>
+                    <span class="text-[10px] font-bold text-[#005bac] mt-1">詳細</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="bg-white rounded-lg p-6 shadow-sm border border-gray-100 flex flex-col md:flex-row items-stretch justify-between gap-6">
+            <div class="border border-gray-200 rounded p-4 flex items-center justify-center w-full md:w-[180px] shrink-0 min-h-[160px] bg-white">
+                <img src="SVAS-009.jpg" alt="SVAS-009 ストップウォッチ" class="max-h-full max-w-full object-contain">
+            </div>
+            <div class="flex-grow flex flex-col">
+                <div class="flex justify-between items-start border-b border-gray-100 pb-2 mb-3">
+                    <div>
+                        <h2 class="text-xl font-bold text-[#007ae6]">SVAS-009 Stopwatch</h2>
+                        <p class="text-xs font-medium text-gray-500 mt-0.5">ストップウォッチ スイミングマスター</p>
+                    </div>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-1.5 text-xs text-gray-700">
+                    <div class="flex"><span class="w-20 shrink-0 font-bold text-gray-400">品番</span><span class="font-medium">SVAS-009</span></div>
+                    <div class="flex"><span class="w-20 shrink-0 font-bold text-gray-400">価格</span><span class="font-medium">¥20,400 (税別)</span></div>
+                    <div class="flex md:col-span-2"><span class="w-20 shrink-0 font-bold text-gray-400">機能</span><span class="font-medium">1/100秒計測 10時間計<br>10気圧防水<br>3段表示・スプリットタイム<br>ラップタイム<br>積算タイム or 計測中ラップタイム</span></div>
+                </div>
+            </div>
+            <div class="w-full md:w-[110px] shrink-0 flex flex-col items-center md:items-end gap-4 pt-2 md:pt-0">
+                <a href="contact.html" class="w-full bg-[#007ae6] text-white text-center py-3 rounded-full font-bold text-[10px] leading-tight hover:bg-blue-600 transition-colors shadow-sm">お問い合わせ<br>お見積もり</a>
+                <div class="flex flex-col items-center mt-4 md:mt-0 cursor-pointer group">
+                    <svg class="w-6 h-6 text-[#007ae6] group-hover:scale-105 transition-transform" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"></path>
+                    </svg>
+                    <span class="text-[10px] font-bold text-[#005bac] mt-1">詳細</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="bg-white rounded-lg p-6 shadow-sm border border-gray-100 flex flex-col md:flex-row items-stretch justify-between gap-6">
+            <div class="border border-gray-200 rounded p-4 flex items-center justify-center w-full md:w-[180px] shrink-0 min-h-[160px] bg-white">
+                <img src="SST-300.jpg" alt="SST-300 サウナタイマー" class="max-h-full max-w-full object-contain">
+            </div>
+            <div class="flex-grow flex flex-col">
+                <div class="flex justify-between items-start border-b border-gray-100 pb-2 mb-3">
+                    <div>
+                        <h2 class="text-xl font-bold text-[#007ae6]">SST-300 Sauna Timer</h2>
+                        <p class="text-xs font-medium text-gray-500 mt-0.5">サウナタイマー 12分計</p>
+                    </div>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-1.5 text-xs text-gray-700">
+                    <div class="flex"><span class="w-20 shrink-0 font-bold text-gray-400">品番</span><span class="font-medium">SST-300</span></div>
+                    <div class="flex"><span class="w-20 shrink-0 font-bold text-gray-400">耐熱温度</span><span class="font-medium">110℃</span></div>
+                    <div class="flex"><span class="w-20 shrink-0 font-bold text-gray-400">価格</span><span class="font-medium">¥12,980 (税別)</span></div>
+                    <div class="flex"><span class="w-20 shrink-0 font-bold text-gray-400">備考</span><span class="font-medium">保証期間 1年間</span></div>
+                    <div class="flex"><span class="w-20 shrink-0 font-bold text-gray-400">サイズ</span><span class="font-medium">300&times;300&times;70mm</span></div>
+                    <div class="flex"><span class="w-20 shrink-0 font-bold text-gray-400">電圧</span><span class="font-medium">100V/220V 50Hz/60Hz</span></div>
+                </div>
+            </div>
+            <div class="w-full md:w-[110px] shrink-0 flex flex-col items-center md:items-end gap-4 pt-2 md:pt-0">
+                <a href="contact.html" class="w-full bg-[#007ae6] text-white text-center py-3 rounded-full font-bold text-[10px] leading-tight hover:bg-blue-600 transition-colors shadow-sm">お問い合わせ<br>お見積もり</a>
+                <div class="flex flex-col items-center mt-4 md:mt-0 cursor-pointer group">
+                    <svg class="w-6 h-6 text-[#007ae6] group-hover:scale-105 transition-transform" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"></path>
+                    </svg>
+                    <span class="text-[10px] font-bold text-[#005bac] mt-1">詳細</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="bg-white rounded-lg p-6 shadow-sm border border-gray-100 flex flex-col md:flex-row items-stretch justify-between gap-6">
+            <div class="border border-gray-200 rounded p-4 flex items-center justify-center w-full md:w-[180px] shrink-0 min-h-[160px] bg-white">
+                <img src="SN-1.jpg" alt="SN-1 アクアスイーパー" class="max-h-full max-w-full object-contain">
+            </div>
+            <div class="flex-grow flex flex-col">
+                <div class="flex justify-between items-start border-b border-gray-100 pb-2 mb-3">
+                    <div>
+                        <h2 class="text-xl font-bold text-[#007ae6]">SN-1 Aqua Sweeper</h2>
+                        <p class="text-xs font-medium text-gray-500 mt-0.5">アクアスイーパー</p>
+                    </div>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-1.5 text-xs text-gray-700">
+                    <div class="flex"><span class="w-20 shrink-0 font-bold text-gray-400">品番</span><span class="font-medium">SN-1</span></div>
+                    <div class="flex"><span class="w-20 shrink-0 font-bold text-gray-400">価格</span><span class="font-medium">¥23,800 (税別)</span></div>
+                    <div class="flex"><span class="w-20 shrink-0 font-bold text-gray-400">サイズ</span><span class="font-medium">ネット部 510&times;280mm<br>総長 1,480mm</span></div>
+                </div>
+            </div>
+            <div class="w-full md:w-[110px] shrink-0 flex flex-col items-center md:items-end gap-4 pt-2 md:pt-0">
+                <a href="contact.html" class="w-full bg-[#007ae6] text-white text-center py-3 rounded-full font-bold text-[10px] leading-tight hover:bg-blue-600 transition-colors shadow-sm">お問い合わせ<br>お見積もり</a>
+                <div class="flex flex-col items-center mt-4 md:mt-0 cursor-pointer group">
+                    <svg class="w-6 h-6 text-[#007ae6] group-hover:scale-105 transition-transform" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"></path>
+                    </svg>
+                    <span class="text-[10px] font-bold text-[#005bac] mt-1">詳細</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="bg-white rounded-lg p-6 shadow-sm border border-gray-100 flex flex-col md:flex-row items-stretch justify-between gap-6">
+            <div class="border border-gray-200 rounded p-4 flex items-center justify-center w-full md:w-[180px] shrink-0 min-h-[160px] bg-white">
+                <img src="SW-1.jpg" alt="SW-1 アクアスイーパー" class="max-h-full max-w-full object-contain">
+            </div>
+            <div class="flex-grow flex flex-col">
+                <div class="flex justify-between items-start border-b border-gray-100 pb-2 mb-3">
+                    <div>
+                        <h2 class="text-xl font-bold text-[#007ae6]">SW-1 Aqua Sweeper</h2>
+                        <p class="text-xs font-medium text-gray-500 mt-0.5">アクアスイーパー</p>
+                    </div>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-1.5 text-xs text-gray-700">
+                    <div class="flex"><span class="w-20 shrink-0 font-bold text-gray-400">品番</span><span class="font-medium">SW-1</span></div>
+                    <div class="flex"><span class="w-20 shrink-0 font-bold text-gray-400">価格</span><span class="font-medium">¥32,600 (税別)</span></div>
+                    <div class="flex"><span class="w-20 shrink-0 font-bold text-gray-400">サイズ</span><span class="font-medium">ネット部 900&times;260mm<br>総長 1,450mm</span></div>
+                </div>
+            </div>
+            <div class="w-full md:w-[110px] shrink-0 flex flex-col items-center md:items-end gap-4 pt-2 md:pt-0">
+                <a href="contact.html" class="w-full bg-[#007ae6] text-white text-center py-3 rounded-full font-bold text-[10px] leading-tight hover:bg-blue-600 transition-colors shadow-sm">お問い合わせ<br>お見積もり</a>
+                <div class="flex flex-col items-center mt-4 md:mt-0 cursor-pointer group">
+                    <svg class="w-6 h-6 text-[#007ae6] group-hover:scale-105 transition-transform" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"></path>
+                    </svg>
+                    <span class="text-[10px] font-bold text-[#005bac] mt-1">詳細</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="bg-white rounded-lg p-6 shadow-sm border border-gray-100 flex flex-col md:flex-row items-stretch justify-between gap-6">
+            <div class="border border-gray-200 rounded p-4 flex items-center justify-center w-full md:w-[180px] shrink-0 min-h-[160px] bg-white">
+                <img src="SCHRK-700.jpg" alt="SCHRK-700 穴あきコーン" class="max-h-full max-w-full object-contain">
+            </div>
+            <div class="flex-grow flex flex-col">
+                <div class="flex justify-between items-start border-b border-gray-100 pb-2 mb-3">
+                    <div>
+                        <h2 class="text-xl font-bold text-[#007ae6]">SCHRK-700 Holey Cone</h2>
+                        <p class="text-xs font-medium text-gray-500 mt-0.5">穴あきコーン</p>
+                    </div>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-1.5 text-xs text-gray-700">
+                    <div class="flex"><span class="w-20 shrink-0 font-bold text-gray-400">品番</span><span class="font-medium">SCHRK-700</span></div>
+                    <div class="flex"><span class="w-20 shrink-0 font-bold text-gray-400">サイズ</span><span class="font-medium">360&times;700mm</span></div>
+                    <div class="flex"><span class="w-20 shrink-0 font-bold text-gray-400">価格</span><span class="font-medium">¥3,680 (税別)</span></div>
+                    <div class="flex"><span class="w-20 shrink-0 font-bold text-gray-400">重量</span><span class="font-medium">約3.1kg</span></div>
+                    <div class="flex"><span class="w-20 shrink-0 font-bold text-gray-400">素材</span><span class="font-medium">PVC</span></div>
+                    <div class="flex md:col-span-2"><span class="w-20 shrink-0 font-bold text-gray-400">カラー</span><span class="font-medium">レッド・ブルー・イエロー・ホワイト・ブラウン・ブラック・グリーンイエロー</span></div>
+                </div>
+            </div>
+            <div class="w-full md:w-[110px] shrink-0 flex flex-col items-center md:items-end gap-4 pt-2 md:pt-0">
+                <a href="contact.html" class="w-full bg-[#007ae6] text-white text-center py-3 rounded-full font-bold text-[10px] leading-tight hover:bg-blue-600 transition-colors shadow-sm">お問い合わせ<br>お見積もり</a>
+                <div class="flex flex-col items-center mt-4 md:mt-0 cursor-pointer group">
+                    <svg class="w-6 h-6 text-[#007ae6] group-hover:scale-105 transition-transform" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"></path>
+                    </svg>
+                    <span class="text-[10px] font-bold text-[#005bac] mt-1">詳細</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="bg-white rounded-lg p-6 shadow-sm border border-gray-100 flex flex-col md:flex-row items-stretch justify-between gap-6">
+            <div class="border border-gray-200 rounded p-4 flex items-center justify-center w-full md:w-[180px] shrink-0 min-h-[160px] bg-white">
+                <img src="SCHRK-450.jpg" alt="SCHRK-450 穴あきコーン" class="max-h-full max-w-full object-contain">
+            </div>
+            <div class="flex-grow flex flex-col">
+                <div class="flex justify-between items-start border-b border-gray-100 pb-2 mb-3">
+                    <div>
+                        <h2 class="text-xl font-bold text-[#007ae6]">SCHRK-450 Holey Cone</h2>
+                        <p class="text-xs font-medium text-gray-500 mt-0.5">穴あきコーン</p>
+                    </div>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-1.5 text-xs text-gray-700">
+                    <div class="flex"><span class="w-20 shrink-0 font-bold text-gray-400">品番</span><span class="font-medium">SCHRK-450</span></div>
+                    <div class="flex"><span class="w-20 shrink-0 font-bold text-gray-400">サイズ</span><span class="font-medium">275&times;450mm</span></div>
+                    <div class="flex"><span class="w-20 shrink-0 font-bold text-gray-400">価格</span><span class="font-medium">¥2,300 (税別)</span></div>
+                    <div class="flex"><span class="w-20 shrink-0 font-bold text-gray-400">重量</span><span class="font-medium">約1.33kg</span></div>
+                    <div class="flex"><span class="w-20 shrink-0 font-bold text-gray-400">素材</span><span class="font-medium">PVC</span></div>
+                    <div class="flex md:col-span-2"><span class="w-20 shrink-0 font-bold text-gray-400">カラー</span><span class="font-medium">レッド・ブルー・イエロー・ホワイト・ブラウン・ブラック・グリーンイエロー</span></div>
+                </div>
+            </div>
+            <div class="w-full md:w-[110px] shrink-0 flex flex-col items-center md:items-end gap-4 pt-2 md:pt-0">
+                <a href="contact.html" class="w-full bg-[#007ae6] text-white text-center py-3 rounded-full font-bold text-[10px] leading-tight hover:bg-blue-600 transition-colors shadow-sm">お問い合わせ<br>お見積もり</a>
+                <div class="flex flex-col items-center mt-4 md:mt-0 cursor-pointer group">
+                    <svg class="w-6 h-6 text-[#007ae6] group-hover:scale-105 transition-transform" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"></path>
+                    </svg>
+                    <span class="text-[10px] font-bold text-[#005bac] mt-1">詳細</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="mt-20 border-t border-gray-300 max-w-5xl mx-auto opacity-70"></div>
+    </main>
+
+    <footer id="company" class="bg-sunrayBlue text-gray-700 pb-12 px-4 text-sm mt-auto">
+        <div class="max-w-5xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-8 items-start pt-4">
+            <div class="space-y-4">
+                <h4 class="text-xl font-bold text-sunrayDarkBlue tracking-wider">株式会社 SUNRAY</h4>
+                <div class="space-y-2 text-gray-600">
+                    <p class="flex items-start"><span class="font-semibold w-24 shrink-0">本社:</span><span>〒790-0863 愛媛県松山市此花町5-32</span></p>
+                    <p class="flex items-start"><span class="font-semibold w-24 shrink-0">水泳事業部:</span><span>〒790-0811 愛媛県松山市本町3丁目4-5</span></p>
+                    <p class="flex items-center"><span class="font-semibold w-24 shrink-0">TEL:</span><a href="tel:089-907-8580" class="hover:text-sunrayDarkBlue transition-colors">089-907-8580</a></p>
+                    <p class="flex items-center"><span class="font-semibold w-24 shrink-0">FAX:</span><span>089-907-8581</span></p>
+                </div>
+            </div>
+            <div class="md:text-right space-y-4 md:self-end">
+                <div class="flex flex-wrap md:justify-end gap-x-6 gap-y-2 text-xs text-gray-500">
+                    <a href="#" class="hover:text-sunrayDarkBlue transition-colors">個人情報保護方針</a>
+                    <span class="text-gray-300">|</span>
+                    <a href="#" class="hover:text-sunrayDarkBlue transition-colors">サイトポリシー</a>
+                </div>
+                <p class="text-xs text-gray-400 tracking-wide pt-4 border-t border-gray-200/60 md:border-none">
+                    Copyright&copy; 株式会社 SUNRAY All Rights Reserved.
+                </p>
+            </div>
+        </div>
+        <div class="mt-12 border-t border-gray-300/60 max-w-5xl mx-auto"></div>
+    </footer>
+
+</body>
+</html>
