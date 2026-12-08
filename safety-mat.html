@@ -1,0 +1,591 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Safety Mat - 株式会社 SUNRAY</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Noto Sans JP', 'sans-serif'],
+                    },
+                    colors: {
+                        sunrayBlue: '#e1f0fa',
+                        sunrayDarkBlue: '#005bac',
+                        sunrayBtnBlue: '#007ae6',
+                        sunrayText: '#333333',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .dropdown-menu {
+            display: none;
+            opacity: 0;
+            transform: translateY(8px);
+            transition: opacity 0.2s ease, transform 0.2s ease;
+        }
+        .group:hover .dropdown-menu {
+            display: block;
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body class="bg-sunrayBlue text-sunrayText antialiased flex flex-col min-h-screen">
+
+    <header class="sticky top-0 z-50 bg-white shadow-sm border-b border-gray-100">
+        <div class="max-w-6xl mx-auto px-4 h-20 flex items-center justify-between">
+            <a href="index.html" class="flex items-center space-x-2">
+                <img src="SUNRAY_blue.png" alt="株式会社 SUNRAY" class="h-8 w-auto object-contain">
+            </a>
+            <nav class="hidden md:flex space-x-8 text-sm font-medium text-gray-600 h-full items-center">
+                <div class="relative group h-full flex items-center">
+                    <a href="products.html" class="text-sunrayDarkBlue font-bold border-b-2 border-sunrayDarkBlue pb-1 flex items-center space-x-1">
+                        <span>Our Products</span>
+                        <svg class="w-4 h-4 transition-transform group-hover:rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+                        </svg>
+                    </a>
+                    <div class="dropdown-menu absolute top-[calc(100%-1px)] left-1/2 -translate-x-1/2 w-[520px] bg-white rounded-xl shadow-xl border border-gray-100 p-5 z-50">
+                        <div class="grid grid-cols-2 gap-x-6 gap-y-2 text-xs font-semibold text-left">
+                            <a href="pool-robot.html" class="text-gray-700 hover:text-sunrayDarkBlue hover:bg-gray-50 p-2 rounded transition-colors">– プールロボット</a>
+                            <a href="#" class="text-gray-700 hover:text-sunrayDarkBlue hover:bg-gray-50 p-2 rounded transition-colors">– オリジナルプリントウェア</a>
+                            <a href="#" class="text-gray-700 hover:text-sunrayDarkBlue hover:bg-gray-50 p-2 rounded transition-colors">– スイムキャップ</a>
+                            <a href="#" class="text-gray-700 hover:text-sunrayDarkBlue hover:bg-gray-50 p-2 rounded transition-colors">– プールクリーナー</a>
+                            <a href="lane-maker.html" class="text-gray-700 hover:text-sunrayDarkBlue hover:bg-gray-50 p-2 rounded transition-colors">– レーンマーカー</a>
+                            <a href="#" class="text-gray-700 hover:text-sunrayDarkBlue hover:bg-gray-50 p-2 rounded transition-colors">– 感染予防対策アイテム</a>
+                            <a href="#" class="text-gray-700 hover:text-sunrayDarkBlue hover:bg-gray-50 p-2 rounded transition-colors">– 学校用品</a>
+                            <a href="kickboard.html" class="text-gray-700 hover:text-sunrayDarkBlue hover:bg-gray-50 p-2 rounded transition-colors">– ビート板</a>
+                            <a href="pool-floor.html" class="text-gray-700 hover:text-sunrayDarkBlue hover:bg-gray-50 p-2 rounded transition-colors">– プールフロア</a>
+                        </div>
+                    </div>
+                </div>
+                <span class="text-gray-300">|</span>
+                <a href="company.html" class="hover:text-sunrayDarkBlue transition-colors">Company Info</a>
+                <span class="text-gray-300">|</span>
+                <a href="contact.html" class="hover:text-sunrayDarkBlue transition-colors">Contact Us</a>
+            </nav>
+        </div>
+    </header>
+
+    <section class="w-full bg-[#007ae6] grid grid-cols-1 md:grid-cols-2 min-h-[520px]">
+        <div class="flex flex-col justify-between items-center text-center text-white py-12 px-6 md:px-12">
+            <div></div>
+            <div class="space-y-4 my-auto">
+                <p class="text-base font-bold tracking-wider opacity-90">Product 06</p>
+                <h1 class="text-5xl md:text-6xl font-black tracking-tight">Safety Mat</h1>
+                <p class="text-sm font-bold tracking-wide opacity-95 pb-6">セーフティマット</p>
+                <div class="text-sm md:text-base leading-loose tracking-wide font-medium max-w-[380px] mx-auto space-y-2 opacity-95">
+                    <p>濡れた床面での転倒事故を防止し、</p>
+                    <p>安心して利用できる</p>
+                    <p>環境づくりをサポートします。</p>
+                    <p>屋外プールのプールサイドの</p>
+                    <p>床の熱対策等、</p>
+                    <p>幅広いニーズにお応えいたします。</p>
+                </div>
+            </div>
+            <div class="pt-6">
+                <img src="SUNRAY_white2.PNG" alt="SUNRAY Logo" class="w-44 h-44 object-contain mx-auto opacity-95">
+            </div>
+        </div>
+        <div class="w-full h-full min-h-[300px] md:min-h-full">
+            <img src="safetymat.jpg" alt="セーフティマット" class="w-full h-full object-cover">
+        </div>
+    </section>
+
+    <main class="flex-grow max-w-5xl mx-auto px-4 pt-8 pb-20 w-full space-y-6">
+        <div class="flex justify-end w-full mb-2">
+            <div class="relative w-full max-w-[260px] border-b border-gray-400 py-1 flex items-center">
+                <input type="text" placeholder="型番・キーワード" class="w-full bg-transparent text-xs font-medium text-gray-700 outline-none placeholder-gray-400">
+                <svg class="w-4 h-4 text-gray-700 cursor-pointer ml-2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+                </svg>
+            </div>
+        </div>
+
+        <div class="bg-white rounded-lg p-6 shadow-sm border border-gray-100 flex flex-col md:flex-row items-stretch justify-between gap-6">
+            <div class="border border-gray-200 rounded p-4 flex items-center justify-center w-full md:w-[180px] shrink-0 min-h-[160px] bg-white">
+                <img src="SAI-6090.jpg" alt="SAI-6090 安全歩行マット" class="max-h-full max-w-full object-contain">
+            </div>
+            <div class="flex-grow flex flex-col">
+                <div class="flex justify-between items-start border-b border-gray-100 pb-2 mb-3">
+                    <div>
+                        <h2 class="text-xl font-bold text-[#007ae6]">SAI-6090 Safety Walking Mat</h2>
+                        <p class="text-xs font-medium text-gray-500 mt-0.5">安全歩行マット</p>
+                    </div>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-1.5 text-xs text-gray-700">
+                    <div class="flex"><span class="w-20 shrink-0 font-bold text-gray-400">品番</span><span class="font-medium">SAI-6090</span></div>
+                    <div class="flex"><span class="w-20 shrink-0 font-bold text-gray-400">素材</span><span class="font-medium">PVC</span></div>
+                    <div class="flex"><span class="w-20 shrink-0 font-bold text-gray-400">価格</span><span class="font-medium">¥2,400 (税別)</span></div>
+                    <div class="flex"><span class="w-20 shrink-0 font-bold text-gray-400">カラー</span><span class="font-medium">グリーン・ブルー・グレー<br>ブラック・レッド・ブラウン</span></div>
+                    <div class="flex"><span class="w-20 shrink-0 font-bold text-gray-400">サイズ</span><span class="font-medium">600&times;900&times;6mm</span></div>
+                    <div class="flex"><span class="w-20 shrink-0 font-bold text-gray-400">重量</span><span class="font-medium">1.7kg</span></div>
+                </div>
+            </div>
+            <div class="w-full md:w-[110px] shrink-0 flex flex-col items-center md:items-end gap-4 pt-2 md:pt-0">
+                <a href="contact.html" class="w-full bg-[#007ae6] text-white text-center py-3 rounded-full font-bold text-[10px] leading-tight hover:bg-blue-600 transition-colors shadow-sm">お問い合わせ<br>お見積もり</a>
+                <div class="flex flex-col items-center mt-4 md:mt-0 cursor-pointer group">
+                    <svg class="w-6 h-6 text-[#007ae6] group-hover:scale-105 transition-transform" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"></path>
+                    </svg>
+                    <span class="text-[10px] font-bold text-[#005bac] mt-1">詳細</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="bg-white rounded-lg p-6 shadow-sm border border-gray-100 flex flex-col md:flex-row items-stretch justify-between gap-6">
+            <div class="border border-gray-200 rounded p-4 flex items-center justify-center w-full md:w-[180px] shrink-0 min-h-[160px] bg-white">
+                <img src="SAI-9002.jpg" alt="SAI-9002 安全歩行マット" class="max-h-full max-w-full object-contain">
+            </div>
+            <div class="flex-grow flex flex-col">
+                <div class="flex justify-between items-start border-b border-gray-100 pb-2 mb-3">
+                    <div>
+                        <h2 class="text-xl font-bold text-[#007ae6]">SAI-9002 Safety Walking Mat</h2>
+                        <p class="text-xs font-medium text-gray-500 mt-0.5">安全歩行マット</p>
+                    </div>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-1.5 text-xs text-gray-700">
+                    <div class="flex"><span class="w-20 shrink-0 font-bold text-gray-400">品番</span><span class="font-medium">SAI-9002</span></div>
+                    <div class="flex"><span class="w-20 shrink-0 font-bold text-gray-400">素材</span><span class="font-medium">PVC</span></div>
+                    <div class="flex"><span class="w-20 shrink-0 font-bold text-gray-400">価格</span><span class="font-medium">¥6,200 (税別)</span></div>
+                    <div class="flex"><span class="w-20 shrink-0 font-bold text-gray-400">カラー</span><span class="font-medium">グリーン・ブルー・グレー<br>ブラック・レッド・ブラウン</span></div>
+                    <div class="flex"><span class="w-20 shrink-0 font-bold text-gray-400">サイズ</span><span class="font-medium">900&times;2,000&times;6mm</span></div>
+                    <div class="flex"><span class="w-20 shrink-0 font-bold text-gray-400">重量</span><span class="font-medium">5.8kg</span></div>
+                </div>
+            </div>
+            <div class="w-full md:w-[110px] shrink-0 flex flex-col items-center md:items-end gap-4 pt-2 md:pt-0">
+                <a href="contact.html" class="w-full bg-[#007ae6] text-white text-center py-3 rounded-full font-bold text-[10px] leading-tight hover:bg-blue-600 transition-colors shadow-sm">お問い合わせ<br>お見積もり</a>
+                <div class="flex flex-col items-center mt-4 md:mt-0 cursor-pointer group">
+                    <svg class="w-6 h-6 text-[#007ae6] group-hover:scale-105 transition-transform" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"></path>
+                    </svg>
+                    <span class="text-[10px] font-bold text-[#005bac] mt-1">詳細</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="bg-white rounded-lg p-6 shadow-sm border border-gray-100 flex flex-col md:flex-row items-stretch justify-between gap-6">
+            <div class="border border-gray-200 rounded p-4 flex items-center justify-center w-full md:w-[180px] shrink-0 min-h-[160px] bg-white">
+                <img src="SAI-1206.jpg" alt="SAI-1206 安全歩行マット" class="max-h-full max-w-full object-contain">
+            </div>
+            <div class="flex-grow flex flex-col">
+                <div class="flex justify-between items-start border-b border-gray-100 pb-2 mb-3">
+                    <div>
+                        <h2 class="text-xl font-bold text-[#007ae6]">SAI-1206 Safety Walking Mat</h2>
+                        <p class="text-xs font-medium text-gray-500 mt-0.5">安全歩行マット</p>
+                    </div>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-1.5 text-xs text-gray-700">
+                    <div class="flex"><span class="w-20 shrink-0 font-bold text-gray-400">品番</span><span class="font-medium">SAI-1206</span></div>
+                    <div class="flex"><span class="w-20 shrink-0 font-bold text-gray-400">素材</span><span class="font-medium">PVC</span></div>
+                    <div class="flex"><span class="w-20 shrink-0 font-bold text-gray-400">価格</span><span class="font-medium">¥24,000 (税別)</span></div>
+                    <div class="flex"><span class="w-20 shrink-0 font-bold text-gray-400">カラー</span><span class="font-medium">グリーン・ブルー・グレー<br>ブラック・レッド・ブラウン</span></div>
+                    <div class="flex"><span class="w-20 shrink-0 font-bold text-gray-400">サイズ</span><span class="font-medium">1,200&times;6,000&times;6mm</span></div>
+                    <div class="flex"><span class="w-20 shrink-0 font-bold text-gray-400">重量</span><span class="font-medium">23.8kg</span></div>
+                </div>
+            </div>
+            <div class="w-full md:w-[110px] shrink-0 flex flex-col items-center md:items-end gap-4 pt-2 md:pt-0">
+                <a href="contact.html" class="w-full bg-[#007ae6] text-white text-center py-3 rounded-full font-bold text-[10px] leading-tight hover:bg-blue-600 transition-colors shadow-sm">お問い合わせ<br>お見積もり</a>
+                <div class="flex flex-col items-center mt-4 md:mt-0 cursor-pointer group">
+                    <svg class="w-6 h-6 text-[#007ae6] group-hover:scale-105 transition-transform" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"></path>
+                    </svg>
+                    <span class="text-[10px] font-bold text-[#005bac] mt-1">詳細</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="bg-white rounded-lg p-6 shadow-sm border border-gray-100 flex flex-col md:flex-row items-stretch justify-between gap-6">
+            <div class="border border-gray-200 rounded p-4 flex items-center justify-center w-full md:w-[180px] shrink-0 min-h-[160px] bg-white">
+                <img src="SAI-9010.jpg" alt="SAI-9010 安全歩行マット" class="max-h-full max-w-full object-contain">
+            </div>
+            <div class="flex-grow flex flex-col">
+                <div class="flex justify-between items-start border-b border-gray-100 pb-2 mb-3">
+                    <div>
+                        <h2 class="text-xl font-bold text-[#007ae6]">SAI-9010 Safety Walking Mat</h2>
+                        <p class="text-xs font-medium text-gray-500 mt-0.5">安全歩行マット</p>
+                    </div>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-1.5 text-xs text-gray-700">
+                    <div class="flex"><span class="w-20 shrink-0 font-bold text-gray-400">品番</span><span class="font-medium">SAI-9010</span></div>
+                    <div class="flex"><span class="w-20 shrink-0 font-bold text-gray-400">素材</span><span class="font-medium">PVC</span></div>
+                    <div class="flex"><span class="w-20 shrink-0 font-bold text-gray-400">価格</span><span class="font-medium">¥28,000 (税別)</span></div>
+                    <div class="flex"><span class="w-20 shrink-0 font-bold text-gray-400">カラー</span><span class="font-medium">グリーン・ブルー・グレー<br>ブラック・レッド・ブラウン</span></div>
+                    <div class="flex"><span class="w-20 shrink-0 font-bold text-gray-400">サイズ</span><span class="font-medium">900&times;10,000&times;6mm</span></div>
+                    <div class="flex"><span class="w-20 shrink-0 font-bold text-gray-400">重量</span><span class="font-medium">29.7kg</span></div>
+                </div>
+            </div>
+            <div class="w-full md:w-[110px] shrink-0 flex flex-col items-center md:items-end gap-4 pt-2 md:pt-0">
+                <a href="contact.html" class="w-full bg-[#007ae6] text-white text-center py-3 rounded-full font-bold text-[10px] leading-tight hover:bg-blue-600 transition-colors shadow-sm">お問い合わせ<br>お見積もり</a>
+                <div class="flex flex-col items-center mt-4 md:mt-0 cursor-pointer group">
+                    <svg class="w-6 h-6 text-[#007ae6] group-hover:scale-105 transition-transform" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"></path>
+                    </svg>
+                    <span class="text-[10px] font-bold text-[#005bac] mt-1">詳細</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="bg-white rounded-lg p-6 shadow-sm border border-gray-100 flex flex-col md:flex-row items-stretch justify-between gap-6">
+            <div class="border border-gray-200 rounded p-4 flex items-center justify-center w-full md:w-[180px] shrink-0 min-h-[160px] bg-white">
+                <img src="SAI8-9001.jpg" alt="SAI8-9001 安全歩行マット" class="max-h-full max-w-full object-contain">
+            </div>
+            <div class="flex-grow flex flex-col">
+                <div class="flex justify-between items-start border-b border-gray-100 pb-2 mb-3">
+                    <div>
+                        <h2 class="text-xl font-bold text-[#007ae6]">SAI8-9001 Safety Walking Mat</h2>
+                        <p class="text-xs font-medium text-gray-500 mt-0.5">安全歩行マット</p>
+                    </div>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-1.5 text-xs text-gray-700">
+                    <div class="flex"><span class="w-20 shrink-0 font-bold text-gray-400">品番</span><span class="font-medium">SAI8-9001</span></div>
+                    <div class="flex"><span class="w-20 shrink-0 font-bold text-gray-400">素材</span><span class="font-medium">PVC</span></div>
+                    <div class="flex"><span class="w-20 shrink-0 font-bold text-gray-400">価格</span><span class="font-medium">¥5,800 (税別)</span></div>
+                    <div class="flex"><span class="w-20 shrink-0 font-bold text-gray-400">カラー</span><span class="font-medium">グリーン・グレー</span></div>
+                    <div class="flex"><span class="w-20 shrink-0 font-bold text-gray-400">サイズ</span><span class="font-medium">900&times;1,000&times;8mm</span></div>
+                    <div class="flex"><span class="w-20 shrink-0 font-bold text-gray-400">重量</span><span class="font-medium">3.6kg</span></div>
+                </div>
+            </div>
+            <div class="w-full md:w-[110px] shrink-0 flex flex-col items-center md:items-end gap-4 pt-2 md:pt-0">
+                <a href="contact.html" class="w-full bg-[#007ae6] text-white text-center py-3 rounded-full font-bold text-[10px] leading-tight hover:bg-blue-600 transition-colors shadow-sm">お問い合わせ<br>お見積もり</a>
+                <div class="flex flex-col items-center mt-4 md:mt-0 cursor-pointer group">
+                    <svg class="w-6 h-6 text-[#007ae6] group-hover:scale-105 transition-transform" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"></path>
+                    </svg>
+                    <span class="text-[10px] font-bold text-[#005bac] mt-1">詳細</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="bg-white rounded-lg p-6 shadow-sm border border-gray-100 flex flex-col md:flex-row items-stretch justify-between gap-6">
+            <div class="border border-gray-200 rounded p-4 flex items-center justify-center w-full md:w-[180px] shrink-0 min-h-[160px] bg-white">
+                <img src="SAI8-9006.jpg" alt="SAI8-9006 安全歩行マット" class="max-h-full max-w-full object-contain">
+            </div>
+            <div class="flex-grow flex flex-col">
+                <div class="flex justify-between items-start border-b border-gray-100 pb-2 mb-3">
+                    <div>
+                        <h2 class="text-xl font-bold text-[#007ae6]">SAI8-9006 Safety Walking Mat</h2>
+                        <p class="text-xs font-medium text-gray-500 mt-0.5">安全歩行マット</p>
+                    </div>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-1.5 text-xs text-gray-700">
+                    <div class="flex"><span class="w-20 shrink-0 font-bold text-gray-400">品番</span><span class="font-medium">SAI8-9006</span></div>
+                    <div class="flex"><span class="w-20 shrink-0 font-bold text-gray-400">素材</span><span class="font-medium">PVC</span></div>
+                    <div class="flex"><span class="w-20 shrink-0 font-bold text-gray-400">価格</span><span class="font-medium">¥24,000 (税別)</span></div>
+                    <div class="flex"><span class="w-20 shrink-0 font-bold text-gray-400">カラー</span><span class="font-medium">グリーン・グレー</span></div>
+                    <div class="flex"><span class="w-20 shrink-0 font-bold text-gray-400">サイズ</span><span class="font-medium">900&times;6,000&times;8mm</span></div>
+                    <div class="flex"><span class="w-20 shrink-0 font-bold text-gray-400">重量</span><span class="font-medium">23kg</span></div>
+                </div>
+            </div>
+            <div class="w-full md:w-[110px] shrink-0 flex flex-col items-center md:items-end gap-4 pt-2 md:pt-0">
+                <a href="contact.html" class="w-full bg-[#007ae6] text-white text-center py-3 rounded-full font-bold text-[10px] leading-tight hover:bg-blue-600 transition-colors shadow-sm">お問い合わせ<br>お見積もり</a>
+                <div class="flex flex-col items-center mt-4 md:mt-0 cursor-pointer group">
+                    <svg class="w-6 h-6 text-[#007ae6] group-hover:scale-105 transition-transform" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"></path>
+                    </svg>
+                    <span class="text-[10px] font-bold text-[#005bac] mt-1">詳細</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="bg-white rounded-lg p-6 shadow-sm border border-gray-100 flex flex-col md:flex-row items-stretch justify-between gap-6">
+            <div class="border border-gray-200 rounded p-4 flex items-center justify-center w-full md:w-[180px] shrink-0 min-h-[160px] bg-white">
+                <img src="SBOC-10.jpg" alt="SBOC-10 バイオクッション" class="max-h-full max-w-full object-contain">
+            </div>
+            <div class="flex-grow flex flex-col">
+                <div class="flex justify-between items-start border-b border-gray-100 pb-2 mb-3">
+                    <div>
+                        <h2 class="text-xl font-bold text-[#007ae6]">SBOC-10 Bio Cushion</h2>
+                        <p class="text-xs font-medium text-gray-500 mt-0.5">バイオクッション</p>
+                    </div>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-1.5 text-xs text-gray-700">
+                    <div class="flex"><span class="w-20 shrink-0 font-bold text-gray-400">品番</span><span class="font-medium">SBOC-10</span></div>
+                    <div class="flex"><span class="w-20 shrink-0 font-bold text-gray-400">価格</span><span class="font-medium">¥16,500 (税別)/㎡</span></div>
+                    <div class="flex"><span class="w-20 shrink-0 font-bold text-gray-400">サイズ</span><span class="font-medium">厚さ 10mm</span></div>
+                    <div class="flex"><span class="w-20 shrink-0 font-bold text-gray-400">重量</span><span class="font-medium">約3.5kg/㎡</span></div>
+                    <div class="flex"><span class="w-20 shrink-0 font-bold text-gray-400">カット寸法</span><span class="font-medium">幅 1m もしくは 2m<br>長さ 0.5m 以上 10m 以内</span></div>
+                    <div class="flex md:col-span-2"><span class="w-20 shrink-0 font-bold text-gray-400">カラー</span><span class="font-medium">グリーン・ブルー・ベージュ<br>アースカラー・ライム・チャコール・ライトブルー</span></div>
+                </div>
+            </div>
+            <div class="w-full md:w-[110px] shrink-0 flex flex-col items-center md:items-end gap-4 pt-2 md:pt-0">
+                <a href="contact.html" class="w-full bg-[#007ae6] text-white text-center py-3 rounded-full font-bold text-[10px] leading-tight hover:bg-blue-600 transition-colors shadow-sm">お問い合わせ<br>お見積もり</a>
+                <div class="flex flex-col items-center mt-4 md:mt-0 cursor-pointer group">
+                    <svg class="w-6 h-6 text-[#007ae6] group-hover:scale-105 transition-transform" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"></path>
+                    </svg>
+                    <span class="text-[10px] font-bold text-[#005bac] mt-1">詳細</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="bg-white rounded-lg p-6 shadow-sm border border-gray-100 flex flex-col md:flex-row items-stretch justify-between gap-6">
+            <div class="border border-gray-200 rounded p-4 flex items-center justify-center w-full md:w-[180px] shrink-0 min-h-[160px] bg-white">
+                <img src="SBOC-07.jpg" alt="SBOC-07 バイオクッション" class="max-h-full max-w-full object-contain">
+            </div>
+            <div class="flex-grow flex flex-col">
+                <div class="flex justify-between items-start border-b border-gray-100 pb-2 mb-3">
+                    <div>
+                        <h2 class="text-xl font-bold text-[#007ae6]">SBOC-07 Bio Cushion</h2>
+                        <p class="text-xs font-medium text-gray-500 mt-0.5">バイオクッション</p>
+                    </div>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-1.5 text-xs text-gray-700">
+                    <div class="flex"><span class="w-20 shrink-0 font-bold text-gray-400">品番</span><span class="font-medium">SBOC-07</span></div>
+                    <div class="flex"><span class="w-20 shrink-0 font-bold text-gray-400">価格</span><span class="font-medium">¥15,200 (税別)/㎡</span></div>
+                    <div class="flex"><span class="w-20 shrink-0 font-bold text-gray-400">サイズ</span><span class="font-medium">厚さ 7mm</span></div>
+                    <div class="flex"><span class="w-20 shrink-0 font-bold text-gray-400">重量</span><span class="font-medium">約3kg/㎡</span></div>
+                    <div class="flex"><span class="w-20 shrink-0 font-bold text-gray-400">カット寸法</span><span class="font-medium">幅 1m もしくは 2m<br>長さ 0.5m 以上 10m 以内</span></div>
+                    <div class="flex md:col-span-2"><span class="w-20 shrink-0 font-bold text-gray-400">カラー</span><span class="font-medium">ライトグリーン・ライトブルー・ベージュ</span></div>
+                </div>
+            </div>
+            <div class="w-full md:w-[110px] shrink-0 flex flex-col items-center md:items-end gap-4 pt-2 md:pt-0">
+                <a href="contact.html" class="w-full bg-[#007ae6] text-white text-center py-3 rounded-full font-bold text-[10px] leading-tight hover:bg-blue-600 transition-colors shadow-sm">お問い合わせ<br>お見積もり</a>
+                <div class="flex flex-col items-center mt-4 md:mt-0 cursor-pointer group">
+                    <svg class="w-6 h-6 text-[#007ae6] group-hover:scale-105 transition-transform" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"></path>
+                    </svg>
+                    <span class="text-[10px] font-bold text-[#005bac] mt-1">詳細</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="bg-white rounded-lg p-6 shadow-sm border border-gray-100 flex flex-col md:flex-row items-stretch justify-between gap-6">
+            <div class="border border-gray-200 rounded p-4 flex items-center justify-center w-full md:w-[180px] shrink-0 min-h-[160px] bg-white">
+                <img src="SASK-4575.jpg" alt="SASK-4575 安全スノコマット" class="max-h-full max-w-full object-contain">
+            </div>
+            <div class="flex-grow flex flex-col">
+                <div class="flex justify-between items-start border-b border-gray-100 pb-2 mb-3">
+                    <div>
+                        <h2 class="text-xl font-bold text-[#007ae6]">SASK-4575 Safety Slatted Mat</h2>
+                        <p class="text-xs font-medium text-gray-500 mt-0.5">安全スノコマット</p>
+                    </div>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-1.5 text-xs text-gray-700">
+                    <div class="flex"><span class="w-20 shrink-0 font-bold text-gray-400">品番</span><span class="font-medium">SASK-4575</span></div>
+                    <div class="flex"><span class="w-20 shrink-0 font-bold text-gray-400">重量</span><span class="font-medium">2.3kg</span></div>
+                    <div class="flex"><span class="w-20 shrink-0 font-bold text-gray-400">価格</span><span class="font-medium">¥5,600 (税別)</span></div>
+                    <div class="flex"><span class="w-20 shrink-0 font-bold text-gray-400">素材</span><span class="font-medium">PVC</span></div>
+                    <div class="flex"><span class="w-20 shrink-0 font-bold text-gray-400">サイズ</span><span class="font-medium">W450&times;L750&times;T12mm</span></div>
+                    <div class="flex"><span class="w-20 shrink-0 font-bold text-gray-400">カラー</span><span class="font-medium">ブルー・ベージュ・グリーン</span></div>
+                </div>
+            </div>
+            <div class="w-full md:w-[110px] shrink-0 flex flex-col items-center md:items-end gap-4 pt-2 md:pt-0">
+                <a href="contact.html" class="w-full bg-[#007ae6] text-white text-center py-3 rounded-full font-bold text-[10px] leading-tight hover:bg-blue-600 transition-colors shadow-sm">お問い合わせ<br>お見積もり</a>
+                <div class="flex flex-col items-center mt-4 md:mt-0 cursor-pointer group">
+                    <svg class="w-6 h-6 text-[#007ae6] group-hover:scale-105 transition-transform" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"></path>
+                    </svg>
+                    <span class="text-[10px] font-bold text-[#005bac] mt-1">詳細</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="bg-white rounded-lg p-6 shadow-sm border border-gray-100 flex flex-col md:flex-row items-stretch justify-between gap-6">
+            <div class="border border-gray-200 rounded p-4 flex items-center justify-center w-full md:w-[180px] shrink-0 min-h-[160px] bg-white">
+                <img src="SASK-9004.jpg" alt="SASK-9004 安全スノコマット" class="max-h-full max-w-full object-contain">
+            </div>
+            <div class="flex-grow flex flex-col">
+                <div class="flex justify-between items-start border-b border-gray-100 pb-2 mb-3">
+                    <div>
+                        <h2 class="text-xl font-bold text-[#007ae6]">SASK-9004 Safety Slatted Mat</h2>
+                        <p class="text-xs font-medium text-gray-500 mt-0.5">安全スノコマット</p>
+                    </div>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-1.5 text-xs text-gray-700">
+                    <div class="flex"><span class="w-20 shrink-0 font-bold text-gray-400">品番</span><span class="font-medium">SASK-9004</span></div>
+                    <div class="flex"><span class="w-20 shrink-0 font-bold text-gray-400">重量</span><span class="font-medium">24.8kg</span></div>
+                    <div class="flex"><span class="w-20 shrink-0 font-bold text-gray-400">価格</span><span class="font-medium">¥53,000 (税別)</span></div>
+                    <div class="flex"><span class="w-20 shrink-0 font-bold text-gray-400">素材</span><span class="font-medium">PVC</span></div>
+                    <div class="flex"><span class="w-20 shrink-0 font-bold text-gray-400">サイズ</span><span class="font-medium">W900mm&times;L4m&times;T12mm</span></div>
+                    <div class="flex"><span class="w-20 shrink-0 font-bold text-gray-400">カラー</span><span class="font-medium">ブルー・ベージュ・グリーン</span></div>
+                </div>
+            </div>
+            <div class="w-full md:w-[110px] shrink-0 flex flex-col items-center md:items-end gap-4 pt-2 md:pt-0">
+                <a href="contact.html" class="w-full bg-[#007ae6] text-white text-center py-3 rounded-full font-bold text-[10px] leading-tight hover:bg-blue-600 transition-colors shadow-sm">お問い合わせ<br>お見積もり</a>
+                <div class="flex flex-col items-center mt-4 md:mt-0 cursor-pointer group">
+                    <svg class="w-6 h-6 text-[#007ae6] group-hover:scale-105 transition-transform" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"></path>
+                    </svg>
+                    <span class="text-[10px] font-bold text-[#005bac] mt-1">詳細</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="bg-white rounded-lg p-6 shadow-sm border border-gray-100 flex flex-col md:flex-row items-stretch justify-between gap-6">
+            <div class="border border-gray-200 rounded p-4 flex items-center justify-center w-full md:w-[180px] shrink-0 min-h-[160px] bg-white">
+                <img src="SKI-1270.jpg" alt="SKI-1270 コイル歩行マット" class="max-h-full max-w-full object-contain">
+            </div>
+            <div class="flex-grow flex flex-col">
+                <div class="flex justify-between items-start border-b border-gray-100 pb-2 mb-3">
+                    <div>
+                        <h2 class="text-xl font-bold text-[#007ae6]">SKI-1270 Coil Walking Mat</h2>
+                        <p class="text-xs font-medium text-gray-500 mt-0.5">コイル歩行マット</p>
+                    </div>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-1.5 text-xs text-gray-700">
+                    <div class="flex"><span class="w-20 shrink-0 font-bold text-gray-400">品番</span><span class="font-medium">SKI-1270</span></div>
+                    <div class="flex"><span class="w-20 shrink-0 font-bold text-gray-400">重量</span><span class="font-medium">3.2kg</span></div>
+                    <div class="flex"><span class="w-20 shrink-0 font-bold text-gray-400">価格</span><span class="font-medium">¥6,800 (税別)</span></div>
+                    <div class="flex"><span class="w-20 shrink-0 font-bold text-gray-400">素材</span><span class="font-medium">PVC</span></div>
+                    <div class="flex"><span class="w-20 shrink-0 font-bold text-gray-400">サイズ</span><span class="font-medium">W1,200&times;L700&times;T13mm</span></div>
+                    <div class="flex"><span class="w-20 shrink-0 font-bold text-gray-400">カラー</span><span class="font-medium">グリーン・レッド<br>ブラウン・ネイビー</span></div>
+                </div>
+            </div>
+            <div class="w-full md:w-[110px] shrink-0 flex flex-col items-center md:items-end gap-4 pt-2 md:pt-0">
+                <a href="contact.html" class="w-full bg-[#007ae6] text-white text-center py-3 rounded-full font-bold text-[10px] leading-tight hover:bg-blue-600 transition-colors shadow-sm">お問い合わせ<br>お見積もり</a>
+                <div class="flex flex-col items-center mt-4 md:mt-0 cursor-pointer group">
+                    <svg class="w-6 h-6 text-[#007ae6] group-hover:scale-105 transition-transform" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"></path>
+                    </svg>
+                    <span class="text-[10px] font-bold text-[#005bac] mt-1">詳細</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="bg-white rounded-lg p-6 shadow-sm border border-gray-100 flex flex-col md:flex-row items-stretch justify-between gap-6">
+            <div class="border border-gray-200 rounded p-4 flex items-center justify-center w-full md:w-[180px] shrink-0 min-h-[160px] bg-white">
+                <img src="SKI-1206.jpg" alt="SKI-1206 コイル歩行マット" class="max-h-full max-w-full object-contain">
+            </div>
+            <div class="flex-grow flex flex-col">
+                <div class="flex justify-between items-start border-b border-gray-100 pb-2 mb-3">
+                    <div>
+                        <h2 class="text-xl font-bold text-[#007ae6]">SKI-1206 Coil Walking Mat</h2>
+                        <p class="text-xs font-medium text-gray-500 mt-0.5">コイル歩行マット</p>
+                    </div>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-1.5 text-xs text-gray-700">
+                    <div class="flex"><span class="w-20 shrink-0 font-bold text-gray-400">品番</span><span class="font-medium">SKI-1206</span></div>
+                    <div class="flex"><span class="w-20 shrink-0 font-bold text-gray-400">重量</span><span class="font-medium">27.4kg</span></div>
+                    <div class="flex"><span class="w-20 shrink-0 font-bold text-gray-400">価格</span><span class="font-medium">¥38,000 (税別)</span></div>
+                    <div class="flex"><span class="w-20 shrink-0 font-bold text-gray-400">素材</span><span class="font-medium">PVC</span></div>
+                    <div class="flex"><span class="w-20 shrink-0 font-bold text-gray-400">サイズ</span><span class="font-medium">W1,200mm&times;L6m&times;T13mm</span></div>
+                    <div class="flex"><span class="w-20 shrink-0 font-bold text-gray-400">カラー</span><span class="font-medium">グリーン・レッド<br>ブラウン・ネイビー</span></div>
+                </div>
+            </div>
+            <div class="w-full md:w-[110px] shrink-0 flex flex-col items-center md:items-end gap-4 pt-2 md:pt-0">
+                <a href="contact.html" class="w-full bg-[#007ae6] text-white text-center py-3 rounded-full font-bold text-[10px] leading-tight hover:bg-blue-600 transition-colors shadow-sm">お問い合わせ<br>お見積もり</a>
+                <div class="flex flex-col items-center mt-4 md:mt-0 cursor-pointer group">
+                    <svg class="w-6 h-6 text-[#007ae6] group-hover:scale-105 transition-transform" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"></path>
+                    </svg>
+                    <span class="text-[10px] font-bold text-[#005bac] mt-1">詳細</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="bg-white rounded-lg p-6 shadow-sm border border-gray-100 flex flex-col md:flex-row items-stretch justify-between gap-6">
+            <div class="border border-gray-200 rounded p-4 flex items-center justify-center w-full md:w-[180px] shrink-0 min-h-[160px] bg-white">
+                <img src="SKINB-1270.jpg" alt="SKINB-1270 コイル歩行マット" class="max-h-full max-w-full object-contain">
+            </div>
+            <div class="flex-grow flex flex-col">
+                <div class="flex justify-between items-start border-b border-gray-100 pb-2 mb-3">
+                    <div>
+                        <h2 class="text-xl font-bold text-[#007ae6]">SKINB-1270 Coil Walking Mat</h2>
+                        <p class="text-xs font-medium text-gray-500 mt-0.5">コイル歩行マット（裏地無し）</p>
+                    </div>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-1.5 text-xs text-gray-700">
+                    <div class="flex"><span class="w-20 shrink-0 font-bold text-gray-400">品番</span><span class="font-medium">SKINB-1270</span></div>
+                    <div class="flex"><span class="w-20 shrink-0 font-bold text-gray-400">重量</span><span class="font-medium">3kg</span></div>
+                    <div class="flex"><span class="w-20 shrink-0 font-bold text-gray-400">価格</span><span class="font-medium">¥6,800 (税別)</span></div>
+                    <div class="flex"><span class="w-20 shrink-0 font-bold text-gray-400">素材</span><span class="font-medium">PVC</span></div>
+                    <div class="flex"><span class="w-20 shrink-0 font-bold text-gray-400">サイズ</span><span class="font-medium">W1,200&times;L700&times;T12mm</span></div>
+                    <div class="flex"><span class="w-20 shrink-0 font-bold text-gray-400">カラー</span><span class="font-medium">グリーン・ネイビー・グレー</span></div>
+                </div>
+            </div>
+            <div class="w-full md:w-[110px] shrink-0 flex flex-col items-center md:items-end gap-4 pt-2 md:pt-0">
+                <a href="contact.html" class="w-full bg-[#007ae6] text-white text-center py-3 rounded-full font-bold text-[10px] leading-tight hover:bg-blue-600 transition-colors shadow-sm">お問い合わせ<br>お見積もり</a>
+                <div class="flex flex-col items-center mt-4 md:mt-0 cursor-pointer group">
+                    <svg class="w-6 h-6 text-[#007ae6] group-hover:scale-105 transition-transform" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"></path>
+                    </svg>
+                    <span class="text-[10px] font-bold text-[#005bac] mt-1">詳細</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="bg-white rounded-lg p-6 shadow-sm border border-gray-100 flex flex-col md:flex-row items-stretch justify-between gap-6">
+            <div class="border border-gray-200 rounded p-4 flex items-center justify-center w-full md:w-[180px] shrink-0 min-h-[160px] bg-white">
+                <img src="SKINB-1206.jpg" alt="SKINB-1206 コイル歩行マット" class="max-h-full max-w-full object-contain">
+            </div>
+            <div class="flex-grow flex flex-col">
+                <div class="flex justify-between items-start border-b border-gray-100 pb-2 mb-3">
+                    <div>
+                        <h2 class="text-xl font-bold text-[#007ae6]">SKINB-1206 Coil Walking Mat</h2>
+                        <p class="text-xs font-medium text-gray-500 mt-0.5">コイル歩行マット（裏地無し）</p>
+                    </div>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-1.5 text-xs text-gray-700">
+                    <div class="flex"><span class="w-20 shrink-0 font-bold text-gray-400">品番</span><span class="font-medium">SKINB-1206</span></div>
+                    <div class="flex"><span class="w-20 shrink-0 font-bold text-gray-400">重量</span><span class="font-medium">26.4kg</span></div>
+                    <div class="flex"><span class="w-20 shrink-0 font-bold text-gray-400">価格</span><span class="font-medium">¥38,000 (税別)</span></div>
+                    <div class="flex"><span class="w-20 shrink-0 font-bold text-gray-400">素材</span><span class="font-medium">PVC</span></div>
+                    <div class="flex"><span class="w-20 shrink-0 font-bold text-gray-400">サイズ</span><span class="font-medium">W1,200mm&times;L6m&times;T12mm</span></div>
+                    <div class="flex"><span class="w-20 shrink-0 font-bold text-gray-400">カラー</span><span class="font-medium">グリーン・ネイビー・グレー</span></div>
+                </div>
+            </div>
+            <div class="w-full md:w-[110px] shrink-0 flex flex-col items-center md:items-end gap-4 pt-2 md:pt-0">
+                <a href="contact.html" class="w-full bg-[#007ae6] text-white text-center py-3 rounded-full font-bold text-[10px] leading-tight hover:bg-blue-600 transition-colors shadow-sm">お問い合わせ<br>お見積もり</a>
+                <div class="flex flex-col items-center mt-4 md:mt-0 cursor-pointer group">
+                    <svg class="w-6 h-6 text-[#007ae6] group-hover:scale-105 transition-transform" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"></path>
+                    </svg>
+                    <span class="text-[10px] font-bold text-[#005bac] mt-1">詳細</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="mt-20 border-t border-gray-300 max-w-5xl mx-auto opacity-70"></div>
+    </main>
+
+    <footer id="company" class="bg-sunrayBlue text-gray-700 pb-12 px-4 text-sm mt-auto">
+        <div class="max-w-5xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-8 items-start pt-4">
+            <div class="space-y-4">
+                <h4 class="text-xl font-bold text-sunrayDarkBlue tracking-wider">株式会社 SUNRAY</h4>
+                <div class="space-y-2 text-gray-600">
+                    <p class="flex items-start"><span class="font-semibold w-24 shrink-0">本社:</span><span>〒790-0863 愛媛県松山市此花町5-32</span></p>
+                    <p class="flex items-start"><span class="font-semibold w-24 shrink-0">水泳事業部:</span><span>〒790-0811 愛媛県松山市本町3丁目4-5</span></p>
+                    <p class="flex items-center"><span class="font-semibold w-24 shrink-0">TEL:</span><a href="tel:089-907-8580" class="hover:text-sunrayDarkBlue transition-colors">089-907-8580</a></p>
+                    <p class="flex items-center"><span class="font-semibold w-24 shrink-0">FAX:</span><span>089-907-8581</span></p>
+                </div>
+            </div>
+            <div class="md:text-right space-y-4 md:self-end">
+                <div class="flex flex-wrap md:justify-end gap-x-6 gap-y-2 text-xs text-gray-500">
+                    <a href="#" class="hover:text-sunrayDarkBlue transition-colors">個人情報保護方針</a>
+                    <span class="text-gray-300">|</span>
+                    <a href="#" class="hover:text-sunrayDarkBlue transition-colors">サイトポリシー</a>
+                </div>
+                <p class="text-xs text-gray-400 tracking-wide pt-4 border-t border-gray-200/60 md:border-none">
+                    Copyright&copy; 株式会社 SUNRAY All Rights Reserved.
+                </p>
+            </div>
+        </div>
+        <div class="mt-12 border-t border-gray-300/60 max-w-5xl mx-auto"></div>
+    </footer>
+
+</body>
+</html>
