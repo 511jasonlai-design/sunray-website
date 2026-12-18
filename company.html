@@ -38,6 +38,51 @@
             opacity: 1;
             transform: translateY(0);
         }
+
+        /* 納入実績: show a divider under every row except the last visible one.
+           Tailwind's .flex utility overrides the [hidden] attribute, so force it. */
+        [data-delivery-records] [data-delivery-record][hidden] {
+            display: none !important;
+        }
+        [data-delivery-records] [data-delivery-record] {
+            border-bottom: 1px solid #e5e7eb;
+            padding-bottom: 0.75rem;
+        }
+        [data-delivery-records] [data-delivery-record]:not([hidden]):not(:has(~ [data-delivery-record]:not([hidden]))) {
+            border-bottom: none;
+            padding-bottom: 0.25rem;
+        }
+        [data-delivery-records] .delivery-record-actions {
+            display: flex;
+            justify-content: flex-end;
+            margin-top: 1.25rem;
+        }
+        [data-delivery-records] .delivery-record-actions:not(:has([data-delivery-toggle]:not([hidden]))) {
+            display: none;
+        }
+        [data-delivery-records] .delivery-toggle {
+            appearance: none;
+            background: transparent;
+            border: 1px solid #007ae6;
+            color: #007ae6;
+            font-family: inherit;
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 0.08em;
+            line-height: 1.4;
+            padding: 0.4rem 1.15rem;
+            border-radius: 9999px;
+            cursor: pointer;
+            transition: background-color 0.15s ease, color 0.15s ease;
+        }
+        [data-delivery-records] .delivery-toggle:hover {
+            background: #007ae6;
+            color: #fff;
+        }
+        [data-delivery-records] .delivery-toggle:focus-visible {
+            outline: 2px solid #007ae6;
+            outline-offset: 2px;
+        }
     </style>
 </head>
 <body class="bg-sunrayBlue text-sunrayText antialiased flex flex-col min-h-screen">
@@ -129,56 +174,45 @@
             </div>
         </div>
 
-        <!-- 2. 第二張大白色寬卡片：納入実績 -->
-        <div class="bg-white rounded-lg p-8 md:p-10 shadow-sm border border-gray-100/60">
+        <!-- 2. 第二張大白色寬卡片：納入実績
+             之後若要新增第 4 筆以後，複製 data-delivery-record 的列即可。
+             超過 3 筆時「展開」按鈕會自動出現，不必改 JavaScript。 -->
+        <div class="bg-white rounded-lg p-8 md:p-10 shadow-sm border border-gray-100/60" data-delivery-records>
             <div class="text-xs md:text-sm text-gray-800 space-y-4">
-                <!-- 第一列 -->
-                <div class="border-b border-gray-200 pb-3 flex flex-col sm:flex-row sm:items-baseline">
+                <div class="flex flex-col sm:flex-row sm:items-baseline" data-delivery-record>
                     <span class="w-24 font-bold tracking-wider text-gray-700 shrink-0 mb-1 sm:mb-0">納入実績</span>
                     <div class="flex items-baseline space-x-4 font-mono">
                         <span class="font-bold text-gray-900">2026.2.28 ~</span>
                         <span class="text-gray-400 tracking-wider">◎◎◎◎◎◎◎◎◇◎◎◎◎◎◎◎◎◇</span>
                     </div>
                 </div>
-                <!-- 第二列 -->
-                <div class="border-b border-gray-200 pb-3 flex flex-col sm:flex-row sm:items-baseline">
-                    <span class="w-24 hidden sm:block shrink-0"></span>
+                <div class="flex flex-col sm:flex-row sm:items-baseline" data-delivery-record>
+                    <span class="w-24 hidden sm:block shrink-0" aria-hidden="true"></span>
                     <div class="flex items-baseline space-x-4 font-mono">
                         <span class="font-bold text-gray-900">2026.1.15 ~</span>
                         <span class="text-gray-400 tracking-wider">◎◎◎◎◎◎◎◎◇◎◎◎◎◎◎◎◎◇</span>
                     </div>
                 </div>
-                <!-- 第三列 -->
-                <div class="pb-1 flex flex-col sm:flex-row sm:items-baseline">
-                    <span class="w-24 hidden sm:block shrink-0"></span>
+                <div class="flex flex-col sm:flex-row sm:items-baseline" data-delivery-record>
+                    <span class="w-24 hidden sm:block shrink-0" aria-hidden="true"></span>
                     <div class="flex items-baseline space-x-4 font-mono">
                         <span class="font-bold text-gray-900">2026.1.15 ~</span>
                         <span class="text-gray-400 tracking-wider">◎◎◎◎◎◎◎◎◇◎◎◎◎◎◎◎◎◇</span>
                     </div>
                 </div>
             </div>
+            <div class="delivery-record-actions">
+                <button type="button" class="delivery-toggle" data-delivery-toggle hidden aria-expanded="false">展開</button>
+            </div>
         </div>
 
         <!-- 3. 底部並排的兩張白色小卡片 -->
         <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
             <!-- 左小卡：SUNRAY SNS 帳號 -->
-            <div class="bg-white rounded-lg p-6 shadow-sm border border-gray-100/60 flex items-center justify-between px-8 min-h-[110px]">
+            <div class="bg-white rounded-lg p-6 shadow-sm border border-gray-100/60 flex items-center px-8 min-h-[110px]">
                 <div class="space-y-1">
                     <div class="text-xl font-black tracking-wider text-sunrayDarkBlue">SUNRAY</div>
                     <div class="text-[10px] font-bold text-gray-500 tracking-wide">SNS 公式アカウント</div>
-                </div>
-                <!-- SVG 社群極簡圖示群 (X 與 Instagram 代替) -->
-                <div class="flex items-center space-x-4 text-gray-800">
-                    <!-- X Logo -->
-                    <svg class="w-8 h-8" fill="currentColor" viewBox="0 0 24 24">
-                        <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
-                    </svg>
-                    <!-- Instagram Logo -->
-                    <svg class="w-8 h-8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
-                        <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
-                        <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
-                        <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
-                    </svg>
                 </div>
             </div>
 
@@ -200,8 +234,8 @@
             <div class="space-y-4">
                 <h4 class="text-xl font-bold text-sunrayDarkBlue tracking-wider">株式会社 SUNRAY</h4>
                 <div class="space-y-2 text-gray-600">
-                    <p class="flex items-start"><span class="font-semibold w-24 shrink-0">本社:</span><span>〒790-0863 愛媛県松山市此花町5-32</span></p>
-                    <p class="flex items-start"><span class="font-semibold w-24 shrink-0">水泳事業部:</span><span>〒790-0811 愛媛県松山市本町3丁目4-5</span></p>
+                    <p class="flex items-start"><span class="font-semibold w-24 shrink-0">本社:</span><span>〒790-0863 愛媛県松山市此花町5番32</span></p>
+                    <p class="flex items-start"><span class="font-semibold w-24 shrink-0">水泳事業部:</span><span>〒790-0811 愛媛県松山市本町3丁目4番5</span></p>
                     <p class="flex items-center"><span class="font-semibold w-24 shrink-0">TEL:</span><a href="tel:089-907-8580" class="hover:text-sunrayDarkBlue transition-colors">089-907-8580</a></p>
                     <p class="flex items-center"><span class="font-semibold w-24 shrink-0">FAX:</span><span>089-907-8581</span></p>
                 </div>
@@ -220,6 +254,35 @@
         <div class="mt-12 border-t border-gray-300/60 max-w-5xl mx-auto"></div>
     </footer>
 
+    <script>
+        (function () {
+            var LIMIT = 3;
+            var root = document.querySelector("[data-delivery-records]");
+            if (!root) return;
+
+            var records = Array.prototype.slice.call(root.querySelectorAll("[data-delivery-record]"));
+            var toggle = root.querySelector("[data-delivery-toggle]");
+            if (!toggle || records.length <= LIMIT) return;
+
+            var expanded = false;
+
+            function render() {
+                records.forEach(function (record, index) {
+                    record.hidden = !expanded && index >= LIMIT;
+                });
+                toggle.hidden = false;
+                toggle.textContent = expanded ? "閉じる" : "展開";
+                toggle.setAttribute("aria-expanded", expanded ? "true" : "false");
+            }
+
+            toggle.addEventListener("click", function () {
+                expanded = !expanded;
+                render();
+            });
+
+            render();
+        })();
+    </script>
 
 </body>
 </html>
