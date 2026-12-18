@@ -30,13 +30,13 @@
         .dropdown-menu {
             display: none;
             opacity: 0;
-            transform: translateY(8px);
+            transform: translateX(-50%) translateY(8px);
             transition: opacity 0.2s ease, transform 0.2s ease;
         }
         .group:hover .dropdown-menu {
             display: block;
             opacity: 1;
-            transform: translateY(0);
+            transform: translateX(-50%) translateY(0);
         }
     </style>
 </head>
@@ -56,17 +56,14 @@
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
                         </svg>
                     </a>
-                    <div class="dropdown-menu absolute top-[calc(100%-1px)] left-1/2 -translate-x-1/2 w-[520px] bg-white rounded-xl shadow-xl border border-gray-100 p-5 z-50">
+                    <div class="dropdown-menu absolute top-[calc(100%-1px)] left-1/2 w-[520px] bg-white rounded-xl shadow-xl border border-gray-100 p-5 z-50">
                         <div class="grid grid-cols-2 gap-x-6 gap-y-2 text-xs font-semibold text-left">
                             <a href="pool-robot.html" class="text-gray-700 hover:text-sunrayDarkBlue hover:bg-gray-50 p-2 rounded transition-colors">– プールロボット</a>
-                            <a href="#" class="text-gray-700 hover:text-sunrayDarkBlue hover:bg-gray-50 p-2 rounded transition-colors">– オリジナルプリントウェア</a>
-                            <a href="#" class="text-gray-700 hover:text-sunrayDarkBlue hover:bg-gray-50 p-2 rounded transition-colors">– スイムキャップ</a>
-                            <a href="#" class="text-gray-700 hover:text-sunrayDarkBlue hover:bg-gray-50 p-2 rounded transition-colors">– プールクリーナー</a>
                             <a href="lane-maker.html" class="text-sunrayDarkBlue font-bold hover:bg-gray-50 p-2 rounded transition-colors">– レーンマーカー</a>
-                            <a href="#" class="text-gray-700 hover:text-sunrayDarkBlue hover:bg-gray-50 p-2 rounded transition-colors">– 感染予防対策アイテム</a>
-                            <a href="#" class="text-gray-700 hover:text-sunrayDarkBlue hover:bg-gray-50 p-2 rounded transition-colors">– 学校用品</a>
-                            <a href="kickboard.html" class="text-gray-700 hover:text-sunrayDarkBlue hover:bg-gray-50 p-2 rounded transition-colors">– ビート板</a>
                             <a href="pool-floor.html" class="text-gray-700 hover:text-sunrayDarkBlue hover:bg-gray-50 p-2 rounded transition-colors">– プールフロア</a>
+                            <a href="kickboard.html" class="text-gray-700 hover:text-sunrayDarkBlue hover:bg-gray-50 p-2 rounded transition-colors">– ビート板</a>
+                            <a href="equipment.html" class="text-gray-700 hover:text-sunrayDarkBlue hover:bg-gray-50 p-2 rounded transition-colors">– 施設備品</a>
+                            <a href="safety-mat.html" class="text-gray-700 hover:text-sunrayDarkBlue hover:bg-gray-50 p-2 rounded transition-colors">– セーフティマット</a>
                         </div>
                     </div>
                 </div>
