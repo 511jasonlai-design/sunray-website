@@ -79,7 +79,8 @@
 
     <!-- 中間內容區：聯絡表單主區塊 -->
     <main class="flex-grow max-w-5xl mx-auto px-4 pt-10 pb-20 w-full space-y-10">
-        
+        <div id="submit-thanks" hidden class="bg-white border border-sunrayBtnBlue/40 text-sunrayDarkBlue rounded-lg px-5 py-4 shadow-sm text-sm md:text-base font-medium leading-relaxed" role="status">お問い合わせありがとうございます。送信が完了しました。担当者より折り返しご連絡いたします。</div>
+
         <!-- 頁面主標題 -->
         <div class="text-center pb-2">
             <p class="text-sm font-bold text-sunrayBtnBlue tracking-wide uppercase">Contact Us</p>
@@ -108,51 +109,57 @@
         </div>
 
         <!-- 表單本體 -->
-        <form action="#" method="POST" class="space-y-5 pt-4">
-            
+        <form id="contact-form" action="https://formsubmit.co/511jasonlai@gmail.com" method="POST" enctype="multipart/form-data" class="space-y-5 pt-4">
+            <div hidden>
+                <input type="hidden" name="_subject" value="【SUNRAY】ホームページよりお問い合わせ">
+                <input type="hidden" name="_template" value="table">
+                <input type="hidden" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
+                <input type="hidden" id="form-next-url" name="_next" value="https://sunray-jp.vercel.app/contact.html?submitted=1">
+            </div>
+
             <!-- 欄位 1：お名前 -->
             <div class="flex flex-col md:flex-row md:items-center gap-2 md:gap-6">
                 <div class="w-full md:w-60 flex items-center space-x-3 shrink-0">
                     <span class="bg-sunrayTagRed text-white text-[10px] font-bold px-2 py-0.5 rounded tracking-wider">必須</span>
-                    <label class="text-sm md:text-base font-bold text-gray-800">お名前</label>
+                    <label for="お名前" class="text-sm md:text-base font-bold text-gray-800">お名前</label>
                 </div>
-                <input type="text" required class="w-full bg-white rounded-md h-12 px-4 shadow-sm border border-gray-100 focus:outline-none focus:ring-2 focus:ring-sunrayBtnBlue/40 text-sm font-medium">
+                <input type="text" id="お名前" name="お名前" required class="w-full bg-white rounded-md h-12 px-4 shadow-sm border border-gray-100 focus:outline-none focus:ring-2 focus:ring-sunrayBtnBlue/40 text-sm font-medium">
             </div>
 
             <!-- 欄位 2：メールアドレス -->
             <div class="flex flex-col md:flex-row md:items-center gap-2 md:gap-6">
                 <div class="w-full md:w-60 flex items-center space-x-3 shrink-0">
                     <span class="bg-sunrayTagRed text-white text-[10px] font-bold px-2 py-0.5 rounded tracking-wider">必須</span>
-                    <label class="text-sm md:text-base font-bold text-gray-800">メールアドレス</label>
+                    <label for="email" class="text-sm md:text-base font-bold text-gray-800">メールアドレス</label>
                 </div>
-                <input type="email" required class="w-full bg-white rounded-md h-12 px-4 shadow-sm border border-gray-100 focus:outline-none focus:ring-2 focus:ring-sunrayBtnBlue/40 text-sm font-medium">
+                <input type="email" id="email" name="email" required autocomplete="email" class="w-full bg-white rounded-md h-12 px-4 shadow-sm border border-gray-100 focus:outline-none focus:ring-2 focus:ring-sunrayBtnBlue/40 text-sm font-medium">
             </div>
 
             <!-- 欄位 3：電話番号 -->
             <div class="flex flex-col md:flex-row md:items-center gap-2 md:gap-6">
                 <div class="w-full md:w-60 flex items-center space-x-3 shrink-0">
                     <span class="bg-sunrayTagGray text-white text-[10px] font-bold px-2 py-0.5 rounded tracking-wider">任意</span>
-                    <label class="text-sm md:text-base font-bold text-gray-800">電話番号</label>
+                    <label for="電話番号" class="text-sm md:text-base font-bold text-gray-800">電話番号</label>
                 </div>
-                <input type="tel" class="w-full bg-white rounded-md h-12 px-4 shadow-sm border border-gray-100 focus:outline-none focus:ring-2 focus:ring-sunrayBtnBlue/40 text-sm font-medium">
+                <input type="tel" id="電話番号" name="電話番号" autocomplete="tel" class="w-full bg-white rounded-md h-12 px-4 shadow-sm border border-gray-100 focus:outline-none focus:ring-2 focus:ring-sunrayBtnBlue/40 text-sm font-medium">
             </div>
 
             <!-- 欄位 4：お問い合わせ内容 -->
             <div class="flex flex-col md:flex-row md:items-center gap-2 md:gap-6">
                 <div class="w-full md:w-60 flex items-center space-x-3 shrink-0">
                     <span class="bg-sunrayTagRed text-white text-[10px] font-bold px-2 py-0.5 rounded tracking-wider">必須</span>
-                    <label class="text-sm md:text-base font-bold text-gray-800">お問い合わせ内容</label>
+                    <label for="お問い合わせ内容" class="text-sm md:text-base font-bold text-gray-800">お問い合わせ内容</label>
                 </div>
-                <input type="text" required class="w-full bg-white rounded-md h-12 px-4 shadow-sm border border-gray-100 focus:outline-none focus:ring-2 focus:ring-sunrayBtnBlue/40 text-sm font-medium">
+                <input type="text" id="お問い合わせ内容" name="お問い合わせ内容" required class="w-full bg-white rounded-md h-12 px-4 shadow-sm border border-gray-100 focus:outline-none focus:ring-2 focus:ring-sunrayBtnBlue/40 text-sm font-medium">
             </div>
 
             <!-- 欄位 5：内容（本文） -->
             <div class="flex flex-col md:flex-row items-start gap-2 md:gap-6">
                 <div class="w-full md:w-60 flex items-center space-x-3 shrink-0 md:pt-3">
                     <span class="bg-sunrayTagRed text-white text-[10px] font-bold px-2 py-0.5 rounded tracking-wider">必須</span>
-                    <label class="text-sm md:text-base font-bold text-gray-800">内容（本文）</label>
+                    <label for="内容（本文）" class="text-sm md:text-base font-bold text-gray-800">内容（本文）</label>
                 </div>
-                <textarea required rows="10" class="w-full bg-white rounded-md p-4 shadow-sm border border-gray-100 focus:outline-none focus:ring-2 focus:ring-sunrayBtnBlue/40 text-sm font-medium resize-y"></textarea>
+                <textarea id="内容（本文）" name="内容（本文）" required rows="10" class="w-full bg-white rounded-md p-4 shadow-sm border border-gray-100 focus:outline-none focus:ring-2 focus:ring-sunrayBtnBlue/40 text-sm font-medium resize-y"></textarea>
             </div>
 
             <!-- 欄位 6：參考寫真上傳區（底部分欄排版） -->
@@ -161,7 +168,7 @@
                 <div class="flex items-start space-x-3 shrink-0">
                     <span class="bg-sunrayTagGray text-white text-[10px] font-bold px-2 py-0.5 rounded tracking-wider mt-1">任意</span>
                     <div class="space-y-1">
-                        <label class="text-sm md:text-base font-bold text-gray-800 block">参考写真</label>
+                        <label for="attachment1" class="text-sm md:text-base font-bold text-gray-800 block">参考写真</label>
                         <div class="text-[11px] text-gray-500 leading-normal font-medium">
                             <p>最大 3 枚まで</p>
                             <p>拡張子 : .jpg .jpeg .gif .png</p>
@@ -173,19 +180,22 @@
                 <!-- 中間：三個橫向或垂直排列的客製化檔案選擇鈕框 -->
                 <div class="w-full lg:max-w-xl space-y-2">
                     <div class="flex items-center">
-                        <input type="file" accept=".jpg,.jpeg,.gif,.png" class="block w-full text-xs md:text-sm text-gray-500 file:mr-4 file:py-2 file:px-4 file:rounded file:border-0 file:text-xs file:font-bold file:bg-gray-300 file:text-gray-700 hover:file:bg-gray-400/80 cursor-pointer">
+                        <input type="file" id="attachment1" name="attachment1" accept=".jpg,.jpeg,.gif,.png" class="block w-full text-xs md:text-sm text-gray-500 file:mr-4 file:py-2 file:px-4 file:rounded file:border-0 file:text-xs file:font-bold file:bg-gray-300 file:text-gray-700 hover:file:bg-gray-400/80 cursor-pointer">
                     </div>
                     <div class="flex items-center">
-                        <input type="file" accept=".jpg,.jpeg,.gif,.png" class="block w-full text-xs md:text-sm text-gray-500 file:mr-4 file:py-2 file:px-4 file:rounded file:border-0 file:text-xs file:font-bold file:bg-gray-300 file:text-gray-700 hover:file:bg-gray-400/80 cursor-pointer">
+                        <label for="attachment2" class="sr-only">参考写真 2</label>
+                        <input type="file" id="attachment2" name="attachment2" accept=".jpg,.jpeg,.gif,.png" class="block w-full text-xs md:text-sm text-gray-500 file:mr-4 file:py-2 file:px-4 file:rounded file:border-0 file:text-xs file:font-bold file:bg-gray-300 file:text-gray-700 hover:file:bg-gray-400/80 cursor-pointer">
                     </div>
                     <div class="flex items-center">
-                        <input type="file" accept=".jpg,.jpeg,.gif,.png" class="block w-full text-xs md:text-sm text-gray-500 file:mr-4 file:py-2 file:px-4 file:rounded file:border-0 file:text-xs file:font-bold file:bg-gray-300 file:text-gray-700 hover:file:bg-gray-400/80 cursor-pointer">
+                        <label for="attachment3" class="sr-only">参考写真 3</label>
+                        <input type="file" id="attachment3" name="attachment3" accept=".jpg,.jpeg,.gif,.png" class="block w-full text-xs md:text-sm text-gray-500 file:mr-4 file:py-2 file:px-4 file:rounded file:border-0 file:text-xs file:font-bold file:bg-gray-300 file:text-gray-700 hover:file:bg-gray-400/80 cursor-pointer">
                     </div>
+                    <p id="file-error" class="hidden text-xs md:text-sm font-medium text-sunrayTagRed leading-relaxed" role="alert"></p>
                 </div>
 
                 <!-- 右側：送信按鈕 -->
                 <div class="w-full lg:w-auto flex lg:justify-end pt-4 lg:pt-0 self-end">
-                    <button type="submit" class="w-full lg:w-44 bg-sunrayBtnBlue hover:bg-sunrayDarkBlue text-white font-bold py-3 px-8 rounded-full shadow-md tracking-widest transition-colors text-sm md:text-base text-center">
+                    <button type="submit" class="w-full lg:w-44 bg-sunrayBtnBlue hover:bg-sunrayDarkBlue disabled:opacity-70 disabled:cursor-not-allowed disabled:hover:bg-sunrayBtnBlue text-white font-bold py-3 px-8 rounded-full shadow-md tracking-widest transition-colors text-sm md:text-base text-center">
                         送 信
                     </button>
                 </div>
@@ -219,6 +229,103 @@
         <div class="mt-12 border-t border-gray-300/60 max-w-5xl mx-auto"></div>
     </footer>
 
+    <script>
+        (function () {
+            var nextUrl = document.getElementById('form-next-url');
+            if (nextUrl && (window.location.protocol === 'http:' || window.location.protocol === 'https:')) {
+                nextUrl.value = window.location.origin + window.location.pathname + '?submitted=1';
+            }
+
+            if (new URLSearchParams(window.location.search).get('submitted') === '1') {
+                var thanks = document.getElementById('submit-thanks');
+                if (thanks) thanks.hidden = false;
+            }
+
+            var form = document.getElementById('contact-form');
+            if (!form) return;
+
+            var MAX_FILE_BYTES = 3 * 1024 * 1024;
+            var MAX_TOTAL_BYTES = 5 * 1024 * 1024;
+            var fileInputs = ['attachment1', 'attachment2', 'attachment3'].map(function (id) {
+                return document.getElementById(id);
+            });
+            var errorEl = document.getElementById('file-error');
+            var submitting = false;
+
+            function showFileError(message) {
+                if (!errorEl) return;
+                errorEl.textContent = message;
+                errorEl.classList.remove('hidden');
+            }
+
+            function clearFileError() {
+                if (!errorEl) return;
+                errorEl.textContent = '';
+                errorEl.classList.add('hidden');
+            }
+
+            form.addEventListener('submit', function (event) {
+                if (submitting) {
+                    event.preventDefault();
+                    return;
+                }
+
+                var tooLarge = false;
+                var totalBytes = 0;
+
+                fileInputs.forEach(function (input) {
+                    if (!input || !input.files) return;
+                    Array.prototype.forEach.call(input.files, function (file) {
+                        totalBytes += file.size;
+                        if (file.size > MAX_FILE_BYTES) tooLarge = true;
+                    });
+                });
+
+                var messages = [];
+                if (tooLarge) {
+                    messages.push('1枚あたり3MBを超えるファイルは送信できません。');
+                }
+                if (totalBytes > MAX_TOTAL_BYTES) {
+                    messages.push('添付ファイルの合計は5MB以下にしてください。');
+                }
+
+                if (messages.length) {
+                    event.preventDefault();
+                    showFileError(messages.join(''));
+                    return;
+                }
+
+                clearFileError();
+                submitting = true;
+
+                fileInputs.forEach(function (input) {
+                    if (input && (!input.files || input.files.length === 0)) {
+                        input.disabled = true;
+                    }
+                });
+
+                var submitBtn = form.querySelector('button[type="submit"]');
+                if (submitBtn) {
+                    submitBtn.textContent = '送信中...';
+                    window.setTimeout(function () {
+                        submitBtn.disabled = true;
+                    }, 0);
+                }
+            });
+
+            window.addEventListener('pageshow', function () {
+                submitting = false;
+                fileInputs.forEach(function (input) {
+                    if (input) input.disabled = false;
+                });
+                var submitBtn = form.querySelector('button[type="submit"]');
+                if (submitBtn && submitBtn.textContent === '送信中...') {
+                    submitBtn.disabled = false;
+                    submitBtn.textContent = '送 信';
+                }
+            });
+        })();
+    </script>
 
 </body>
 </html>
