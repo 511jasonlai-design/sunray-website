@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>個人情報保護方針 - 株式会社 SUNRAY</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Noto Sans JP', 'sans-serif'],
+                    },
+                    colors: {
+                        sunrayBlue: '#e1f0fa',      /* 一致的淺天藍色背景 */
+                        sunrayDarkBlue: '#005bac',  /* 品牌深藍色 */
+                        sunrayBtnBlue: '#007ae6',   /* 亮藍色 */
+                        sunrayText: '#333333',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* 下拉選單過渡動畫 */
+        .dropdown-menu {
+            display: none;
+            opacity: 0;
+            transform: translateX(-50%) translateY(8px);
+            transition: opacity 0.2s ease, transform 0.2s ease;
+        }
+        .group:hover .dropdown-menu {
+            display: block;
+            opacity: 1;
+            transform: translateX(-50%) translateY(0);
+        }
+    </style>
+</head>
+<body class="bg-sunrayBlue text-sunrayText antialiased flex flex-col min-h-screen">
+
+    <!-- 最上面：與 company.html / contact.html 完全一致的品牌導覽列 -->
+    <header class="sticky top-0 z-50 bg-white shadow-sm border-b border-gray-100">
+        <div class="max-w-6xl mx-auto px-4 h-20 flex items-center justify-between">
+            <a href="index.html" class="flex items-center space-x-2">
+                <img src="images/brand/SUNRAY_blue.png" alt="株式会社 SUNRAY" class="h-8 w-auto object-contain">
+            </a>
+            <nav class="hidden md:flex space-x-8 text-sm font-medium text-gray-600 h-full items-center">
+                <div class="relative group h-full flex items-center">
+                    <a href="products.html" class="hover:text-sunrayDarkBlue transition-colors pb-1 flex items-center space-x-1">
+                        <span>Our Products</span>
+                        <svg class="w-4 h-4 transition-transform group-hover:rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+                        </svg>
+                    </a>
+                    <div class="dropdown-menu absolute top-[calc(100%-1px)] left-1/2 w-[520px] bg-white rounded-xl shadow-xl border border-gray-100 p-5 z-50">
+                        <div class="grid grid-cols-2 gap-x-6 gap-y-2 text-xs font-semibold text-left">
+                            <a href="pool-robot.html" class="text-gray-700 hover:text-sunrayDarkBlue hover:bg-gray-50 p-2 rounded transition-colors">・プールロボット</a>
+                            <a href="lane-maker.html" class="text-gray-700 hover:text-sunrayDarkBlue hover:bg-gray-50 p-2 rounded transition-colors">・レーンマーカー</a>
+                            <a href="pool-floor.html" class="text-gray-700 hover:text-sunrayDarkBlue hover:bg-gray-50 p-2 rounded transition-colors">・プールフロア</a>
+                            <a href="kickboard.html" class="text-gray-700 hover:text-sunrayDarkBlue hover:bg-gray-50 p-2 rounded transition-colors">・ビート板</a>
+                            <a href="equipment.html" class="text-gray-700 hover:text-sunrayDarkBlue hover:bg-gray-50 p-2 rounded transition-colors">・施設備品</a>
+                            <a href="safety-mat.html" class="text-gray-700 hover:text-sunrayDarkBlue hover:bg-gray-50 p-2 rounded transition-colors">・セーフティマット</a>
+                        </div>
+                    </div>
+                </div>
+                <span class="text-gray-300">|</span>
+                <a href="company.html" class="hover:text-sunrayDarkBlue transition-colors pb-1">Company Info</a>
+                <span class="text-gray-300">|</span>
+                <a href="contact.html" class="hover:text-sunrayDarkBlue transition-colors pb-1">Contact Us</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="flex-grow max-w-4xl mx-auto px-4 pt-10 pb-20 w-full space-y-6">
+
+        <div class="text-center pb-2">
+            <p class="text-xs font-bold text-sunrayBtnBlue tracking-wide uppercase">Privacy Policy</p>
+            <h1 class="text-2xl md:text-3xl font-black tracking-tight text-gray-800 mt-0.5">個人情報保護方針</h1>
+        </div>
+
+        <article class="bg-white rounded-lg p-8 md:p-10 shadow-sm border border-gray-100/60">
+            <p class="text-sm leading-relaxed text-gray-700">
+                株式会社サンレイ（以下、「当社」という）では、お客様の個人情報保護の徹底、適切な管理を社会的責務と考え、本ウェブサイトにおける個人情報の取扱方針を、以下の通り定めております。
+            </p>
+
+            <div class="mt-8 space-y-8">
+                <section class="space-y-3">
+                    <h2 class="text-base md:text-lg font-bold text-gray-800 border-b border-gray-200 pb-2">1．個人情報の収集について</h2>
+                    <p class="text-sm leading-relaxed text-gray-700">
+                        当社は、本ウェブサイトをご利用いただく際、次の場合に、お客様の個人情報（電子メールアドレス・氏名・住所・電話番号など）をご提供いただく場合がございます。いずれの場合にも、個人情報を必要とする目的・利用内容をお知らせした上で、適切な範囲で個人情報の収集を行います。お客様ご自身の意思でご提供いただくようお願いしております。
+                    </p>
+                </section>
+
+                <section class="space-y-3">
+                    <h2 class="text-base md:text-lg font-bold text-gray-800 border-b border-gray-200 pb-2">2．個人情報の利用について</h2>
+                    <p class="text-sm leading-relaxed text-gray-700">
+                        当社は、お客様からご提供いただいた個人情報を、その収集時にお知らせした利用目的に利用させていただきます。
+                    </p>
+                </section>
+
+                <section class="space-y-3">
+                    <h2 class="text-base md:text-lg font-bold text-gray-800 border-b border-gray-200 pb-2">3．個人情報の第三者への開示について</h2>
+                    <p class="text-sm leading-relaxed text-gray-700">
+                        当社は、お客様からご提供いただいた個人情報を、次の場合を除き、第三者への開示はいたしません。
+                    </p>
+                    <ol class="space-y-2 text-sm leading-relaxed text-gray-700">
+                        <li class="flex gap-2"><span class="font-bold text-sunrayDarkBlue shrink-0">1.</span><span>お客様の同意がある場合</span></li>
+                        <li class="flex gap-2"><span class="font-bold text-sunrayDarkBlue shrink-0">2.</span><span>お客様個人を識別することができない状態で開示する場合</span></li>
+                        <li class="flex gap-2"><span class="font-bold text-sunrayDarkBlue shrink-0">3.</span><span>当社がウェブサイトを運営する上で必要となる業務委託先に開示する場合（この場合、当社は開示先に対し、契約などにより、個人情報の適切な保護に努めます）</span></li>
+                        <li class="flex gap-2"><span class="font-bold text-sunrayDarkBlue shrink-0">4.</span><span>司法機関または行政機関から法的義務を伴う個人情報の開示要請を受けた場合など法令に基づく場合</span></li>
+                    </ol>
+                </section>
+
+                <section class="space-y-3">
+                    <h2 class="text-base md:text-lg font-bold text-gray-800 border-b border-gray-200 pb-2">4．個人情報の管理について</h2>
+                    <p class="text-sm leading-relaxed text-gray-700">
+                        当社は、お客様の個人情報を管理する責任者を置き、不当なアクセスまたは個人情報の紛失、破壊、改竄、漏洩などの危険に対して、技術面および組織面において合理的な安全対策を講じます。当社は、利用目的が達成され、継続して個人情報を保管する必要がなくなったと判断した場合、お客様の個人情報について廃棄する場合があります。
+                    </p>
+                </section>
+
+                <section class="space-y-3">
+                    <h2 class="text-base md:text-lg font-bold text-gray-800 border-b border-gray-200 pb-2">5．アクセス履歴について</h2>
+                    <p class="text-sm leading-relaxed text-gray-700">
+                        当社が管理しておりますウェブサーバに、どのドメインから、どのページにアクセスしたかという情報がウェブサーバ上に蓄積されます。これはウェブサーバ運営上一般的に行われているもので、「統計情報」としてのみ扱われるものであり、お客様個人を特定するものではありません。
+                    </p>
+                </section>
+
+                <section class="space-y-3">
+                    <h2 class="text-base md:text-lg font-bold text-gray-800 border-b border-gray-200 pb-2">6．個人情報のお問い合わせについて</h2>
+                    <p class="text-sm leading-relaxed text-gray-700">
+                        当社が管理しております個人情報について、お客様ご自身より次のお申し出があった場合には、お客様の意思を尊重し、合理的な範囲で速やかに対応いたします。
+                    </p>
+                    <ol class="space-y-2 text-sm leading-relaxed text-gray-700">
+                        <li class="flex gap-2"><span class="font-bold text-sunrayDarkBlue shrink-0">1.</span><span>内容確認</span></li>
+                        <li class="flex gap-2"><span class="font-bold text-sunrayDarkBlue shrink-0">2.</span><span>修正、変更、削除</span></li>
+                        <li class="flex gap-2"><span class="font-bold text-sunrayDarkBlue shrink-0">3.</span><span>既に当社に対して行った個人情報の利用に関する同意の一部または全部の撤回</span></li>
+                    </ol>
+                </section>
+
+                <section class="space-y-3">
+                    <h2 class="text-base md:text-lg font-bold text-gray-800 border-b border-gray-200 pb-2">7．ポリシーの見直し</h2>
+                    <p class="text-sm leading-relaxed text-gray-700">
+                        当社は、個人情報に関して適用される法令を遵守するとともに、本ポリシーを適宜見直し改善してまいりますので、本ポリシーが予告無しに変更されることがありますことをあらかじめご了承ください。
+                    </p>
+                </section>
+            </div>
+
+            <section class="mt-10 pt-6 border-t border-gray-200 space-y-2">
+                <h2 class="text-base font-bold text-gray-800">個人情報の取扱いに関するお問い合わせ先</h2>
+                <p class="text-sm leading-relaxed text-gray-700">株式会社サンレイ</p>
+                <p class="text-sm leading-relaxed text-gray-700">e-mail：<a href="mailto:sunray.01@makoto0314.onmicrosoft.com" class="text-sunrayBtnBlue underline underline-offset-2 hover:text-sunrayDarkBlue break-all transition-colors">sunray.01@makoto0314.onmicrosoft.com</a></p>
+            </section>
+        </article>
+
+    </main>
+
+    <!-- 頁尾 -->
+    <footer id="company" class="bg-sunrayBlue text-gray-700 pb-12 px-4 text-sm mt-auto">
+        <div class="max-w-5xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-8 items-start pt-4">
+            <div class="space-y-4">
+                <h4 class="text-xl font-bold text-sunrayDarkBlue tracking-wider">株式会社 SUNRAY</h4>
+                <div class="space-y-2 text-gray-600">
+                    <p class="flex items-start"><span class="font-semibold w-24 shrink-0">本社:</span><span>〒790-0863 愛媛県松山市此花町5番32</span></p>
+                    <p class="flex items-start"><span class="font-semibold w-24 shrink-0">水泳事業部:</span><span>〒790-0811 愛媛県松山市本町3丁目4番5</span></p>
+                    <p class="flex items-center"><span class="font-semibold w-24 shrink-0">TEL:</span><a href="tel:089-907-8580" class="hover:text-sunrayDarkBlue transition-colors">089-907-8580</a></p>
+                    <p class="flex items-center"><span class="font-semibold w-24 shrink-0">FAX:</span><span>089-907-8581</span></p>
+                </div>
+            </div>
+            <div class="md:text-right space-y-4 md:self-end">
+                <div class="flex flex-wrap md:justify-end gap-x-6 gap-y-2 text-xs text-gray-500">
+                    <a href="privacy.html" class="hover:text-sunrayDarkBlue transition-colors">個人情報保護方針</a>
+                    <span class="text-gray-300">|</span>
+                    <a href="#" class="hover:text-sunrayDarkBlue transition-colors">サイトポリシー</a>
+                </div>
+                <p class="text-xs text-gray-400 tracking-wide pt-4 border-t border-gray-200/60 md:border-none">
+                    Copyright&copy; 株式会社 SUNRAY All Rights Reserved.
+                </p>
+            </div>
+        </div>
+        <div class="mt-12 border-t border-gray-300/60 max-w-5xl mx-auto"></div>
+    </footer>
+
+</body>
+</html>
