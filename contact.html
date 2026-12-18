@@ -79,7 +79,8 @@
 
     <!-- 中間內容區：聯絡表單主區塊 -->
     <main class="flex-grow max-w-5xl mx-auto px-4 pt-10 pb-20 w-full space-y-10">
-        <div id="submit-thanks" hidden class="bg-white border border-sunrayBtnBlue/40 text-sunrayDarkBlue rounded-lg px-5 py-4 shadow-sm text-sm md:text-base font-medium leading-relaxed" role="status">お問い合わせありがとうございます。送信が完了しました。担当者より折り返しご連絡いたします。</div>
+        <div id="submit-thanks" hidden class="scroll-mt-24 bg-white border border-sunrayBtnBlue/40 text-sunrayDarkBlue rounded-lg px-5 py-4 shadow-sm text-sm md:text-base font-medium leading-relaxed" role="status">お問い合わせありがとうございます。送信が完了しました。担当者より折り返しご連絡いたします。</div>
+        <div id="submit-error" hidden class="scroll-mt-24 bg-white border border-red-300 text-red-700 rounded-lg px-5 py-4 shadow-sm text-sm md:text-base font-medium leading-relaxed" role="alert"></div>
 
         <!-- 頁面主標題 -->
         <div class="text-center pb-2">
@@ -109,12 +110,9 @@
         </div>
 
         <!-- 表單本體 -->
-        <form id="contact-form" action="https://formsubmit.co/511jasonlai@gmail.com" method="POST" enctype="multipart/form-data" class="space-y-5 pt-4">
+        <form id="contact-form" action="/api/contact" method="POST" class="space-y-5 pt-4">
             <div hidden>
-                <input type="hidden" name="_subject" value="【SUNRAY】ホームページよりお問い合わせ">
-                <input type="hidden" name="_template" value="table">
-                <input type="hidden" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
-                <input type="hidden" id="form-next-url" name="_next" value="https://sunray-jp.vercel.app/contact.html?submitted=1">
+                <input type="hidden" id="contact-honey" name="_honey" tabindex="-1" autocomplete="off">
             </div>
 
             <!-- 欄位 1：お名前 -->
@@ -172,7 +170,7 @@
                         <div class="text-[11px] text-gray-500 leading-normal font-medium">
                             <p>最大 3 枚まで</p>
                             <p>拡張子 : .jpg .jpeg .gif .png</p>
-                            <p>画像サイズ : 1 枚あたり 3MB まで</p>
+                            <p>画像サイズ : 1 枚あたり 3MB まで（合計 3MB まで）</p>
                         </div>
                     </div>
                 </div>
@@ -231,26 +229,26 @@
 
     <script>
         (function () {
-            var nextUrl = document.getElementById('form-next-url');
-            if (nextUrl && (window.location.protocol === 'http:' || window.location.protocol === 'https:')) {
-                nextUrl.value = window.location.origin + window.location.pathname + '?submitted=1';
-            }
-
-            if (new URLSearchParams(window.location.search).get('submitted') === '1') {
-                var thanks = document.getElementById('submit-thanks');
-                if (thanks) thanks.hidden = false;
-            }
-
             var form = document.getElementById('contact-form');
             if (!form) return;
 
+            if (new URLSearchParams(window.location.search).get('submitted') === '1') {
+                var initialThanks = document.getElementById('submit-thanks');
+                if (initialThanks) initialThanks.hidden = false;
+            }
+
             var MAX_FILE_BYTES = 3 * 1024 * 1024;
-            var MAX_TOTAL_BYTES = 5 * 1024 * 1024;
+            var MAX_TOTAL_BYTES = 3 * 1024 * 1024;
+            var ALLOWED_EXT = { '.jpg': true, '.jpeg': true, '.gif': true, '.png': true };
+            var FALLBACK_ERROR = '送信に失敗しました。お手数ですが、しばらくしてから再度お試しいただくか、お電話（089-907-8580）にてご連絡ください。';
             var fileInputs = ['attachment1', 'attachment2', 'attachment3'].map(function (id) {
                 return document.getElementById(id);
             });
             var errorEl = document.getElementById('file-error');
-            var submitting = false;
+            var thanksEl = document.getElementById('submit-thanks');
+            var submitErrorEl = document.getElementById('submit-error');
+            var submitBtn = form.querySelector('button[type="submit"]');
+            var sending = false;
 
             function showFileError(message) {
                 if (!errorEl) return;
@@ -264,65 +262,171 @@
                 errorEl.classList.add('hidden');
             }
 
-            form.addEventListener('submit', function (event) {
-                if (submitting) {
-                    event.preventDefault();
-                    return;
-                }
+            function hideBanner(el) {
+                if (el) el.hidden = true;
+            }
 
-                var tooLarge = false;
-                var totalBytes = 0;
+            function showBanner(el, message) {
+                if (!el) return;
+                if (message) el.textContent = message;
+                el.hidden = false;
+                try {
+                    if (typeof el.scrollIntoView === 'function') {
+                        el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                    }
+                } catch (err) {}
+            }
 
+            function extensionOf(filename) {
+                var name = String(filename || '').toLowerCase();
+                var dot = name.lastIndexOf('.');
+                return dot >= 0 ? name.slice(dot) : '';
+            }
+
+            function selectedFiles() {
+                var files = [];
                 fileInputs.forEach(function (input) {
                     if (!input || !input.files) return;
                     Array.prototype.forEach.call(input.files, function (file) {
-                        totalBytes += file.size;
-                        if (file.size > MAX_FILE_BYTES) tooLarge = true;
+                        files.push(file);
                     });
                 });
+                return files;
+            }
 
+            function validateFiles(files) {
                 var messages = [];
-                if (tooLarge) {
-                    messages.push('1枚あたり3MBを超えるファイルは送信できません。');
-                }
-                if (totalBytes > MAX_TOTAL_BYTES) {
-                    messages.push('添付ファイルの合計は5MB以下にしてください。');
-                }
+                var badExt = false;
+                var tooLarge = false;
+                var totalBytes = 0;
 
-                if (messages.length) {
-                    event.preventDefault();
-                    showFileError(messages.join(''));
-                    return;
+                if (files.length > 3) {
+                    messages.push('添付ファイルは3枚までです。');
                 }
 
-                clearFileError();
-                submitting = true;
-
-                fileInputs.forEach(function (input) {
-                    if (input && (!input.files || input.files.length === 0)) {
-                        input.disabled = true;
-                    }
+                files.forEach(function (file) {
+                    totalBytes += file.size;
+                    if (!ALLOWED_EXT[extensionOf(file.name)]) badExt = true;
+                    if (file.size > MAX_FILE_BYTES) tooLarge = true;
                 });
 
-                var submitBtn = form.querySelector('button[type="submit"]');
-                if (submitBtn) {
-                    submitBtn.textContent = '送信中...';
-                    window.setTimeout(function () {
-                        submitBtn.disabled = true;
-                    }, 0);
+                if (badExt) messages.push('添付できる画像は .jpg .jpeg .gif .png のみです。');
+                if (tooLarge) messages.push('1枚あたり3MBを超えるファイルは送信できません。');
+                if (totalBytes > MAX_TOTAL_BYTES) messages.push('添付ファイルの合計は3MB以下にしてください。');
+                return messages.join('');
+            }
+
+            function readAsBase64(file) {
+                return new Promise(function (resolve, reject) {
+                    var reader = new FileReader();
+                    reader.onload = function () {
+                        var result = String(reader.result || '');
+                        var marker = 'base64,';
+                        var index = result.indexOf(marker);
+                        resolve({
+                            filename: file.name,
+                            content: index >= 0 ? result.slice(index + marker.length) : result
+                        });
+                    };
+                    reader.onerror = function () {
+                        reject(new Error('file-read'));
+                    };
+                    reader.readAsDataURL(file);
+                });
+            }
+
+            function setSending(isSending) {
+                sending = isSending;
+                if (!submitBtn) return;
+                submitBtn.disabled = isSending;
+                submitBtn.textContent = isSending ? '送信中...' : '送 信';
+            }
+
+            function responseErrorMessage(data) {
+                if (data && typeof data.error === 'string' && data.error && data.error.length <= 300) {
+                    return data.error;
                 }
+                return FALLBACK_ERROR;
+            }
+
+            function valueOf(id) {
+                var el = document.getElementById(id);
+                return el ? el.value : '';
+            }
+
+            fileInputs.forEach(function (input) {
+                if (!input) return;
+                input.addEventListener('change', function () {
+                    var message = validateFiles(selectedFiles());
+                    if (message) showFileError(message);
+                    else clearFileError();
+                });
             });
 
-            window.addEventListener('pageshow', function () {
-                submitting = false;
-                fileInputs.forEach(function (input) {
-                    if (input) input.disabled = false;
-                });
-                var submitBtn = form.querySelector('button[type="submit"]');
-                if (submitBtn && submitBtn.textContent === '送信中...') {
-                    submitBtn.disabled = false;
-                    submitBtn.textContent = '送 信';
+            form.addEventListener('submit', function (event) {
+                event.preventDefault();
+                if (sending) return;
+
+                var fieldsOk = form.checkValidity();
+                var files = selectedFiles();
+                var fileMessage = validateFiles(files);
+
+                if (fileMessage) {
+                    showFileError(fileMessage);
+                    hideBanner(thanksEl);
+                    hideBanner(submitErrorEl);
+                } else {
+                    clearFileError();
                 }
+
+                if (!fieldsOk) {
+                    form.reportValidity();
+                    return;
+                }
+                if (fileMessage) return;
+
+                hideBanner(thanksEl);
+                hideBanner(submitErrorEl);
+                setSending(true);
+
+                Promise.all(files.map(readAsBase64)).then(function (attachments) {
+                    var payload = {
+                        name: valueOf('お名前'),
+                        email: valueOf('email'),
+                        phone: valueOf('電話番号'),
+                        subject: valueOf('お問い合わせ内容'),
+                        message: valueOf('内容（本文）'),
+                        honey: valueOf('contact-honey')
+                    };
+                    if (attachments.length) payload.attachments = attachments;
+
+                    return fetch('/api/contact', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(payload)
+                    }).then(function (res) {
+                        return res.json().catch(function () {
+                            return {};
+                        }).then(function (data) {
+                            return { res: res, data: data };
+                        });
+                    });
+                }).then(function (result) {
+                    if (result.res.ok && result.data && result.data.ok) {
+                        hideBanner(submitErrorEl);
+                        form.reset();
+                        clearFileError();
+                        showBanner(thanksEl);
+                        return;
+                    }
+                    hideBanner(thanksEl);
+                    showBanner(submitErrorEl, responseErrorMessage(result.data));
+                }).catch(function () {
+                    hideBanner(thanksEl);
+                    showBanner(submitErrorEl, FALLBACK_ERROR);
+                }).then(function () {
+                    setSending(false);
+                });
             });
         })();
     </script>
