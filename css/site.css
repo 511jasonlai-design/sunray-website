@@ -177,16 +177,6 @@ body {
     .site-header-bar {
         min-height: 5rem;
     }
-
-    .site-desktop-nav {
-        column-gap: 1rem;
-    }
-}
-
-@media (min-width: 1024px) {
-    .site-desktop-nav {
-        column-gap: 2rem;
-    }
 }
 
 /* Phone layouts */
