@@ -1,9 +1,16 @@
-const RESEND_ENDPOINT = 'https://api.resend.com/emails';
-const DEFAULT_TO = 'sunray.01@makoto0314.onmicrosoft.com';
-const DEFAULT_FROM = 'SUNRAY お問い合わせ <onboarding@resend.dev>';
+const TOKEN_HOST = 'https://login.microsoftonline.com';
+const GRAPH_HOST = 'https://graph.microsoft.com';
+const GRAPH_SCOPE = 'https://graph.microsoft.com/.default';
+const MAILBOX = 'sunray.01@makoto0314.onmicrosoft.com';
 const MAX_ATTACHMENTS = 3;
 const MAX_BYTES = 3 * 1024 * 1024;
 const ALLOWED_EXTENSIONS = new Set(['.jpg', '.jpeg', '.gif', '.png']);
+const CONTENT_TYPES = {
+    '.jpg': 'image/jpeg',
+    '.jpeg': 'image/jpeg',
+    '.gif': 'image/gif',
+    '.png': 'image/png',
+};
 
 const ERRORS = {
     method: '許可されていないメソッドです。',
@@ -20,6 +27,9 @@ const ERRORS = {
     tooLong: '入力内容が長すぎます。文字数を減らして再度お試しください。',
     send: '送信に失敗しました。しばらくしてから再度お試しいただくか、お電話（089-907-8580）にてご連絡ください。',
 };
+
+let cachedToken = null;
+let cachedTokenExpiresAt = 0;
 
 function sendJson(res, status, payload) {
     res.status(status).json(payload);
@@ -128,22 +138,6 @@ function formatAttachments(attachments) {
     return attachments.length + '件（' + names + '）';
 }
 
-function buildText(fields) {
-    return [
-        'ホームページよりお問い合わせがありました。',
-        '',
-        'お名前: ' + fields.name,
-        'メールアドレス: ' + fields.email,
-        '電話番号: ' + (fields.phone || '未入力'),
-        'お問い合わせ内容: ' + fields.subject,
-        '',
-        '内容（本文）:',
-        fields.message,
-        '',
-        '添付ファイル: ' + formatAttachments(fields.attachments),
-    ].join('\n');
-}
-
 function buildHtml(fields) {
     const rows = [
         ['お名前', fields.name],
@@ -167,20 +161,153 @@ function buildHtml(fields) {
         + '</table></div>';
 }
 
-module.exports = async function handler(req, res) {
+function graphConfig() {
+    const tenantId = trimmedString(process.env.MS_TENANT_ID);
+    const clientId = trimmedString(process.env.MS_CLIENT_ID);
+    const clientSecret = trimmedString(process.env.MS_CLIENT_SECRET);
+    const sender = trimmedString(process.env.MS_SENDER_EMAIL) || MAILBOX;
+    if (!tenantId || !clientId || !clientSecret) return null;
+    if (!isValidEmail(sender)) return null;
+    return {
+        tenantId: tenantId,
+        clientId: clientId,
+        clientSecret: clientSecret,
+        sender: sender,
+    };
+}
+
+function resetTokenCache() {
+    cachedToken = null;
+    cachedTokenExpiresAt = 0;
+}
+
+async function getAccessToken(config) {
+    const now = Date.now();
+    if (cachedToken && now < cachedTokenExpiresAt) return cachedToken;
+
+    const body = new URLSearchParams({
+        client_id: config.clientId,
+        client_secret: config.clientSecret,
+        scope: GRAPH_SCOPE,
+        grant_type: 'client_credentials',
+    });
+
+    const response = await fetch(
+        TOKEN_HOST + '/' + encodeURIComponent(config.tenantId) + '/oauth2/v2.0/token',
+        {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+            body: body.toString(),
+            signal: AbortSignal.timeout(10000),
+        }
+    );
+
+    const detail = await response.text();
+    if (!response.ok) {
+        console.error('Microsoft token error', response.status, String(detail).slice(0, 2000));
+        throw new Error('token');
+    }
+
+    let payload;
+    try {
+        payload = JSON.parse(detail);
+    } catch (err) {
+        console.error('Microsoft token response was not JSON');
+        throw new Error('token');
+    }
+
+    const token = trimmedString(payload && payload.access_token);
+    if (!token) {
+        console.error('Microsoft token response missing access_token');
+        throw new Error('token');
+    }
+
+    const expiresIn = Number(payload.expires_in);
+    const ttlMs = Number.isFinite(expiresIn) && expiresIn > 60 ? (expiresIn - 60) * 1000 : 60 * 1000;
+    cachedToken = token;
+    cachedTokenExpiresAt = now + ttlMs;
+    return token;
+}
+
+function buildGraphMessage(fields, sender) {
+    const message = {
+        subject: '【SUNRAY】お問い合わせ：' + fields.subject.replace(/[\r\n]+/g, ' '),
+        body: {
+            contentType: 'HTML',
+            content: buildHtml(fields),
+        },
+        from: {
+            emailAddress: {
+                address: sender,
+                name: 'SUNRAY お問い合わせ',
+            },
+        },
+        toRecipients: [
+            {
+                emailAddress: {
+                    address: MAILBOX,
+                },
+            },
+        ],
+        replyTo: [
+            {
+                emailAddress: {
+                    address: fields.email,
+                    name: fields.name,
+                },
+            },
+        ],
+    };
+
+    if (fields.attachments.length) {
+        message.attachments = fields.attachments.map(function (file) {
+            return {
+                '@odata.type': '#microsoft.graph.fileAttachment',
+                name: file.filename,
+                contentType: CONTENT_TYPES[extensionOf(file.filename)] || 'application/octet-stream',
+                contentBytes: file.content,
+            };
+        });
+    }
+
+    return {
+        message: message,
+        saveToSentItems: true,
+    };
+}
+
+async function sendGraphMail(config, token, payload) {
+    const response = await fetch(
+        GRAPH_HOST + '/v1.0/users/' + encodeURIComponent(config.sender) + '/sendMail',
+        {
+            method: 'POST',
+            headers: {
+                Authorization: 'Bearer ' + token,
+                'Content-Type': 'application/json',
+            },
+            body: JSON.stringify(payload),
+            signal: AbortSignal.timeout(15000),
+        }
+    );
+
+    if (response.status !== 202) {
+        const detail = await response.text();
+        console.error('Microsoft Graph sendMail error', response.status, String(detail).slice(0, 2000));
+        throw new Error('send');
+    }
+}
+
+async function handler(req, res) {
     if (!req || req.method !== 'POST') {
         if (res && typeof res.setHeader === 'function') res.setHeader('Allow', 'POST');
         return fail(res, 405, ERRORS.method);
     }
 
-    const apiKey = trimmedString(process.env.RESEND_API_KEY);
-    if (!apiKey) {
-        console.error('RESEND_API_KEY is not set');
+    const config = graphConfig();
+    if (!config) {
+        console.error('Microsoft Graph mail is not configured');
         return fail(res, 500, ERRORS.config);
     }
-
-    const toEmail = trimmedString(process.env.CONTACT_TO_EMAIL) || DEFAULT_TO;
-    const fromEmail = trimmedString(process.env.CONTACT_FROM_EMAIL) || DEFAULT_FROM;
 
     let body;
     try {
@@ -226,40 +353,16 @@ module.exports = async function handler(req, res) {
         attachments: attachments,
     };
 
-    const payload = {
-        from: fromEmail,
-        to: [toEmail],
-        reply_to: email,
-        subject: '【SUNRAY】お問い合わせ：' + subject.replace(/[\r\n]+/g, ' '),
-        text: buildText(fields),
-        html: buildHtml(fields),
-    };
-    if (attachments.length) {
-        payload.attachments = attachments.map(function (file) {
-            return { filename: file.filename, content: file.content };
-        });
-    }
-
     try {
-        const response = await fetch(RESEND_ENDPOINT, {
-            method: 'POST',
-            headers: {
-                Authorization: 'Bearer ' + apiKey,
-                'Content-Type': 'application/json',
-            },
-            body: JSON.stringify(payload),
-            signal: AbortSignal.timeout(15000),
-        });
-
-        if (!response.ok) {
-            const detail = await response.text();
-            console.error('Resend API error', response.status, String(detail).slice(0, 2000));
-            return fail(res, 502, ERRORS.send);
-        }
-
+        const token = await getAccessToken(config);
+        await sendGraphMail(config, token, buildGraphMessage(fields, config.sender));
         return sendJson(res, 200, { ok: true });
     } catch (err) {
-        console.error('Resend request failed', err);
+        console.error('Microsoft Graph request failed', err && err.message ? err.message : err);
         return fail(res, 502, ERRORS.send);
     }
-};
+}
+
+module.exports = handler;
+module.exports.resetTokenCache = resetTokenCache;
+module.exports.MAILBOX = MAILBOX;

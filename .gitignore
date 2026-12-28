@@ -13,6 +13,11 @@ Desktop.ini
 *~
 .directory
 
+# Secrets
+.env
+.env.*
+!.env.example
+
 # Editors
 .idea/
 .vscode/
