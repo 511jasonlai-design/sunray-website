@@ -1,0 +1,372 @@
+/* Shared catalog button, phone menu, and responsive layout rules. */
+
+html,
+body {
+    overflow-x: hidden;
+}
+
+.catalog-pill {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: #007ae6;
+    color: #fff;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    line-height: 1;
+    padding: 0.42rem 0.95rem;
+    border-radius: 9999px;
+    white-space: nowrap;
+    text-decoration: none;
+    box-shadow: 0 1px 2px rgba(0, 91, 172, 0.18);
+}
+
+.catalog-pill:hover {
+    background: #0069c7;
+    color: #fff;
+}
+
+.site-header-bar {
+    min-height: 4rem;
+}
+
+.site-desktop-nav {
+    flex-wrap: nowrap;
+}
+
+.site-desktop-nav a,
+.site-desktop-nav span {
+    white-space: nowrap;
+}
+
+@media (max-width: 767px) {
+    .site-desktop-nav {
+        display: none !important;
+    }
+
+    .site-menu-toggle {
+        display: inline-flex !important;
+    }
+}
+
+@media (min-width: 768px) {
+    .site-menu-toggle,
+    .site-phone-menu {
+        display: none !important;
+    }
+
+    .site-desktop-nav {
+        display: flex !important;
+    }
+}
+
+.site-menu-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.5rem;
+    height: 2.5rem;
+    border: 0;
+    background: transparent;
+    color: #4b5563;
+    border-radius: 9999px;
+    cursor: pointer;
+}
+
+.site-menu-toggle.is-open {
+    background: #e8f3fc;
+    color: #007ae6;
+}
+
+.site-menu-toggle:focus-visible {
+    outline: 2px solid #007ae6;
+    outline-offset: 2px;
+}
+
+.site-menu-toggle .site-menu-icon-close {
+    display: none;
+}
+
+.site-menu-toggle.is-open .site-menu-icon-bars {
+    display: none;
+}
+
+.site-menu-toggle.is-open .site-menu-icon-close {
+    display: block;
+}
+
+.site-phone-menu {
+    background: #fff;
+    border-top: 1px solid #eef2f6;
+    box-shadow: 0 12px 24px rgba(15, 23, 42, 0.08);
+}
+
+.site-phone-menu[hidden] {
+    display: none !important;
+}
+
+.site-phone-menu-inner {
+    padding: 1rem 1.15rem 1.25rem;
+}
+
+.site-phone-row {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.85rem 0.15rem;
+    text-decoration: none;
+}
+
+.site-phone-row-en {
+    color: #007ae6;
+    font-size: 1.05rem;
+    font-weight: 700;
+}
+
+.site-phone-row-jp {
+    color: #9ca3af;
+    font-size: 0.75rem;
+    font-weight: 500;
+}
+
+.site-phone-cats {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.6rem;
+    padding: 0.15rem 0 0.7rem;
+}
+
+.site-phone-cats a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 2.6rem;
+    padding: 0.45rem 0.5rem;
+    background: #e8f3fc;
+    color: #007ae6;
+    font-size: 0.82rem;
+    font-weight: 700;
+    text-align: center;
+    text-decoration: none;
+    border-radius: 0.7rem;
+}
+
+.site-phone-tel {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: 0.85rem;
+    min-height: 3rem;
+    background: #007ae6;
+    color: #fff;
+    font-size: 1rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-decoration: none;
+    border-radius: 9999px;
+}
+
+.site-phone-tel:hover,
+.site-phone-cats a:hover {
+    filter: brightness(0.97);
+}
+
+@media (min-width: 768px) {
+    .site-header-bar {
+        min-height: 5rem;
+    }
+
+    .site-desktop-nav {
+        column-gap: 1rem;
+    }
+}
+
+@media (min-width: 1024px) {
+    .site-desktop-nav {
+        column-gap: 2rem;
+    }
+}
+
+/* Phone layouts */
+@media (max-width: 767px) {
+    .home-hero-copy {
+        min-height: 0 !important;
+        padding: 2.25rem 1.25rem 2rem !important;
+    }
+
+    .home-hero-copy img {
+        height: 8.5rem !important;
+    }
+
+    .home-hero-visual {
+        min-height: 240px !important;
+    }
+
+    #products .text-2xl {
+        font-size: 1.15rem !important;
+        line-height: 1.45;
+    }
+
+    .category-hero {
+        min-height: 0 !important;
+    }
+
+    .category-hero-copy {
+        padding: 1.6rem 1.1rem 1.15rem !important;
+        justify-content: flex-start !important;
+        gap: 0.85rem;
+    }
+
+    .category-hero-copy > div:first-child:empty {
+        display: none;
+    }
+
+    .category-hero-copy h1 {
+        font-size: 2.15rem !important;
+        line-height: 1.15;
+    }
+
+    .category-hero-copy .category-hero-logo,
+    .category-hero img[alt="SUNRAY Logo"] {
+        width: 4.25rem !important;
+        height: 4.25rem !important;
+    }
+
+    .category-hero-visual,
+    .category-hero .min-h-\[300px\] {
+        min-height: 210px !important;
+        height: 210px;
+    }
+
+    .category-hero-visual img,
+    .category-hero .min-h-\[300px\] img {
+        height: 100%;
+        object-fit: cover;
+    }
+
+    main .max-w-\[260px\] {
+        max-width: 100% !important;
+    }
+
+    main > div.flex.flex-col[class*="md:flex-row"] {
+        padding: 1rem !important;
+        gap: 0.9rem !important;
+    }
+
+    main > div.flex.flex-col[class*="md:flex-row"] > :last-child {
+        width: 100% !important;
+        flex-direction: row !important;
+        justify-content: space-between !important;
+        align-items: center !important;
+        gap: 0.75rem !important;
+        padding-top: 0.25rem !important;
+    }
+
+    main > div.flex.flex-col[class*="md:flex-row"] > :last-child > a[href="contact.html"] {
+        flex: 1 1 auto;
+        max-width: none;
+    }
+
+    main [class*="md:grid-cols-12"] {
+        display: grid !important;
+        grid-template-columns: 1fr !important;
+        gap: 0.35rem !important;
+    }
+
+    main [class*="md:grid-cols-12"] > * {
+        grid-column: auto !important;
+        white-space: normal !important;
+        min-width: 0;
+    }
+
+    .kickboard-compact-grid > div {
+        flex-direction: column;
+        min-width: 0;
+    }
+
+    .company-card,
+    main .p-8 {
+        padding: 1.25rem !important;
+    }
+}
+
+.kickboard-compact-grid > div,
+.kickboard-compact-grid .min-w-0 {
+    min-width: 0;
+}
+
+.kickboard-compact-grid h2,
+.kickboard-compact-grid .font-medium {
+    overflow-wrap: anywhere;
+}
+
+@media (min-width: 768px) {
+    .kickboard-compact-grid {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    }
+}
+
+/* iPad portrait: keep top nav, restack product cards and specs */
+@media (min-width: 768px) and (max-width: 1023px) {
+    .category-hero-copy h1 {
+        font-size: 2.6rem !important;
+        line-height: 1.1;
+    }
+
+    main > div.flex.flex-col[class*="md:flex-row"] {
+        display: grid !important;
+        grid-template-columns: 168px minmax(0, 1fr);
+        grid-template-areas:
+            "media body"
+            "actions actions";
+        align-items: start;
+        column-gap: 1rem;
+        row-gap: 0.9rem;
+    }
+
+    main > div.flex.flex-col[class*="md:flex-row"] > :first-child {
+        grid-area: media;
+        width: 168px !important;
+        max-width: 168px;
+    }
+
+    main > div.flex.flex-col[class*="md:flex-row"] > :nth-child(2) {
+        grid-area: body;
+        min-width: 0;
+    }
+
+    main > div.flex.flex-col[class*="md:flex-row"] > :last-child {
+        grid-area: actions;
+        width: 100% !important;
+        flex-direction: row !important;
+        justify-content: flex-end !important;
+        align-items: center !important;
+        gap: 1rem !important;
+        padding-top: 0 !important;
+    }
+
+    main > div.flex.flex-col[class*="md:flex-row"] > :last-child > a[href="contact.html"] {
+        width: auto !important;
+        min-width: 9.5rem;
+        padding-left: 1.1rem;
+        padding-right: 1.1rem;
+    }
+
+    main [class*="md:grid-cols-12"] {
+        display: grid !important;
+        grid-template-columns: 1fr 1fr !important;
+        gap: 0.4rem 0.75rem !important;
+    }
+
+    main [class*="md:grid-cols-12"] > * {
+        grid-column: auto !important;
+        white-space: normal !important;
+        min-width: 0;
+    }
+
+    main .grid.grid-cols-1.md\:grid-cols-2 {
+        grid-template-columns: 1fr 1fr;
+    }
+}
