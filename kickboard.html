@@ -38,15 +38,18 @@
             transform: translateX(-50%) translateY(0);
         }
     </style>
+    <link rel="stylesheet" href="css/site.css">
+    <script src="js/site-nav.js" defer></script>
 </head>
 <body class="bg-sunrayBlue text-sunrayText antialiased flex flex-col min-h-screen">
 
     <header class="sticky top-0 z-50 bg-white shadow-sm border-b border-gray-100">
-        <div class="max-w-6xl mx-auto px-4 h-20 flex items-center justify-between">
+        <div class="site-header-bar max-w-6xl mx-auto px-4 h-16 md:h-20 flex items-center justify-between">
             <a href="index.html" class="flex items-center space-x-2">
                 <img src="images/brand/SUNRAY_blue.png" alt="株式会社 SUNRAY" class="h-8 w-auto object-contain">
             </a>
-            <nav class="hidden md:flex space-x-8 text-sm font-medium text-gray-600 h-full items-center">
+            <nav class="site-desktop-nav hidden md:flex space-x-4 lg:space-x-8 text-sm font-medium text-gray-600 h-full items-center">
+                <a href="catalog/index.html" class="catalog-pill">カタログ</a>
                 <div class="relative group h-full flex items-center">
                     <a href="products.html" class="text-sunrayDarkBlue font-bold border-b-2 border-sunrayDarkBlue pb-1 flex items-center space-x-1">
                         <span>Our Products</span>
@@ -70,11 +73,44 @@
                 <span class="text-gray-300">|</span>
                 <a href="contact.html" class="hover:text-sunrayDarkBlue transition-colors">Contact Us</a>
             </nav>
+            <button type="button" id="site-menu-toggle" class="site-menu-toggle md:hidden" aria-expanded="false" aria-controls="site-phone-menu" aria-label="メニューを開く">
+                <svg class="site-menu-icon-bars w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path></svg>
+                <svg class="site-menu-icon-close w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+            </button>
+        </div>
+        <div id="site-phone-menu" class="site-phone-menu md:hidden" hidden>
+            <div class="site-phone-menu-inner">
+                <a href="catalog/index.html" class="site-phone-row">
+                    <span class="site-phone-row-en">カタログ</span>
+                    <span class="site-phone-row-jp">商品カタログ</span>
+                </a>
+                <a href="products.html" class="site-phone-row">
+                    <span class="site-phone-row-en">Our Products</span>
+                    <span class="site-phone-row-jp">商品ラインアップ</span>
+                </a>
+                <div class="site-phone-cats">
+                    <a href="pool-robot.html">プールロボット</a>
+                    <a href="lane-maker.html">レーンマーカー</a>
+                    <a href="pool-floor.html">プールフロア</a>
+                    <a href="kickboard.html">ビート板</a>
+                    <a href="equipment.html">施設備品</a>
+                    <a href="safety-mat.html">セーフティマット</a>
+                </div>
+                <a href="company.html" class="site-phone-row">
+                    <span class="site-phone-row-en">Company Info</span>
+                    <span class="site-phone-row-jp">会社概要</span>
+                </a>
+                <a href="contact.html" class="site-phone-row">
+                    <span class="site-phone-row-en">Contact Us</span>
+                    <span class="site-phone-row-jp">お問い合わせ</span>
+                </a>
+                <a href="tel:089-907-8580" class="site-phone-tel">TEL 089-907-8580</a>
+            </div>
         </div>
     </header>
 
-    <section class="w-full bg-[#007ae6] grid grid-cols-1 md:grid-cols-2 min-h-[520px]">
-        <div class="flex flex-col justify-between items-center text-center text-white py-12 px-6 md:px-12">
+    <section class="category-hero w-full bg-[#007ae6] grid grid-cols-1 md:grid-cols-2 min-h-[520px]">
+        <div class="category-hero-copy flex flex-col justify-between items-center text-center text-white py-12 px-6 md:px-12">
             <div></div>
             <div class="space-y-4 my-auto">
                 <p class="text-base font-bold tracking-wider opacity-90">Product 04</p>
@@ -89,10 +125,10 @@
                 </div>
             </div>
             <div class="pt-6">
-                <img src="images/brand/SUNRAY_white2.PNG" alt="SUNRAY Logo" class="w-44 h-44 object-contain mx-auto opacity-95">
+                <img src="images/brand/SUNRAY_white2.PNG" alt="SUNRAY Logo" class="category-hero-logo w-44 h-44 object-contain mx-auto opacity-95">
             </div>
         </div>
-        <div class="w-full h-full min-h-[300px] md:min-h-full overflow-hidden">
+        <div class="category-hero-visual w-full h-full min-h-[300px] md:min-h-full overflow-hidden">
             <img src="images/hero/kickboard-hero.jpg" alt="プールサイドのビート板ラック" class="w-full h-full object-cover object-[32%_center]">
         </div>
     </section>
@@ -153,7 +189,7 @@
             </div>
         </div>
 
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div class="kickboard-compact-grid grid grid-cols-1 md:grid-cols-2 gap-6">
             <div class="bg-white rounded-lg p-5 shadow-sm border border-gray-100 flex gap-4 items-start">
                 <div class="border border-gray-200 rounded p-2 flex items-center justify-center w-[128px] shrink-0 min-h-[120px] bg-white">
                     <img src="images/products/kickboard/SRU-95.jpg" alt="SRU-95 浮島" class="max-h-[110px] max-w-full object-contain">
