@@ -406,6 +406,7 @@ body {
     z-index: 30;
     width: min(18rem, 100%);
     margin-left: auto;
+    margin-right: auto;
 }
 
 .product-index-label {
@@ -522,16 +523,15 @@ body {
     text-align: center;
 }
 
-@media (min-width: 768px) {
+@media (max-width: 1023px) {
+    .product-index-label {
+        text-align: center;
+    }
+}
+
+@media (min-width: 768px) and (max-width: 1023px) {
     .product-index {
         width: min(20rem, 100%);
-    }
-
-    .product-index-list,
-    .product-index-empty {
-        left: auto;
-        right: 0;
-        width: min(26rem, calc(100vw - 2rem));
     }
 }
 
@@ -552,7 +552,19 @@ body {
         right: 0;
         width: 18.5rem;
         margin-left: 0;
+        margin-right: 0;
         transform: translateY(-50%);
+    }
+
+    .product-index-label {
+        text-align: left;
+    }
+
+    .product-index-list,
+    .product-index-empty {
+        left: auto;
+        right: 0;
+        width: min(26rem, calc(100vw - 2rem));
     }
 }
 
