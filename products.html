@@ -50,6 +50,8 @@
     </style>
     <link rel="stylesheet" href="css/site.css">
     <script src="js/site-nav.js" defer></script>
+    <script src="js/product-catalog.js" defer></script>
+    <script src="js/product-index.js" defer></script>
 </head>
 <body class="bg-sunrayBlue text-sunrayText antialiased flex flex-col min-h-screen">
 
@@ -127,10 +129,34 @@
     </header>
 
     <!-- 主標題區 -->
-    <section class="bg-sunrayBlue pt-12 pb-6 text-center px-4">
-        <div class="max-w-3xl mx-auto">
-            <h1 class="text-sm font-bold tracking-widest text-sunrayDarkBlue uppercase mb-1">Our Products</h1>
-            <p class="text-2xl font-bold text-gray-800 tracking-wide">商品ラインアップ</p>
+    <section class="bg-sunrayBlue pt-12 pb-6 px-4">
+        <div class="product-lineup-top max-w-6xl mx-auto">
+            <div class="product-lineup-heading text-center">
+                <h1 class="text-sm font-bold tracking-widest text-sunrayDarkBlue uppercase mb-1">Our Products</h1>
+                <p class="text-2xl font-bold text-gray-800 tracking-wide">商品ラインアップ</p>
+            </div>
+            <div class="product-index" data-product-index>
+                <label class="product-index-label" for="product-index-input">商品インデックス</label>
+                <div class="product-index-field">
+                    <input
+                        id="product-index-input"
+                        type="search"
+                        placeholder="品番・キーワード"
+                        autocomplete="off"
+                        enterkeyhint="search"
+                        role="combobox"
+                        aria-autocomplete="list"
+                        aria-expanded="false"
+                        aria-controls="product-index-list"
+                        aria-haspopup="listbox"
+                    >
+                    <svg class="product-index-icon" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+                    </svg>
+                </div>
+                <ul id="product-index-list" class="product-index-list" role="listbox" hidden></ul>
+                <p class="product-index-empty" role="status" aria-live="polite" hidden>該当する商品が見つかりませんでした</p>
+            </div>
         </div>
     </section>
 
