@@ -129,10 +129,34 @@
     </header>
 
     <!-- 主標題區 -->
-    <section class="bg-sunrayBlue pt-12 pb-6 text-center px-4">
-        <div class="max-w-3xl mx-auto">
-            <h1 class="text-sm font-bold tracking-widest text-sunrayDarkBlue uppercase mb-1">Our Products</h1>
-            <p class="text-2xl font-bold text-gray-800 tracking-wide">商品ラインアップ</p>
+    <section class="bg-sunrayBlue pt-12 pb-6 px-4">
+        <div class="product-lineup-top max-w-6xl mx-auto">
+            <div class="product-lineup-heading text-center">
+                <h1 class="text-sm font-bold tracking-widest text-sunrayDarkBlue uppercase mb-1">Our Products</h1>
+                <p class="text-2xl font-bold text-gray-800 tracking-wide">商品ラインアップ</p>
+            </div>
+            <div class="product-index" data-product-index>
+                <label class="product-index-label" for="product-index-input">商品インデックス</label>
+                <div class="product-index-field">
+                    <input
+                        id="product-index-input"
+                        type="search"
+                        placeholder="品番・キーワード"
+                        autocomplete="off"
+                        enterkeyhint="search"
+                        role="combobox"
+                        aria-autocomplete="list"
+                        aria-expanded="false"
+                        aria-controls="product-index-list"
+                        aria-haspopup="listbox"
+                    >
+                    <svg class="product-index-icon" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+                    </svg>
+                </div>
+                <ul id="product-index-list" class="product-index-list" role="listbox" hidden></ul>
+                <p class="product-index-empty" role="status" aria-live="polite" hidden>該当する商品が見つかりませんでした</p>
+            </div>
         </div>
     </section>
 
@@ -140,10 +164,10 @@
     <main class="flex-grow bg-sunrayBlue pb-20 px-4">
         <div class="max-w-6xl mx-auto">
             
-            <div class="product-lineup-grid">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-y-12 gap-x-8 justify-items-center">
                 
                 <!-- 01 プールロボット -->
-                <a href="pool-robot.html" class="product-lineup-card product-lineup-card-01 w-full max-w-[350px] bg-white rounded-[180px_180px_24px_24px] overflow-hidden shadow-md product-item flex flex-col text-center pb-8 cursor-pointer">
+                <a href="pool-robot.html" class="w-full max-w-[350px] bg-white rounded-[180px_180px_24px_24px] overflow-hidden shadow-md product-item flex flex-col text-center pb-8 cursor-pointer">
                     <div class="pt-10 pb-4 px-6 flex flex-col items-center">
                         <span class="text-2xl font-bold text-gray-800 mb-4 tracking-wide">01</span>
                         <div class="w-full aspect-square max-w-[220px] flex items-center justify-center">
@@ -162,7 +186,7 @@
                 </a>
 
                 <!-- 02 レーンマーカー -->
-                <a href="lane-maker.html" class="product-lineup-card product-lineup-card-02 w-full max-w-[350px] bg-white rounded-[180px_180px_24px_24px] overflow-hidden shadow-md product-item flex flex-col text-center pb-8 cursor-pointer">
+                <a href="lane-maker.html" class="w-full max-w-[350px] bg-white rounded-[180px_180px_24px_24px] overflow-hidden shadow-md product-item flex flex-col text-center pb-8 cursor-pointer">
                     <div class="pt-10 pb-4 px-6 flex flex-col items-center">
                         <span class="text-2xl font-bold text-gray-800 mb-4 tracking-wide">02</span>
                         <div class="w-full aspect-square max-w-[220px] flex items-center justify-center">
@@ -180,31 +204,8 @@
                     </div>
                 </a>
 
-                <div class="product-index" data-product-index>
-                    <label class="product-index-label" for="product-index-input">商品インデックス</label>
-                    <div class="product-index-field">
-                        <input
-                            id="product-index-input"
-                            type="search"
-                            placeholder="品番・キーワード"
-                            autocomplete="off"
-                            enterkeyhint="search"
-                            role="combobox"
-                            aria-autocomplete="list"
-                            aria-expanded="false"
-                            aria-controls="product-index-list"
-                            aria-haspopup="listbox"
-                        >
-                        <svg class="product-index-icon" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
-                            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
-                        </svg>
-                    </div>
-                    <ul id="product-index-list" class="product-index-list" role="listbox" hidden></ul>
-                    <p class="product-index-empty" role="status" aria-live="polite" hidden>該当する商品が見つかりませんでした</p>
-                </div>
-
                 <!-- 03 プールフロア -->
-                <a href="pool-floor.html" id="pool-floor-card" class="product-lineup-card product-lineup-card-03 w-full max-w-[350px] bg-white rounded-[180px_180px_24px_24px] overflow-hidden shadow-md product-item flex flex-col text-center pb-8 cursor-pointer">
+                <a href="pool-floor.html" class="w-full max-w-[350px] bg-white rounded-[180px_180px_24px_24px] overflow-hidden shadow-md product-item flex flex-col text-center pb-8 cursor-pointer">
                     <div class="pt-10 pb-4 px-6 flex flex-col items-center">
                         <span class="text-2xl font-bold text-gray-800 mb-4 tracking-wide">03</span>
                         <div class="w-full aspect-square max-w-[220px] flex items-center justify-center">
@@ -223,7 +224,7 @@
                 </a>
 
                 <!-- 04 ビート板 -->
-                <a href="kickboard.html" class="product-lineup-card product-lineup-card-04 w-full max-w-[350px] bg-white rounded-[180px_180px_24px_24px] overflow-hidden shadow-md product-item flex flex-col text-center pb-8 cursor-pointer">
+                <a href="kickboard.html" class="w-full max-w-[350px] bg-white rounded-[180px_180px_24px_24px] overflow-hidden shadow-md product-item flex flex-col text-center pb-8 cursor-pointer">
                     <div class="pt-10 pb-4 px-6 flex flex-col items-center">
                         <span class="text-2xl font-bold text-gray-800 mb-4 tracking-wide">04</span>
                         <div class="w-full aspect-square max-w-[220px] flex items-center justify-center">
@@ -242,7 +243,7 @@
                 </a>
 
                 <!-- 05 施設備品 -->
-                <a href="equipment.html" class="product-lineup-card product-lineup-card-05 w-full max-w-[350px] bg-white rounded-[180px_180px_24px_24px] overflow-hidden shadow-md product-item flex flex-col text-center pb-8 cursor-pointer">
+                <a href="equipment.html" class="w-full max-w-[350px] bg-white rounded-[180px_180px_24px_24px] overflow-hidden shadow-md product-item flex flex-col text-center pb-8 cursor-pointer">
                     <div class="pt-10 pb-4 px-6 flex flex-col items-center">
                         <span class="text-2xl font-bold text-gray-800 mb-4 tracking-wide">05</span>
                         <div class="w-full aspect-square max-w-[220px] flex items-center justify-center">
@@ -261,7 +262,7 @@
                 </a>
 
                 <!-- 06 セーフティマット -->
-                <a href="safety-mat.html" class="product-lineup-card product-lineup-card-06 w-full max-w-[350px] bg-white rounded-[180px_180px_24px_24px] overflow-hidden shadow-md product-item flex flex-col text-center pb-8 cursor-pointer">
+                <a href="safety-mat.html" class="w-full max-w-[350px] bg-white rounded-[180px_180px_24px_24px] overflow-hidden shadow-md product-item flex flex-col text-center pb-8 cursor-pointer">
                     <div class="pt-10 pb-4 px-6 flex flex-col items-center">
                         <span class="text-2xl font-bold text-gray-800 mb-4 tracking-wide">06</span>
                         <div class="w-full aspect-square max-w-[220px] flex items-center justify-center">

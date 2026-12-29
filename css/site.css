@@ -390,35 +390,22 @@ body {
     outline-offset: 4px;
 }
 
-.product-lineup-grid {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr);
-    grid-template-areas:
-        "card01"
-        "card02"
-        "index"
-        "card03"
-        "card04"
-        "card05"
-        "card06";
-    gap: 3rem 2rem;
-    justify-items: center;
+.product-lineup-top {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.9rem;
 }
 
-.product-lineup-card-01 { grid-area: card01; }
-.product-lineup-card-02 { grid-area: card02; }
-.product-lineup-card-03 { grid-area: card03; }
-.product-lineup-card-04 { grid-area: card04; }
-.product-lineup-card-05 { grid-area: card05; }
-.product-lineup-card-06 { grid-area: card06; }
+.product-lineup-heading {
+    width: 100%;
+}
 
 .product-index {
-    grid-area: index;
     position: relative;
     z-index: 30;
-    width: 100%;
-    max-width: 350px;
-    justify-self: center;
+    width: min(18rem, 100%);
+    margin-left: auto;
 }
 
 .product-index-label {
@@ -535,35 +522,9 @@ body {
     text-align: center;
 }
 
-@media (min-width: 768px) and (max-width: 1023px) {
-    .product-lineup-grid {
-        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-        grid-template-areas:
-            "card01 card02"
-            "index index"
-            "card03 card04"
-            "card05 card06";
-    }
-
+@media (min-width: 768px) {
     .product-index {
-        max-width: 28rem;
-        width: 100%;
-    }
-}
-
-@media (min-width: 1024px) {
-    .product-lineup-grid {
-        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1fr);
-        grid-template-areas:
-            ". . index"
-            "card01 card02 card03"
-            "card04 card05 card06";
-        align-items: end;
-    }
-
-    .product-index {
-        align-self: end;
-        margin-bottom: 0.25rem;
+        width: min(20rem, 100%);
     }
 
     .product-index-list,
@@ -574,11 +535,28 @@ body {
     }
 }
 
-@media (max-width: 767px) {
-    .product-index {
-        max-width: 350px;
+@media (min-width: 1024px) {
+    .product-lineup-top {
+        position: relative;
+        display: block;
+        min-height: 4.6rem;
     }
 
+    .product-lineup-heading {
+        padding-top: 0.15rem;
+    }
+
+    .product-index {
+        position: absolute;
+        top: 50%;
+        right: 0;
+        width: 18.5rem;
+        margin-left: 0;
+        transform: translateY(-50%);
+    }
+}
+
+@media (max-width: 767px) {
     .product-index-field input {
         font-size: 16px;
     }
