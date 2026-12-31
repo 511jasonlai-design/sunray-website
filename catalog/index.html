@@ -139,7 +139,6 @@ var LAST = 12;              // last spread index (back cover)
 var PW = 1158, PH = 1638;   // page pixels
 var RATIO = PW / PH;
 var COVER_SX = 66, COVER_SY = 66, COVER_SW = 1026, COVER_SH = 1505; // cover art inside the white frame
-var COVER_RATIO = COVER_SW / COVER_SH;
 
 // spread s: left page, right page (0 = none)
 function leftOf(s){ return s === 0 ? 0 : (s === LAST ? N : 2 * s); }
@@ -174,25 +173,15 @@ var geo = { pw: 100, ph: 141, ox: 0, oy: 0, dpr: 1 };
 var anim = null;      // {dir:+1/-1, t:0..1, from, to, cornerY, raf, start, dur}
 var highlights = [];  // [{page, boxes:[[x,y,w,h]...]}]
 
-function useCoverLayout(){
-  // Keep the original two-page geometry while a page is turning so the curl still has a spine.
-  return !anim && cur === 0;
-}
-
 function fitGeometry(){
   var sw = stage.clientWidth, sh = stage.clientHeight;
-  var cover = useCoverLayout();
-  var marginY = cover ? 0 : 10, marginX = cover ? 0 : 24;
+  var marginY = 10, marginX = 24;
   var ph = sh - marginY * 2;
-  var pw = ph * (cover ? COVER_RATIO : RATIO);
-  if (cover) {
-    if (pw > sw - marginX * 2) { pw = sw - marginX * 2; ph = pw / COVER_RATIO; }
-  } else if (pw * 2 > sw - marginX * 2) {
-    pw = (sw - marginX * 2) / 2; ph = pw / RATIO;
-  }
+  var pw = ph * RATIO;
+  if (pw * 2 > sw - marginX * 2) { pw = (sw - marginX * 2) / 2; ph = pw / RATIO; }
   pw *= zoom; ph *= zoom;
   geo.ph = ph; geo.pw = pw;
-  geo.ox = cover ? ((sw - pw) / 2 + panX) : (sw / 2 + panX);  // cover left, otherwise spine
+  geo.ox = sw / 2 + panX;          // spine x
   geo.oy = (sh - ph) / 2 + panY;   // top
   geo.dpr = Math.min(window.devicePixelRatio || 1, 2);
   var cw = Math.round(sw * geo.dpr), ch = Math.round(sh * geo.dpr);
@@ -203,104 +192,14 @@ function fitGeometry(){
 
 function drawPageImg(im, x, y, w, h, page){
   if (ready(im)) {
-    if (page === 1) ctx.drawImage(im, COVER_SX, COVER_SY, COVER_SW, COVER_SH, x, y, w, h);
+    if (page === 1) drawCoverPage(im, x, y, w, h);
     else ctx.drawImage(im, x, y, w, h);
   } else { ctx.fillStyle = "#fff"; ctx.fillRect(x, y, w, h); }
 }
-
-var coverFill = { key: "", left: null, right: null };
-
-function coverPix(data, w, x, y){
-  var i = (y * w + x) * 4;
-  return [data[i], data[i + 1], data[i + 2]];
-}
-function coverIsSky(p){ return p[0] < 50 && p[1] > 150 && p[2] > 200; }
-function coverIsCloud(p){ return p[0] > 190 && p[1] > 190 && p[2] > 190; }
-function coverIsTile(p){ return p[0] > 140 && p[1] > 170 && p[2] > 180 && !coverIsCloud(p); }
-function coverMedianColor(samples, fallback){
-  if (!samples.length) return fallback;
-  var ch = [[], [], []];
-  for (var i = 0; i < samples.length; i++) {
-    ch[0].push(samples[i][0]); ch[1].push(samples[i][1]); ch[2].push(samples[i][2]);
-  }
-  function mid(a){ a.sort(function(x, y){ return x - y; }); return a[(a.length / 2) | 0]; }
-  return [mid(ch[0]), mid(ch[1]), mid(ch[2])];
-}
-function makeCoverStrip(colors){
-  var c = document.createElement("canvas");
-  c.width = 1; c.height = colors.length;
-  var cctx = c.getContext("2d");
-  var img = cctx.createImageData(1, colors.length);
-  for (var y = 0; y < colors.length; y++) {
-    var i = y * 4, p = colors[y];
-    img.data[i] = p[0]; img.data[i + 1] = p[1]; img.data[i + 2] = p[2]; img.data[i + 3] = 255;
-  }
-  cctx.putImageData(img, 0, 0);
-  return c;
-}
-function buildCoverFill(im){
-  var key = (im.src || "") + ":" + COVER_SW + "x" + COVER_SH;
-  if (coverFill.key === key && coverFill.left && coverFill.right) return coverFill;
-  var off = document.createElement("canvas");
-  off.width = COVER_SW; off.height = COVER_SH;
-  var octx = off.getContext("2d");
-  octx.drawImage(im, COVER_SX, COVER_SY, COVER_SW, COVER_SH, 0, 0, COVER_SW, COVER_SH);
-  var data = octx.getImageData(0, 0, COVER_SW, COVER_SH).data;
-  var w = COVER_SW, h = COVER_SH;
-  var headerEnd = 0, tileStart = h;
-  for (var y = 0; y < h; y++) {
-    if (coverIsSky(coverPix(data, w, 40, y)) && coverIsSky(coverPix(data, w, w - 40, y))) { headerEnd = y; break; }
-  }
-  for (var y2 = headerEnd; y2 < h; y2++) {
-    if (coverIsTile(coverPix(data, w, 20, y2)) && coverIsTile(coverPix(data, w, w - 21, y2))) { tileStart = y2; break; }
-  }
-  var headerSamples = [], skySamples = [];
-  for (var ys = 20; ys < headerEnd - 10; ys += 4) {
-    for (var xs = 20; xs < 80; xs += 4) {
-      var hp = coverPix(data, w, xs, ys);
-      if (hp[0] < 50 && hp[1] > 70 && hp[1] < 150 && hp[2] > 140) headerSamples.push(hp);
-    }
-  }
-  for (var yk = headerEnd + 8; yk < headerEnd + 40; yk += 2) {
-    for (var xk = 20; xk < 80; xk += 4) {
-      var sp = coverPix(data, w, xk, yk);
-      if (coverIsSky(sp)) skySamples.push(sp);
-    }
-  }
-  var header = coverMedianColor(headerSamples, [1, 104, 183]);
-  var sky = coverMedianColor(skySamples, [0, 181, 238]);
-  function tileColor(side, y){
-    var x = side === "L" ? 12 : w - 13;
-    var dir = side === "L" ? 1 : -1;
-    for (var n = 0; n < 48; n++) {
-      var xx = x + dir * n;
-      if (xx < 0 || xx >= w) break;
-      var p = coverPix(data, w, xx, y);
-      if (coverIsTile(p) || coverIsCloud(p)) return p;
-    }
-    return coverPix(data, w, x, y);
-  }
-  var leftColors = [], rightColors = [];
-  for (var yy = 0; yy < h; yy++) {
-    if (yy < headerEnd) { leftColors.push(header); rightColors.push(header); }
-    else if (yy < tileStart) { leftColors.push(sky); rightColors.push(sky); }
-    else { leftColors.push(tileColor("L", yy)); rightColors.push(tileColor("R", yy)); }
-  }
-  coverFill = { key: key, left: makeCoverStrip(leftColors), right: makeCoverStrip(rightColors) };
-  return coverFill;
-}
-function drawCoverSideFill(im){
-  if (!ready(im) || !useCoverLayout()) return;
-  var sw = stage.clientWidth;
-  var leftGap = geo.ox;
-  var rightGap = sw - (geo.ox + geo.pw);
-  if (leftGap <= 0.5 && rightGap <= 0.5) return;
-  var fill = buildCoverFill(im);
-  var smooth = ctx.imageSmoothingEnabled;
-  ctx.imageSmoothingEnabled = false;
-  if (leftGap > 0.5) ctx.drawImage(fill.left, 0, 0, 1, COVER_SH, 0, geo.oy, geo.ox, geo.ph);
-  if (rightGap > 0.5) ctx.drawImage(fill.right, 0, 0, 1, COVER_SH, geo.ox + geo.pw, geo.oy, rightGap, geo.ph);
-  ctx.imageSmoothingEnabled = smooth;
+function drawCoverPage(im, x, y, w, h){
+  // Fill this book page with the cover art so the white border is gone.
+  // The page keeps the original book size; nothing is painted outside the page.
+  ctx.drawImage(im, COVER_SX, COVER_SY, COVER_SW, COVER_SH, x, y, w, h);
 }
 
 function pageShadow(x, y, w, h){
@@ -314,12 +213,6 @@ function pageShadow(x, y, w, h){
 function drawSpread(s){
   var L = leftOf(s), R = rightOf(s);
   var pw = geo.pw, ph = geo.ph, ox = geo.ox, oy = geo.oy;
-  if (useCoverLayout()) {
-    var coverImg = loadImg(1);
-    drawCoverSideFill(coverImg);
-    drawPageImg(coverImg, ox, oy, pw, ph, 1);
-    return;
-  }
   if (L) { pageShadow(ox - pw, oy, pw, ph); drawPageImg(loadImg(L), ox - pw, oy, pw, ph, L); }
   if (R) { pageShadow(ox, oy, pw, ph); drawPageImg(loadImg(R), ox, oy, pw, ph, R); }
   // gutter shading
@@ -584,10 +477,6 @@ function stagePoint(e){
 function bookHit(pt){
   var x = pt[0], y = pt[1];
   if (y < geo.oy || y > geo.oy + geo.ph) return 0;
-  if (useCoverLayout()) {
-    if (x >= geo.ox && x <= geo.ox + geo.pw && rightOf(cur)) return 1;
-    return 0;
-  }
   if (x >= geo.ox - geo.pw && x < geo.ox && leftOf(cur)) return -1;
   if (x >= geo.ox && x <= geo.ox + geo.pw && rightOf(cur)) return 1;
   // cover: clicking left empty area? no
@@ -661,8 +550,7 @@ stage.addEventListener("pointercancel", endPtr);
 
 function clampPan(){
   var sw = stage.clientWidth, sh = stage.clientHeight;
-  var span = useCoverLayout() ? geo.pw : geo.pw * 2;
-  var maxX = Math.max(0, (span - sw) / 2 + 40), maxY = Math.max(0, (geo.ph - sh) / 2 + 40);
+  var maxX = Math.max(0, (geo.pw * 2 - sw) / 2 + 40), maxY = Math.max(0, (geo.ph - sh) / 2 + 40);
   if (zoom <= 1.001) { panX = 0; panY = 0; return; }
   panX = Math.max(-maxX, Math.min(maxX, panX)); panY = Math.max(-maxY, Math.min(maxY, panY));
 }
