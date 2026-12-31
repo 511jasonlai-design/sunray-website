@@ -39,6 +39,8 @@
   .thumb.on .fr { border-color:#f2e33a; }
   .thumb img { display:block; height:118px; width:auto; }
   .thumb.single img { height:118px; }
+  .thumb.cover .fr { overflow:hidden; width:80.8px; height:118px; }
+  .thumb.cover img { height:125.08px; width:88.5px; max-width:none; margin-left:-4.72px; margin-top:-4.72px; }
   .toc { list-style:none; margin:0; padding:4px 0; }
   .toc li { padding:9px 16px; font-size:13px; cursor:pointer; border-bottom:1px solid #707070; color:#eee; line-height:1.4; }
   .toc li:hover { background:#727272; }
@@ -136,6 +138,8 @@ var N = 24;                 // pages
 var LAST = 12;              // last spread index (back cover)
 var PW = 1158, PH = 1638;   // page pixels
 var RATIO = PW / PH;
+var COVER_SX = 64, COVER_SY = 64, COVER_SW = 1040, COVER_SH = 1520; // cover art inside the white frame
+var COVER_RATIO = COVER_SW / COVER_SH;
 
 // spread s: left page, right page (0 = none)
 function leftOf(s){ return s === 0 ? 0 : (s === LAST ? N : 2 * s); }
@@ -170,15 +174,25 @@ var geo = { pw: 100, ph: 141, ox: 0, oy: 0, dpr: 1 };
 var anim = null;      // {dir:+1/-1, t:0..1, from, to, cornerY, raf, start, dur}
 var highlights = [];  // [{page, boxes:[[x,y,w,h]...]}]
 
+function useCoverLayout(){
+  // Keep the original two-page geometry while a page is turning so the curl still has a spine.
+  return !anim && cur === 0;
+}
+
 function fitGeometry(){
   var sw = stage.clientWidth, sh = stage.clientHeight;
-  var marginY = 10, marginX = 24;
+  var cover = useCoverLayout();
+  var marginY = cover ? 0 : 10, marginX = cover ? 0 : 24;
   var ph = sh - marginY * 2;
-  var pw = ph * RATIO;
-  if (pw * 2 > sw - marginX * 2) { pw = (sw - marginX * 2) / 2; ph = pw / RATIO; }
+  var pw = ph * (cover ? COVER_RATIO : RATIO);
+  if (cover) {
+    if (pw > sw - marginX * 2) { pw = sw - marginX * 2; ph = pw / COVER_RATIO; }
+  } else if (pw * 2 > sw - marginX * 2) {
+    pw = (sw - marginX * 2) / 2; ph = pw / RATIO;
+  }
   pw *= zoom; ph *= zoom;
   geo.ph = ph; geo.pw = pw;
-  geo.ox = sw / 2 + panX;          // spine x
+  geo.ox = cover ? ((sw - pw) / 2 + panX) : (sw / 2 + panX);  // cover left, otherwise spine
   geo.oy = (sh - ph) / 2 + panY;   // top
   geo.dpr = Math.min(window.devicePixelRatio || 1, 2);
   var cw = Math.round(sw * geo.dpr), ch = Math.round(sh * geo.dpr);
@@ -187,9 +201,11 @@ function fitGeometry(){
   book.style.width = sw + "px"; book.style.height = sh + "px";
 }
 
-function drawPageImg(im, x, y, w, h){
-  if (ready(im)) ctx.drawImage(im, x, y, w, h);
-  else { ctx.fillStyle = "#fff"; ctx.fillRect(x, y, w, h); }
+function drawPageImg(im, x, y, w, h, page){
+  if (ready(im)) {
+    if (page === 1) ctx.drawImage(im, COVER_SX, COVER_SY, COVER_SW, COVER_SH, x, y, w, h);
+    else ctx.drawImage(im, x, y, w, h);
+  } else { ctx.fillStyle = "#fff"; ctx.fillRect(x, y, w, h); }
 }
 
 function pageShadow(x, y, w, h){
@@ -203,8 +219,8 @@ function pageShadow(x, y, w, h){
 function drawSpread(s){
   var L = leftOf(s), R = rightOf(s);
   var pw = geo.pw, ph = geo.ph, ox = geo.ox, oy = geo.oy;
-  if (L) { pageShadow(ox - pw, oy, pw, ph); drawPageImg(loadImg(L), ox - pw, oy, pw, ph); }
-  if (R) { pageShadow(ox, oy, pw, ph); drawPageImg(loadImg(R), ox, oy, pw, ph); }
+  if (L) { pageShadow(ox - pw, oy, pw, ph); drawPageImg(loadImg(L), ox - pw, oy, pw, ph, L); }
+  if (R) { pageShadow(ox, oy, pw, ph); drawPageImg(loadImg(R), ox, oy, pw, ph, R); }
   // gutter shading
   if (L && R) {
     var g = ctx.createLinearGradient(ox - pw * 0.06, 0, ox + pw * 0.06, 0);
@@ -242,10 +258,10 @@ function pathPoly(poly){
 }
 
 // draw sheet image: front = page on right side; back = page that ends on left side (mirrored)
-function drawSheetFront(p){ if (p) drawPageImg(loadImg(p), 0, 0, geo.pw, geo.ph); else { ctx.fillStyle="#fff"; ctx.fillRect(0,0,geo.pw,geo.ph);} }
+function drawSheetFront(p){ if (p) drawPageImg(loadImg(p), 0, 0, geo.pw, geo.ph, p); else { ctx.fillStyle="#fff"; ctx.fillRect(0,0,geo.pw,geo.ph);} }
 function drawSheetBack(p){
   ctx.save(); ctx.translate(geo.pw, 0); ctx.scale(-1, 1);
-  if (p) drawPageImg(loadImg(p), 0, 0, geo.pw, geo.ph); else { ctx.fillStyle="#fff"; ctx.fillRect(0,0,geo.pw,geo.ph);} 
+  if (p) drawPageImg(loadImg(p), 0, 0, geo.pw, geo.ph, p); else { ctx.fillStyle="#fff"; ctx.fillRect(0,0,geo.pw,geo.ph);} 
   ctx.restore();
 }
 
@@ -274,7 +290,7 @@ function drawCurl(a){
     ctx.translate(slotLeft, 0);
     unmirrorSlot(0);
     pageShadow(0, 0, pw, ph);
-    drawPageImg(loadImg(p), 0, 0, pw, ph);
+    drawPageImg(loadImg(p), 0, 0, pw, ph, p);
     ctx.restore();
   }
   if (fwd) { basePage(baseLeft, -pw); basePage(baseRight, 0); }
@@ -332,7 +348,7 @@ function drawCurl(a){
     // forward: back texture is pre-mirrored so the fold reflection lands upright.
     // backward: the scene mirror adds one more flip, so draw the back unmirrored.
     if (fwd) drawSheetBack(backPage);
-    else if (backPage) drawPageImg(loadImg(backPage), 0, 0, pw, ph);
+    else if (backPage) drawPageImg(loadImg(backPage), 0, 0, pw, ph, backPage);
     else { ctx.fillStyle = "#fff"; ctx.fillRect(0, 0, pw, ph); }
     ctx.restore();
 
@@ -371,9 +387,18 @@ function drawHighlights(){
     var x0;
     if (h.page === L && L) x0 = geo.ox - geo.pw; else if (h.page === R && R) x0 = geo.ox; else return;
     h.boxes.forEach(function(b){
+      var box = b;
+      if (h.page === 1) {
+        box = [
+          (b[0] * PW - COVER_SX) / COVER_SW,
+          (b[1] * PH - COVER_SY) / COVER_SH,
+          (b[2] * PW) / COVER_SW,
+          (b[3] * PH) / COVER_SH
+        ];
+      }
       var d = document.createElement("div");
-      d.style.left = (x0 + b[0] * geo.pw) + "px"; d.style.top = (geo.oy + b[1] * geo.ph) + "px";
-      d.style.width = (b[2] * geo.pw) + "px"; d.style.height = (b[3] * geo.ph) + "px";
+      d.style.left = (x0 + box[0] * geo.pw) + "px"; d.style.top = (geo.oy + box[1] * geo.ph) + "px";
+      d.style.width = (box[2] * geo.pw) + "px"; d.style.height = (box[3] * geo.ph) + "px";
       hl.appendChild(d);
     });
   });
@@ -458,6 +483,10 @@ function stagePoint(e){
 function bookHit(pt){
   var x = pt[0], y = pt[1];
   if (y < geo.oy || y > geo.oy + geo.ph) return 0;
+  if (useCoverLayout()) {
+    if (x >= geo.ox && x <= geo.ox + geo.pw && rightOf(cur)) return 1;
+    return 0;
+  }
   if (x >= geo.ox - geo.pw && x < geo.ox && leftOf(cur)) return -1;
   if (x >= geo.ox && x <= geo.ox + geo.pw && rightOf(cur)) return 1;
   // cover: clicking left empty area? no
@@ -531,7 +560,8 @@ stage.addEventListener("pointercancel", endPtr);
 
 function clampPan(){
   var sw = stage.clientWidth, sh = stage.clientHeight;
-  var maxX = Math.max(0, (geo.pw * 2 - sw) / 2 + 40), maxY = Math.max(0, (geo.ph - sh) / 2 + 40);
+  var span = useCoverLayout() ? geo.pw : geo.pw * 2;
+  var maxX = Math.max(0, (span - sw) / 2 + 40), maxY = Math.max(0, (geo.ph - sh) / 2 + 40);
   if (zoom <= 1.001) { panX = 0; panY = 0; return; }
   panX = Math.max(-maxX, Math.min(maxX, panX)); panY = Math.max(-maxY, Math.min(maxY, panY));
 }
@@ -582,7 +612,7 @@ document.getElementById("tabToc").onclick = function(){ this.classList.add("on")
 (function buildThumbs(){
   var list = document.getElementById("thumbList");
   for (var s = 0; s <= LAST; s++) {
-    var d = document.createElement("div"); d.className = "thumb"; d.dataset.s = s;
+    var d = document.createElement("div"); d.className = "thumb" + (s === 0 ? " single cover" : (s === LAST ? " single" : "")); d.dataset.s = s;
     var fr = document.createElement("div"); fr.className = "fr";
     var L = leftOf(s), R = rightOf(s);
     [L, R].forEach(function(p){ if (!p) return; var im = document.createElement("img"); im.src = src(p, true); im.alt = ""; im.draggable = false; fr.appendChild(im); });
