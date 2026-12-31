@@ -40,6 +40,27 @@ body {
     white-space: nowrap;
 }
 
+/* Version B: keep CATALOG lined up with the other nav items without crossing the header center. */
+@media (min-width: 768px) and (max-width: 1279px) {
+    .site-desktop-nav.space-x-8 > :not([hidden]) ~ :not([hidden]) {
+        margin-left: 1rem;
+    }
+}
+
+@media (min-width: 768px) and (max-width: 1023px) {
+    .site-desktop-nav {
+        font-size: 0.8125rem !important;
+    }
+
+    .site-desktop-nav > span.text-gray-300 {
+        display: none;
+    }
+
+    .site-desktop-nav.space-x-8 > :not([hidden]) ~ :not([hidden]) {
+        margin-left: 0.75rem;
+    }
+}
+
 @media (max-width: 767px) {
     .site-desktop-nav {
         display: none !important;
